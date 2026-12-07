@@ -1,0 +1,63 @@
+{
+  "scope": "Prepared only; no hosted database writes or migration.",
+  "region": {
+    "name": "Mumbai",
+    "latitude": 19.076,
+    "longitude": 72.8777,
+    "radius_km": 25
+  },
+  "normalized_records": 8,
+  "licensed_records": 8,
+  "withheld": 0,
+  "production_records_modified": false,
+  "records": [
+    {
+      "name": "MobiLane Equinox Business Park",
+      "city": "Mumbai",
+      "source_url": "https://openchargemap.org/site/poi/details/502290",
+      "connectors": 1
+    },
+    {
+      "name": "SEL Dev Maharashtra",
+      "city": "",
+      "source_url": "https://openchargemap.org/site/poi/details/510426",
+      "connectors": 1
+    },
+    {
+      "name": "Tata Power Receiving Station",
+      "city": "Mumbai",
+      "source_url": "https://openchargemap.org/site/poi/details/92772",
+      "connectors": 1
+    },
+    {
+      "name": "Andheri West",
+      "city": "Mumbai",
+      "source_url": "https://openchargemap.org/site/poi/details/307102",
+      "connectors": 1
+    },
+    {
+      "name": "Mira Road ",
+      "city": "Maharashtra",
+      "source_url": "https://openchargemap.org/site/poi/details/190068",
+      "connectors": 1
+    },
+    {
+      "name": "Balasaheb Thackeray Flyover",
+      "city": null,
+      "source_url": "https://openchargemap.org/site/poi/details/298738",
+      "connectors": 1
+    },
+    {
+      "name": "Kulupwadi",
+      "city": null,
+      "source_url": "https://openchargemap.org/site/poi/details/512569",
+      "connectors": 1
+    },
+    {
+      "name": "MobiLane Saya Grand By Treat",
+      "city": "Thane",
+      "source_url": "https://openchargemap.org/site/poi/details/502276",
+      "connectors": 1
+    }
+  ]
+}

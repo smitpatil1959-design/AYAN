@@ -1,0 +1,45 @@
+{
+  "overall": "BLOCKED",
+  "production_data_modified": false,
+  "completed_checks": {
+    "affected_api_database_suite": {
+      "result": "PASS",
+      "tests": 17
+    },
+    "trusted_migration_regression": {
+      "result": "PASS",
+      "tests": 1
+    },
+    "secure_storage_api_checkpoint": {
+      "result": "PASS",
+      "tests": 2
+    },
+    "integrated_sql_workflow_checkpoint": {
+      "result": "PASS",
+      "tests": 1
+    },
+    "original_tampering_reproducer": {
+      "result": "PASS",
+      "migrations": 8
+    },
+    "typecheck_checkpoint": "PASS",
+    "final_full_regression": "UNVERIFIED_AUTOMATIC_REVIEW_BLOCK",
+    "final_typecheck": "UNVERIFIED_AUTOMATIC_REVIEW_BLOCK",
+    "refreshed_live_diagnostics": "UNVERIFIED_AUTOMATIC_REVIEW_BLOCK",
+    "hosted_workflow": "UNVERIFIED",
+    "hosted_server_secret_read_authorization": "PASS",
+    "hosted_attestation_columns": "PASS_ALL_THREE_TABLES"
+  },
+  "limitations": [
+    "Controlled identity and road provider responses in isolated workflow",
+    "Latest negative-path additions lack a completed final regression run",
+    "Hosted Supabase management permission unavailable",
+    "Prior real routing/geocoding returned HTTP 404",
+    "Prior Google provider setting disabled",
+    "Reviewed vehicle and charging evidence incomplete",
+    "Automatic approval review blocked final checks over unknown Visual Studio telemetry payload",
+    "Hosted attestation columns verified; full grants, policy and authenticated-save checks remain unverified"
+  ],
+  "report": "docs/BACKEND-COMPLETION-2026-11-20.md",
+  "latest_hosted_verification": "docs/backend-credential-migration-verification.json"
+}

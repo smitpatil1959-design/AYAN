@@ -1,0 +1,47 @@
+{
+  "scope": "Actual user-style city lookup and automatic licensed public-station caching; no private account writes, signup or deployment.",
+  "checks": [
+    {
+      "city": "Delhi",
+      "place_status": 200,
+      "place_matches": 3,
+      "matched_place": "Delhi",
+      "state": "Delhi",
+      "station_status": 200,
+      "station_rows_on_page": 25,
+      "next_offset": 25,
+      "coverage": {
+        "state": "updated",
+        "imported": 51,
+        "checked_at": "2026-11-20T18:00:21.087Z",
+        "limited": false,
+        "message": "Locations updated from Open Charge Map. Live availability is not confirmed."
+      },
+      "names": [
+        "Chandni Chowk",
+        "EESL Charging Station ",
+        "EESL Charging Station "
+      ],
+      "connectors_with_known_interface": 19
+    },
+    {
+      "city": "Anand",
+      "place_status": 200,
+      "place_matches": 8,
+      "matched_place": "Anand",
+      "state": "Gujarat",
+      "station_status": 200,
+      "station_rows_on_page": 0,
+      "next_offset": null,
+      "coverage": {
+        "state": "updated",
+        "imported": 0,
+        "checked_at": "2026-11-20T18:00:27.026Z",
+        "limited": false,
+        "message": "Locations updated from Open Charge Map. Live availability is not confirmed."
+      },
+      "names": [],
+      "connectors_with_known_interface": 0
+    }
+  ]
+}

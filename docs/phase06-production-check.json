@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "area": "Worker production CORS",
+      "status": "FAIL",
+      "detail": "Configure wrangler.jsonc env.production.vars.ALLOWED_ORIGINS with the exact HTTPS frontend origin(s)."
+    },
+    {
+      "area": "Worker production guard / quotas",
+      "status": "PASS",
+      "detail": "Production must enable the configuration guard and both rate-limit bindings."
+    },
+    {
+      "area": "VITE_SUPABASE_URL",
+      "status": "PASS",
+      "detail": "Configured HTTPS endpoint; reachability and hosted configuration remain unverified."
+    },
+    {
+      "area": "VITE_API_BASE_URL",
+      "status": "FAIL",
+      "detail": "Set the production HTTPS endpoint before building for split hosting."
+    },
+    {
+      "area": "Frontend Supabase key",
+      "status": "PASS",
+      "detail": "Use only a publishable or legacy anon key."
+    },
+    {
+      "area": "Built bundle secret scan",
+      "status": "PASS",
+      "detail": "Configured local server secrets were not found in JavaScript assets."
+    },
+    {
+      "area": "Static hosting assets",
+      "status": "PASS",
+      "detail": "Headers and SPA fallback copied into build; confirm hosting supports these files."
+    },
+    {
+      "area": "Hosted migrations / RLS",
+      "status": "UNVERIFIED",
+      "detail": "Requires verification in the deployment environment; no production data was modified."
+    },
+    {
+      "area": "Production Worker secrets / CORS",
+      "status": "UNVERIFIED",
+      "detail": "Requires verification in the deployment environment; no production data was modified."
+    },
+    {
+      "area": "Supabase auth email and redirect URLs",
+      "status": "UNVERIFIED",
+      "detail": "Requires verification in the deployment environment; no production data was modified."
+    },
+    {
+      "area": "Authorized routing and charger provider terms / quotas",
+      "status": "UNVERIFIED",
+      "detail": "Requires verification in the deployment environment; no production data was modified."
+    },
+    {
+      "area": "Hosted smoke tests / monitoring",
+      "status": "UNVERIFIED",
+      "detail": "Requires verification in the deployment environment; no production data was modified."
+    }
+  ],
+  "ready": false
+}

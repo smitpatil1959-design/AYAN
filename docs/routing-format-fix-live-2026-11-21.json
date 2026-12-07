@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-21T07:48:39.490119+00:00",
+  "scope": "Authorized read-only hosted-provider checks for representative Vadodara-to-Mumbai endpoints, corrected media negotiation; no account or database writes.",
+  "checks": [
+    {
+      "case": "fastest",
+      "accept": "application/geo+json",
+      "http_status": 200,
+      "route_count": 1,
+      "summary": {
+        "distance": 403675.5,
+        "duration": 16544.5
+      },
+      "geometry_points": 2731
+    },
+    {
+      "case": "shortest",
+      "accept": "application/geo+json",
+      "http_status": 200,
+      "route_count": 1,
+      "summary": {
+        "distance": 399386.0,
+        "duration": 21717.8
+      },
+      "geometry_points": 3772
+    }
+  ]
+}

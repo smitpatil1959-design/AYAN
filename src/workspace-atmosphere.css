@@ -1,0 +1,1203 @@
+/* One AYAN brand palette: ink, heather and yellow, across the driver workspace. */
+@font-face {
+  font-family: "AYAN Display";
+  src: url("/fonts/space-grotesk-variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.workspace.ws-redesign {
+  --ws-accent: #262a33;
+  --ws-soft: #e9e3d8;
+  --ws-theme-line: #cfc8bc;
+  --ws-tint: #f1eee6;
+  --ws-glow-one: #cfc8bc;
+  --ws-glow-two: #ddd6ca;
+  --ws-hero-start: #343841;
+  --ws-hero-end: #262a33;
+  --ws-art: #ffe014;
+  --ws-heather: #cfc8bc;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    145deg,
+    var(--ws-tint),
+    #f8f5ed 55%,
+    var(--ws-soft)
+  );
+  font-family: Manrope, Arial, sans-serif;
+}
+.ws3-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.ws3-ambient {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  opacity: 0.48;
+}
+.ws3-ambient--one {
+  top: -190px;
+  right: -160px;
+  background: radial-gradient(circle, var(--ws-glow-one), transparent 69%);
+  animation: ws3-drift 22s ease-in-out infinite alternate;
+}
+.ws3-ambient--two {
+  top: 540px;
+  left: -330px;
+  background: radial-gradient(circle, var(--ws-glow-two), transparent 70%);
+  animation: ws3-drift 26s ease-in-out -8s infinite alternate-reverse;
+}
+.ws3-backdrop-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background-image: radial-gradient(#817d75 0.65px, transparent 0.8px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(#000, transparent 740px);
+}
+.workspace.ws-redesign .workspace-main {
+  position: relative;
+  z-index: 1;
+}
+.workspace.ws-redesign :is(h1, h2, h3, .vb-title, .ws2-brand) {
+  font-family: "AYAN Display", Manrope, sans-serif;
+  font-weight: 600;
+}
+.workspace.ws-redesign :is(.workspace-content, .uf-page) {
+  padding-top: 28px;
+}
+.workspace.ws-redesign
+  :is(
+    .ws-panel,
+    .uf-vehicle-card,
+    .tc-control-panel,
+    .tc-picker,
+    .sr-panel,
+    .jp-panel,
+    .settings-card
+  ) {
+  box-shadow: 0 10px 34px #34384107;
+}
+.workspace.ws-redesign :is(.button, .uf-primary, .uf-secondary) {
+  min-height: 44px;
+  font-size: 12px;
+}
+.workspace.ws-redesign :is(.button-yellow, .uf-primary):hover:not(:disabled) {
+  box-shadow: 0 7px 20px #aaa49927;
+}
+.workspace.ws-redesign :is(.button-outline, .uf-secondary) {
+  border-color: var(--ws-theme-line);
+}
+.workspace.ws-redesign
+  :is(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: var(--ws-accent);
+}
+.workspace.ws-redesign .ws2-navigation > a:focus-visible {
+  outline-color: var(--yellow);
+}
+.ws2-header {
+  background: #f8f5ed;
+  border-bottom-color: #34384112;
+  box-shadow: 0 4px 24px #262a3305;
+}
+.ws2-brand > span {
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+.ws2-brand:hover > span {
+  transform: rotate(12deg);
+}
+.ws2-navigation {
+  box-shadow: 0 7px 24px #262a331c;
+}
+.ws2-navigation > a {
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.ws2-navigation > a.active {
+  box-shadow: 0 2px 10px #ffe01420;
+}
+.workspace.ws-redesign .uf-active-selector {
+  border-color: var(--ws-theme-line);
+  background: #fffdf7b8;
+}
+.ws2-page-location strong {
+  color: var(--ws-accent);
+}
+.ws2-avatar {
+  background: var(--ws-soft);
+  color: var(--ws-accent);
+}
+
+/* Shared ink headers with heather typography and yellow energy artwork. */
+.workspace.ws-redesign .ws-page-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 194px;
+  padding: 30px 34px;
+  margin: 0 0 28px;
+
+  border: 1px solid #4b4e55;
+  border-radius: 26px;
+
+  background:
+    radial-gradient(ellipse at 80% 110%, #cfc8bc0a, transparent 65%),
+    linear-gradient(110deg, var(--ws-hero-start), var(--ws-hero-end));
+
+  box-shadow:
+    inset 0 1px #ffffff12,
+    0 12px 32px #262a3312;
+  animation: ws3-enter 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.workspace.ws-redesign .ws-page-intro::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 1px solid #ffffff60;
+  top: -250px;
+  left: 25%;
+}
+.workspace.ws-redesign .ws-page-intro-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+.workspace.ws-redesign .ws-page-intro .ws-kicker {
+  color: var(--yellow);
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  font-weight: 750;
+}
+.workspace.ws-redesign .ws-page-intro h1 {
+  font-size: clamp(31px, 3vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -1.7px;
+  margin: 12px 0;
+
+  color: #f1eee6;
+}
+.workspace.ws-redesign .ws-page-intro p {
+  color: var(--ws-heather);
+  font-size: 13px;
+  max-width: 570px;
+}
+.workspace.ws-redesign .ws-page-intro-actions {
+  position: relative;
+  z-index: 2;
+  margin-left: auto;
+  flex-shrink: 0;
+  max-width: 285px;
+}
+.workspace.ws-redesign .ws-page-intro-actions .button-outline,
+.workspace.ws-redesign .ws-page-intro-actions .uf-secondary {
+  background: #fffdf7d9;
+  color: #343841;
+}
+.ws3-page-art {
+  position: absolute;
+  width: 182px;
+  height: 182px;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ws-art);
+  pointer-events: none;
+  opacity: 0.65;
+}
+.ws-page-intro:has(.ws-page-intro-actions) .ws3-page-art {
+  right: 205px;
+  opacity: 0.3;
+}
+.ws3-art-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: ws3-orbit 38s linear infinite;
+}
+.ws3-art-symbol {
+  position: absolute;
+  inset: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: #ffffff30;
+  border: 1px solid #ffffff50;
+  box-shadow: inset 0 1px #fff5;
+  animation: ws3-float 8s ease-in-out infinite;
+}
+.ws3-art-spark {
+  position: absolute;
+  height: 10px;
+  width: 10px;
+  border-radius: 3px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.ws3-art-spark--one {
+  right: 0;
+  top: 40px;
+}
+.ws3-art-spark--two {
+  left: 9px;
+  bottom: 31px;
+  width: 6px;
+  height: 6px;
+  opacity: 0.6;
+}
+.ws3-page-art--garage .ws3-art-symbol {
+  border-radius: 50% 50% 22px 22px;
+}
+.ws3-page-art--chargers .ws3-art-symbol {
+  border-radius: 50%;
+}
+.ws3-page-art--compare .ws3-art-symbol {
+  transform: rotate(-8deg);
+}
+.ws3-page-art--readiness .ws3-art-symbol {
+  border-radius: 40px 40px 55px 55px;
+}
+.ws3-page-art--settings .ws3-art-symbol {
+  border-radius: 50%;
+}
+
+/* Overview: heather vehicle showcase beside the ink charging concierge. */
+.workspace.ws-redesign .ws2-my-electric {
+  border-color: #cfc8bc;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 90% 5%, #fffdf7, transparent 55%),
+    linear-gradient(140deg, #f8f5ed, #e9e3d8 55%, #e9e3d8);
+  box-shadow:
+    inset 0 1px #fff9,
+    0 12px 34px #63625f0a;
+  animation: ws3-enter 0.7s 0.07s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.workspace.ws-redesign .ws2-card-top {
+  color: #63625f;
+}
+.workspace.ws-redesign .ws2-card-top .ws-kicker {
+  color: #63625f;
+}
+.workspace.ws-redesign .ws2-vehicle-heading h2 {
+  font-size: clamp(25px, 2.5vw, 35px);
+  letter-spacing: -1.2px;
+}
+.workspace.ws-redesign .ws2-vehicle-heading p {
+  color: #63625f;
+  font-size: 12px;
+}
+.workspace.ws-redesign .ws2-selected-badge {
+  color: #4b4e55;
+  background: #ffe01470;
+  border-color: #aaa49970;
+  font-size: 10px;
+}
+.workspace.ws-redesign .ws2-vehicle-stage {
+  position: relative;
+  isolation: isolate;
+  height: 230px;
+  margin-block: 18px 10px;
+}
+.workspace.ws-redesign .ws2-vehicle-stage::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 82%;
+  height: 40px;
+  bottom: 10%;
+  left: 9%;
+  border: 1px solid #817d7530;
+  border-radius: 50%;
+  box-shadow:
+    0 10px 0 -8px #817d7526,
+    0 25px 0 -18px #817d7516;
+  z-index: -1;
+}
+.workspace.ws-redesign .ws2-vehicle-stage .vehicle-photo {
+  background: transparent;
+}
+.workspace.ws-redesign .ws2-vehicle-stage img {
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .workspace.ws-redesign .ws2-my-electric:hover .ws2-vehicle-stage img {
+    transform: translateY(-7px);
+  }
+}
+.workspace.ws-redesign .ws2-vehicle-facts {
+  border-top-color: #817d7530;
+}
+.workspace.ws-redesign .ws2-vehicle-facts > div {
+  color: #63625f;
+}
+.workspace.ws-redesign .ws2-vehicle-facts span {
+  color: #63625f;
+  font-size: 10px;
+}
+.workspace.ws-redesign .ws2-vehicle-facts strong {
+  color: #262a33;
+}
+.workspace.ws-redesign .ws2-vehicle-facts > a {
+  background: #f8f5edc9;
+  color: #63625f;
+}
+.workspace.ws-redesign .ws2-charge-search {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 26px;
+
+  border: 1px solid #4b4e55;
+
+  background:
+    radial-gradient(ellipse at 105% -10%, #cfc8bc12 0, transparent 55%),
+    linear-gradient(145deg, #343841, #262a33 75%);
+  box-shadow: 0 14px 34px #34384122;
+  animation: ws3-enter 0.7s 0.14s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.workspace.ws-redesign .ws2-charge-search::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid #e9e3d819;
+  border-radius: 50%;
+  top: -130px;
+  right: -60px;
+  box-shadow:
+    0 0 0 30px #ddd6ca05,
+    0 0 0 60px #ddd6ca04;
+  z-index: -1;
+}
+.workspace.ws-redesign .ws2-charge-search h2 {
+  font-size: clamp(29px, 2.8vw, 40px);
+  letter-spacing: -1.5px;
+}
+.workspace.ws-redesign .ws2-charge-search h2 > span {
+  color: #cfc8bc;
+}
+.workspace.ws-redesign .ws2-charge-search > p {
+  color: #ddd6ca;
+  font-size: 12px;
+}
+.workspace.ws-redesign .ws2-charge-heading .ws-kicker {
+  color: #ddd6ca;
+  font-size: 9px;
+}
+.workspace.ws-redesign .ws2-charge-heading > span:last-child {
+  background: #ffffff0a;
+  border-color: #e9e3d82e;
+  box-shadow: inset 0 1px #ffffff12;
+}
+.workspace.ws-redesign .ws2-search-field {
+  box-shadow: 0 7px 22px #262a3325;
+}
+.workspace.ws-redesign .ws2-search-field:focus-within {
+  box-shadow:
+    0 0 0 3px #ffe01430,
+    0 7px 22px #262a3325;
+}
+.workspace.ws-redesign .ws2-search-field .button:hover > svg {
+  transform: translateX(3px);
+}
+.workspace.ws-redesign .ws2-search-field .button > svg {
+  transition: transform 0.2s;
+}
+.workspace.ws-redesign .ws2-section-title {
+  margin-block: 32px 18px;
+}
+.workspace.ws-redesign .ws2-section-title h2 {
+  font-size: 25px;
+  letter-spacing: -0.8px;
+}
+.workspace.ws-redesign .ws2-task-card {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  border-radius: 21px;
+  min-height: 142px;
+  border-color: #cfc8bc;
+  background: linear-gradient(125deg, #e9e3d8, #f1eee6);
+  box-shadow:
+    inset 0 1px #fffc,
+    0 8px 22px #262a3306;
+  animation: ws3-enter 0.7s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.workspace.ws-redesign .ws2-task-card::before {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  right: -80px;
+  bottom: -85px;
+  border: 14px solid #817d751a;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.workspace.ws-redesign .ws2-task-card:nth-child(2) {
+  animation-delay: 0.28s;
+}
+.workspace.ws-redesign .ws2-task-card:nth-child(3) {
+  animation-delay: 0.36s;
+}
+.workspace.ws-redesign .ws2-task-card .ws2-task-icon {
+  background: #262a33;
+
+  color: var(--yellow);
+
+  border: 1px solid #262a33;
+  box-shadow: 0 4px 12px #63625f0a;
+}
+.workspace.ws-redesign .ws2-task-card small {
+  color: #4b4e55;
+  font-size: 9px;
+}
+.workspace.ws-redesign .ws2-task-card h3 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.workspace.ws-redesign .ws2-task-card p {
+  color: #63625f;
+  font-size: 11px;
+}
+.workspace.ws-redesign .ws2-task-card > svg:last-child {
+  color: #63625f;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+@media (hover: hover) {
+  .workspace.ws-redesign .ws2-task-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px #34384115;
+    border-color: #817d75;
+  }
+  .workspace.ws-redesign .ws2-task-card:hover > svg:last-child {
+    transform: translate(3px, -3px);
+  }
+}
+.workspace.ws-redesign .ws-recent {
+  background: linear-gradient(145deg, #fffdf7, #f1eee6);
+  border-color: #ddd6ca;
+  border-radius: 23px;
+}
+.workspace.ws-redesign .ws-history-empty {
+  background: #ffffff80;
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .ws-recent-icon {
+  background: #ddd6ca;
+  color: #817d75;
+}
+.workspace.ws-redesign .ws-next-step {
+  background:
+    radial-gradient(ellipse at 100% 0, #cfc8bc12, transparent 75%),
+    linear-gradient(135deg, #343841, #262a33);
+  border-color: #63625f;
+  border-radius: 23px;
+  color: #fffdf7;
+}
+.workspace.ws-redesign .ws-next-step :is(h2, .ws-subtle-link, .ws-kicker) {
+  color: #f8f5ed;
+}
+.workspace.ws-redesign .ws-next-step p {
+  color: #e9e3d8;
+  font-size: 12px;
+}
+.workspace.ws-redesign .ws-next-step .ws-private-note {
+  color: #ddd6ca;
+  border-color: #ffffff26;
+}
+
+/* Garage: neutral showroom surfaces and yellow selection details. */
+.workspace.ws-redesign .uf-vehicle-card {
+  background: linear-gradient(145deg, #f8f5ed, #e9e3d8);
+  border-color: #cfc8bc;
+  border-radius: 24px;
+  animation: ws3-enter 0.65s 0.08s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.workspace.ws-redesign .uf-vehicle-card:nth-child(3n + 2) {
+  animation-delay: 0.16s;
+}
+.workspace.ws-redesign .uf-vehicle-card:nth-child(3n) {
+  animation-delay: 0.24s;
+}
+.workspace.ws-redesign .uf-vehicle-card.uf-is-active {
+  border: 2px solid #42463e;
+  background:
+    radial-gradient(ellipse at 80% 8%, #ffe0141a, transparent 55%),
+    linear-gradient(135deg, #fffdf7, #f2ede1);
+  box-shadow:
+    inset 0 4px var(--yellow),
+    0 0 0 4px #ffe01424,
+    0 12px 36px #262a3314;
+}
+.workspace.ws-redesign .uf-vehicle-card > .vehicle-photo {
+  background: transparent;
+  border: 0;
+}
+.workspace.ws-redesign .uf-card-specs {
+  background: #fffdf78c;
+  border: 1px solid #ffffff60;
+}
+.workspace.ws-redesign .uf-card-specs > div > span {
+  color: #63625f;
+  font-size: 10px;
+}
+.workspace.ws-redesign .uf-vehicle-card h2 {
+  font-size: 27px;
+}
+.workspace.ws-redesign .uf-card-actions {
+  border-color: #63625f26;
+}
+.workspace.ws-redesign .uf-add-card {
+  border-color: #aaa499;
+  background: linear-gradient(145deg, #f8f5edb3, #e9e3d870);
+  color: #63625f;
+}
+.workspace.ws-redesign
+  :is(.uf-editor, .uf-detail-panel, .uf-simple-confirm, .uf-confirm-vehicle) {
+  border-color: var(--ws-theme-line);
+  box-shadow: 0 12px 32px #63625f07;
+}
+.workspace.ws-redesign .uf-confirm-vehicle {
+  background: linear-gradient(145deg, #e9e3d8, #f1eee6);
+}
+.workspace.ws-redesign .uf-heading {
+  border-radius: 23px;
+  border: 1px solid var(--ws-theme-line);
+  padding: 26px;
+  background: linear-gradient(115deg, var(--ws-hero-start), var(--ws-hero-end));
+
+  color: #f1eee6;
+}
+.workspace.ws-redesign .uf-heading h1 {
+  font-size: clamp(29px, 3vw, 43px);
+
+  color: #f1eee6;
+}
+.workspace.ws-redesign .vb-browser .vb-header {
+  border-color: #4b4e55;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 100% 0, #4b4e55, transparent 65%),
+    linear-gradient(120deg, #262a33, #343841);
+  padding: 28px;
+}
+.workspace.ws-redesign .vb-browser :is(.vb-title, .vb-collection-stats strong) {
+  color: #f8f5ed;
+}
+.workspace.ws-redesign
+  .vb-browser
+  :is(.vb-eyebrow, .vb-subtitle, .vb-collection-stats) {
+  color: #ddd6ca;
+}
+.workspace.ws-redesign .vb-connection-card {
+  background: #ffffff0b;
+  border: 1px solid #ffffff1c;
+  box-shadow: none;
+}
+.workspace.ws-redesign .vb-sidebar {
+  background: #e9e3d8c4;
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .vb-family-pill {
+  background: #f8f5edb3;
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .vb-family-pill.active {
+  background: #ffe014;
+  color: #343841;
+  border-color: #cfc8bc;
+  box-shadow: 0 3px 10px #aaa49920;
+}
+.workspace.ws-redesign .vb-card {
+  background: linear-gradient(145deg, #fffdf7, #f1eee6);
+  border-color: #ddd6ca;
+  box-shadow: 0 7px 20px #4b4e5506;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.workspace.ws-redesign .vb-card.selected {
+  background: linear-gradient(145deg, #f8f5ed, #f1eee6);
+  border-color: #aaa499;
+}
+.workspace.ws-redesign .vb-card-image {
+  background: transparent;
+}
+@media (hover: hover) {
+  .workspace.ws-redesign .vb-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 25px #63625f14;
+  }
+}
+
+/* ChargeReady: ink search console and heather surfaces; map colors are untouched. */
+.workspace.ws-redesign .cr-hero .ws-page-intro {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+
+  border: 1px solid #4b4e55;
+  border-radius: 24px;
+
+  background: linear-gradient(120deg, var(--ws-hero-start), var(--ws-hero-end));
+}
+.workspace.ws-redesign .cr-hero .ws3-page-art {
+  opacity: 0.24;
+  right: 12px;
+}
+.workspace.ws-redesign .cr-vehicle {
+  background: linear-gradient(135deg, #e9e3d8, #f8f5ed);
+  border-color: #cfc8bc;
+  box-shadow: 0 8px 24px #63625f0a;
+}
+.workspace.ws-redesign .cr-search {
+  background: linear-gradient(115deg, #343841, #4b4e55);
+  border-color: #63625f;
+  border-radius: 21px;
+  padding: 14px;
+  box-shadow: 0 10px 25px #34384112;
+}
+.workspace.ws-redesign .cr-search-input {
+  background: #fffdf7;
+  border-radius: 12px;
+  padding: 0 14px;
+  color: #63625f;
+}
+.workspace.ws-redesign .cr-search .cr-locate {
+  background: #ffffff12;
+  color: #f8f5ed;
+  border-color: #f1eee633;
+}
+.workspace.ws-redesign .cr-toolbar {
+  padding: 16px;
+  border: 1px solid #ddd6ca;
+  border-radius: 16px;
+  background: #f8f5eda6;
+}
+.workspace.ws-redesign .cr-map-column {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #ddd6ca;
+  box-shadow: 0 16px 40px #4b4e5515;
+}
+.workspace.ws-redesign .cr-station-card {
+  background: linear-gradient(130deg, #fffdf7, #f8f5ed);
+  border-color: #ddd6ca;
+  border-radius: 19px;
+  box-shadow: 0 6px 20px #4b4e5505;
+}
+.workspace.ws-redesign .cr-station-card.cr-selected {
+  border-color: #63625f;
+  background: #f1eee6;
+}
+.workspace.ws-redesign .cr-result-tabs button[aria-pressed="true"] {
+  background: #63625f;
+  color: #fffdf7;
+}
+.workspace.ws-redesign .cr-filter-panel {
+  background: #f8f5ed;
+  border-color: #ddd6ca;
+  border-radius: 19px;
+}
+
+/* TrueCost: heather control surfaces and clear ink pricing typography. */
+.workspace.ws-redesign .tc-vehicle {
+  background: linear-gradient(110deg, #e9e3d8, #f1eee6);
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .tc-control-panel {
+  background: linear-gradient(145deg, #f1eee6, #e9e3d8);
+  border-color: #cfc8bc;
+  border-radius: 23px;
+}
+.workspace.ws-redesign .tc-controls > label {
+  background: #fffdf7c9;
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .tc-controls strong {
+  color: #262a33;
+  font-family: "AYAN Display", sans-serif;
+  font-size: 38px;
+}
+.workspace.ws-redesign .tc-controls input[type="range"] {
+  accent-color: #262a33;
+}
+.workspace.ws-redesign .tc-picker {
+  background: linear-gradient(145deg, #f8f5ed, #f1eee6);
+  border-color: #cfc8bc;
+  border-radius: 23px;
+}
+.workspace.ws-redesign .tc-options > button {
+  background: #fffdf7c9;
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .tc-options > button[aria-pressed="true"] {
+  background: #e9e3d8;
+  border-color: #817d75;
+}
+.workspace.ws-redesign .tc-selected > label {
+  background: #e9e3d8;
+}
+.workspace.ws-redesign .tc-card {
+  border-color: #cfc8bc;
+  background: linear-gradient(160deg, #fffdf7, #f8f5ed);
+  border-radius: 23px;
+}
+.workspace.ws-redesign .tc-price {
+  font-family: "AYAN Display", sans-serif;
+  font-size: 42px;
+  color: #4b4e55;
+}
+.workspace.ws-redesign .tc-breakdown {
+  background: #e9e3d8;
+}
+.workspace.ws-redesign .tc-source {
+  background: #f1eee6;
+}
+.workspace.ws-redesign .tc-chart {
+  background: linear-gradient(130deg, #f8f5ed, #f1eee6);
+  border-color: #ddd6ca;
+}
+.workspace.ws-redesign .tc-history {
+  background: #f1eee6b3;
+  border-color: #cfc8bc;
+}
+
+/* SafeRoute: shared neutral surfaces; provider and uncertainty states stay intact. */
+.workspace.ws-redesign .sr-planner {
+  background: linear-gradient(155deg, #f8f5ed, #f1eee6);
+  border-color: #cfc8bc;
+  border-radius: 24px;
+}
+.workspace.ws-redesign .sr-selected-ev {
+  background: #ddd6ca;
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .sr-slider {
+  background: #fffdf7e6;
+  border-color: #ddd6ca;
+}
+.workspace.ws-redesign .sr-slider input[type="range"] {
+  accent-color: #262a33;
+}
+.workspace.ws-redesign .sr-step {
+  color: #63625f;
+  background: #e9e3d8;
+}
+.workspace.ws-redesign .sr-empty {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%, #e9e3d8, transparent 70%),
+    linear-gradient(150deg, #e9e3d8, #f1eee6);
+  border-color: #cfc8bc;
+  border-radius: 25px;
+  box-shadow:
+    inset 0 1px #fffa,
+    0 10px 30px #63625f09;
+}
+.workspace.ws-redesign .sr-empty-orbit {
+  background: #fffdf791;
+  border-color: #cfc8bc;
+  color: #817d75;
+  box-shadow:
+    0 0 0 14px #ffffff30,
+    0 0 0 28px #ffffff19;
+  animation: ws3-float 8s ease-in-out infinite;
+}
+.workspace.ws-redesign .sr-route-options > .sr-route-option {
+  border-color: #cfc8bc;
+  background: #f8f5ed;
+}
+.workspace.ws-redesign .sr-route-options > .sr-route-option.selected {
+  background: #e9e3d8;
+  border-color: #aaa499;
+}
+.workspace.ws-redesign .sr-metrics > div {
+  background: #f1eee6;
+}
+.workspace.ws-redesign .sr-stop-numbers {
+  background: #f1eee6;
+}
+.workspace.ws-redesign .sr-saved {
+  background: #f8f5edbf;
+  border-color: #cfc8bc;
+}
+
+/* JourneyProof: a heather travel folio; semantic status colors remain intact. */
+.workspace.ws-redesign .jp-management {
+  background: linear-gradient(125deg, #f1eee6, #e9e3d8);
+  border-color: #cfc8bc;
+  border-radius: 23px;
+}
+.workspace.ws-redesign .jp-management > summary {
+  color: #63625f;
+}
+.workspace.ws-redesign .jp-setup > .jp-generator {
+  background: linear-gradient(150deg, #ddd6ca, #f1eee6);
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .jp-setup > .jp-saved {
+  background: linear-gradient(150deg, #e9e3d8, #f1eee6);
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .jp-document {
+  border-color: #cfc8bc;
+  border-top: 5px solid #817d75;
+  background: #fffdf7f2;
+  box-shadow: 0 14px 40px #3438410a;
+}
+.workspace.ws-redesign .jp-document-heading {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #ddd6ca;
+}
+.workspace.ws-redesign .jp-overview > .jp-panel {
+  background: linear-gradient(135deg, #f1eee6, #f1eee6);
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .jp-panel.jp-evidence-panel {
+  background: #f1eee6;
+  border-color: #cfc8bc;
+}
+.workspace.ws-redesign .jp-sharing {
+  background: #f1eee6;
+  border-color: #cfc8bc;
+}
+
+/* Settings: neutral forms and a contrasting ink account card. */
+.workspace.ws-redesign .ws2-settings-tabs {
+  background: #ddd6cab3;
+  border-color: #cfc8bc;
+  padding: 6px;
+  border-radius: 15px;
+}
+.workspace.ws-redesign .ws2-settings-tabs > button {
+  color: #63625f;
+  border-radius: 10px;
+  min-height: 42px;
+  font-size: 12px;
+}
+.workspace.ws-redesign .ws2-settings-tabs > button[aria-pressed="true"] {
+  color: var(--yellow);
+
+  background: #262a33;
+  box-shadow: 0 4px 12px #63625f22;
+}
+.workspace.ws-redesign :is(.settings-card, .settings-security) {
+  background: linear-gradient(140deg, #fffdf7, #f1eee6);
+  border-color: #cfc8bc;
+  border-radius: 24px;
+  animation: ws3-enter 0.55s 0.07s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.workspace.ws-redesign .settings-card h2 {
+  font-size: 27px;
+  color: #63625f;
+}
+.workspace.ws-redesign .settings-card label {
+  color: #4b4e55;
+}
+.workspace.ws-redesign .ws2-settings-identity {
+  background:
+    radial-gradient(ellipse at 100% 0, #cfc8bc12, transparent 70%),
+    linear-gradient(145deg, #343841, #262a33);
+  border-color: #817d75;
+  color: #f8f5ed;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px #4b4e5520;
+}
+.workspace.ws-redesign .ws2-settings-identity h2 {
+  color: #f8f5ed;
+  font-size: 25px;
+}
+.workspace.ws-redesign .ws2-settings-identity > p {
+  color: #e9e3d8;
+  font-size: 12px;
+}
+.workspace.ws-redesign .ws2-settings-identity .ws2-account-avatar {
+  background: #cfc8bc;
+  color: #4b4e55;
+  border: 4px solid #ffffff1c;
+}
+.workspace.ws-redesign .ws2-settings-identity :is(details, summary, small) {
+  color: #e9e3d8;
+  border-color: #ffffff25;
+}
+.workspace.ws-redesign .ws2-settings-identity > a {
+  color: #f1eee6;
+  border-color: #ffffff25;
+}
+.workspace.ws-redesign .settings-security .ws2-task-icon {
+  background: #ddd6ca;
+  color: #63625f;
+}
+
+@keyframes ws3-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ws3-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-55px, 36px, 0);
+  }
+}
+@keyframes ws3-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ws3-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .workspace.ws-redesign .ws2-task-card {
+    padding: 21px 18px;
+    gap: 12px;
+  }
+  .workspace.ws-redesign .ws2-task-card h3 {
+    font-size: 16px;
+  }
+  .workspace.ws-redesign .ws2-task-card p {
+    font-size: 10px;
+  }
+  .workspace.ws-redesign
+    .ws-page-intro:has(.ws-page-intro-actions)
+    .ws3-page-art {
+    opacity: 0.17;
+    right: 175px;
+  }
+}
+@media (max-width: 850px) {
+  .workspace.ws-redesign .ws-page-intro {
+    padding: 26px;
+    min-height: 180px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .workspace.ws-redesign .ws-page-intro-actions {
+    max-width: none;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+  .workspace.ws-redesign .ws3-page-art {
+    opacity: 0.24;
+    right: 20px;
+    width: 150px;
+    height: 150px;
+  }
+  .workspace.ws-redesign
+    .ws-page-intro:has(.ws-page-intro-actions)
+    .ws3-page-art {
+    right: 20px;
+    opacity: 0.17;
+  }
+  .workspace.ws-redesign .ws2-vehicle-stage {
+    height: 185px;
+  }
+  .workspace.ws-redesign .ws2-task-card {
+    min-height: 116px;
+  }
+  .workspace.ws-redesign .ws2-task-card h3 {
+    font-size: 18px;
+  }
+  .workspace.ws-redesign .ws2-task-card p {
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .workspace.ws-redesign :is(.workspace-content, .uf-page) {
+    padding-top: 20px;
+  }
+  .workspace.ws-redesign .ws-page-intro {
+    padding: 25px 22px;
+    border-radius: 22px;
+    min-height: 180px;
+    margin-bottom: 23px;
+  }
+  .workspace.ws-redesign .ws-page-intro h1 {
+    font-size: 33px;
+    letter-spacing: -1.5px;
+    max-width: 95%;
+  }
+  .workspace.ws-redesign .ws-page-intro p {
+    font-size: 12px;
+  }
+  .workspace.ws-redesign .ws-page-intro .ws-kicker {
+    font-size: 8px;
+  }
+  .workspace.ws-redesign .ws3-page-art {
+    width: 130px;
+    height: 130px;
+    right: -12px;
+    opacity: 0.16;
+  }
+  .workspace.ws-redesign
+    .ws-page-intro:has(.ws-page-intro-actions)
+    .ws3-page-art {
+    right: -12px;
+    opacity: 0.14;
+  }
+  .workspace.ws-redesign .ws-page-intro-actions {
+    width: 100%;
+  }
+  .workspace.ws-redesign .ws-page-intro-actions > :last-child {
+    margin-left: 0;
+  }
+  .workspace.ws-redesign .ws2-my-electric {
+    padding: 23px 21px 0;
+    border-radius: 24px;
+  }
+  .workspace.ws-redesign .ws2-vehicle-stage {
+    height: 195px;
+  }
+  .workspace.ws-redesign .ws2-vehicle-heading h2 {
+    font-size: 28px;
+  }
+  .workspace.ws-redesign .ws2-charge-search {
+    padding: 26px 23px;
+    border-radius: 24px;
+  }
+  .workspace.ws-redesign .ws2-charge-search h2 {
+    font-size: 35px;
+  }
+  .workspace.ws-redesign .ws2-task-card {
+    padding: 22px;
+  }
+  .workspace.ws-redesign .ws2-section-title h2 {
+    font-size: 25px;
+  }
+  .workspace.ws-redesign .cr-hero .ws-page-intro {
+    padding: 25px 22px;
+  }
+  .workspace.ws-redesign .cr-toolbar {
+    padding: 12px;
+  }
+  .workspace.ws-redesign .uf-heading {
+    padding: 23px 20px;
+  }
+  .workspace.ws-redesign .vb-browser .vb-header {
+    padding: 24px 20px;
+  }
+  .workspace.ws-redesign .ws2-settings-tabs > button {
+    padding-inline: 10px;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .workspace.ws-redesign .tc-price {
+    font-size: 36px;
+  }
+  .ws3-ambient {
+    width: 420px;
+    height: 420px;
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace.ws-redesign
+    :is(
+      .ws-page-intro,
+      .ws3-ambient,
+      .ws3-art-orbit,
+      .ws3-art-symbol,
+      .ws2-my-electric,
+      .ws2-charge-search,
+      .ws2-task-card,
+      .uf-vehicle-card,
+      .sr-empty-orbit,
+      .settings-card,
+      .settings-security
+    ) {
+    animation: none;
+  }
+  .workspace.ws-redesign
+    :is(
+      .ws2-task-card,
+      .vb-card,
+      .ws2-vehicle-stage img,
+      .ws2-brand > span,
+      .ws2-task-card > svg:last-child,
+      .ws2-search-field .button > svg
+    ) {
+    transition: none;
+    transform: none;
+  }
+}
+@media print {
+  .workspace.ws-redesign {
+    background: white;
+  }
+  .ws3-backdrop,
+  .ws3-page-art {
+    display: none;
+  }
+  .workspace.ws-redesign .ws-page-intro {
+    background: white;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    min-height: auto;
+  }
+  .workspace.ws-redesign
+    :is(.jp-document, .jp-panel, .jp-overview > .jp-panel) {
+    background: white;
+    box-shadow: none;
+  }
+}
+
+.workspace.ws-redesign .uf-heading p {
+  color: var(--ws-heather);
+}
+.workspace.ws-redesign .uf-heading .eyebrow {
+  color: var(--yellow);
+}
+@media print {
+  .workspace.ws-redesign :is(.ws-page-intro, .uf-heading) {
+    background: white;
+    color: #262a33;
+  }
+  .workspace.ws-redesign
+    :is(.ws-page-intro, .uf-heading)
+    :is(h1, p, .ws-kicker, .eyebrow) {
+    color: #262a33;
+  }
+}

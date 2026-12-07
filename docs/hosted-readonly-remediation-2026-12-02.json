@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-03T05:11:36.636Z",
+  "production_certified": false,
+  "scope": "Read-only Auth configuration boolean and Data API HEAD/count probes. This does not verify migration history, RLS, authenticated saves, live status or deployment.",
+  "checks": [
+    {
+      "name": "google_provider",
+      "status": "UNVERIFIED",
+      "reason": "NETWORK_OR_TIMEOUT"
+    },
+    {
+      "name": "calculated_columns_charging_comparisons",
+      "status": "UNVERIFIED",
+      "reason": "NETWORK_OR_TIMEOUT"
+    },
+    {
+      "name": "calculated_columns_journey_plans",
+      "status": "UNVERIFIED",
+      "reason": "NETWORK_OR_TIMEOUT"
+    },
+    {
+      "name": "calculated_columns_journeyproof_summaries",
+      "status": "UNVERIFIED",
+      "reason": "NETWORK_OR_TIMEOUT"
+    },
+    {
+      "name": "reviewed_published_variants",
+      "status": "UNVERIFIED",
+      "reason": "NETWORK_OR_TIMEOUT"
+    },
+    {
+      "name": "active_india_directory_stations",
+      "status": "UNVERIFIED",
+      "reason": "NETWORK_OR_TIMEOUT"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-02T05:32:15.744402+00:00",
+  "production_certified": false,
+  "checks": [
+    {
+      "name": "backend_auth_sql",
+      "passed": 47,
+      "failed": 0,
+      "scope": "local engineering fixtures and actual isolated SQL; not real hosted identities/operators"
+    },
+    {
+      "name": "calculations_discovery",
+      "passed": 96,
+      "failed": 0,
+      "scope": "local engineering fixtures and actual isolated SQL; not real hosted identities/operators"
+    }
+  ],
+  "secret_scan": {
+    "files_checked": 36,
+    "matching_files": 0
+  },
+  "typecheck": "UNVERIFIED_prior_execution_review_block",
+  "build": "UNVERIFIED_prior_execution_review_block",
+  "browser": "UNVERIFIED_prior_execution_review_block",
+  "supabase_management": "BLOCKED_permission_denied_for_configured_project",
+  "hosted_migration": "NOT_APPLIED",
+  "deployment": "NOT_PERFORMED",
+  "report": "docs/PRODUCTION-HARDENING-2026-12-02.md"
+}

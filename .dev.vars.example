@@ -1,0 +1,29 @@
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+
+# Obtain through authorized Open Charge Map registration; server-only.
+OCM_API_KEY=
+VDYUT_FEED_ENABLED=true
+# Public CPO feed: requires the vdyut_operator_feed database setup first; no operator key needed.
+# The API key stays in the Worker environment. Obtain it through authorized OCM registration.
+# Existing Supabase variables above remain required.
+# OCM_API_KEY=your_authorized_key
+#
+# Required for securely saving calculated comparisons, journeys and JourneyProof.
+# Obtain the secret/service_role key from this project's Supabase API settings.
+# Keep it in Worker secrets only. NEVER use a VITE_ variable.
+# SUPABASE_SERVICE_ROLE_KEY=your_trusted_worker_only_service_key
+# Scheduled ingestion is separately opt-in:
+# STATION_SYNC_ENABLED=true
+# Without a schedule, an authenticated administrator can run bounded imports.
+# SafeRoute: server-only routing configuration. Review provider terms before opting in.
+# ORS_USE_AUTHORIZED=true
+# ORS_API_KEY=your_authorized_hosted_key
+# ORS_BASE_URL=https://api.heigit.org/openrouteservice
+# An authorized self-hosted ORS HTTPS endpoint is supported; geocoding may be unavailable.
+# City-only charging search uses a cached Photon/OpenStreetMap place lookup on submit.
+# Moderate usage of the public endpoint only; configure an approved self-hosted
+# Photon origin here for higher traffic. This never replaces the road-routing provider.
+# PLACE_SEARCH_BASE_URL=https://your-approved-photon-origin
+# Bounded station coverage updates happen automatically for searched Indian areas
+# when OCM_API_KEY and the Worker-only SUPABASE_SERVICE_ROLE_KEY are configured.

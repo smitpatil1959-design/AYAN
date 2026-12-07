@@ -1,0 +1,1628 @@
+{
+  "checked_on": "2026-12-02",
+  "model_count": 123,
+  "bundled_version_count": 65,
+  "models_with_bundled_specifications": 31,
+  "models_without_bundled_specifications": 92,
+  "note": "Identity coverage and sourced specification coverage are separate. Hosted reviewed catalog versions may add coverage at runtime. No unpublished values or real vehicle telemetry are inferred.",
+  "models": [
+    {
+      "id": "tata-nexon-ev",
+      "name": "Tata Nexon EV",
+      "manufacturer": "Tata",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "tata-nexon-45-original-4608-brochure",
+          "version": "45 · 46.08 kWh (earlier brochure)",
+          "battery_kwh": 46.08,
+          "range_km": 489,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tatamotors.com/content/dam/tml/ev/products/nexon/year-2023/ev/promoting-vc/brochure/nexon-ev-45-brochure.pdf",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-nexon-30-mr45-brochure",
+          "version": "MR · 30 kWh",
+          "battery_kwh": 30,
+          "range_km": 275,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tatamotors.com/content/dam/tml/ev/products/nexon/year-2024/ev/promoting-vc/brochure/nexon-ev-mr-and-45-brochure.pdf",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-nexon-45-mr45-brochure",
+          "version": "45 · 45 kWh",
+          "battery_kwh": 45,
+          "range_km": 489,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tatamotors.com/content/dam/tml/ev/products/nexon/year-2024/ev/promoting-vc/brochure/nexon-ev-mr-and-45-brochure.pdf",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-nexonev-prime302kwh-20261202",
+          "version": "Prime · 30.2 kWh",
+          "battery_kwh": 30.2,
+          "range_km": 265,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-nexonev-max405kwh-20261202",
+          "version": "Max · 40.5 kWh",
+          "battery_kwh": 40.5,
+          "range_km": 375,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-nexonev-lr405kwh-20261202",
+          "version": "LR · 40.5 kWh",
+          "battery_kwh": 40.5,
+          "range_km": 390,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "tata-xpres-t-ev",
+      "name": "Tata Xpres-T EV",
+      "manufacturer": "Tata",
+      "category_id": "sedan",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "tata-xpres-tev-xpres-t215kwh-20261202",
+          "version": "Xpres-T · 21.5 kWh",
+          "battery_kwh": 21.5,
+          "range_km": 213,
+          "range_cycle": "MIDC Part 1",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-xpres-tev-et255kwh-20261202",
+          "version": "ET++ · 25.5 kWh",
+          "battery_kwh": 25.5,
+          "range_km": 277,
+          "range_cycle": "MIDC Part 1",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "tata-tigor-ev",
+      "name": "Tata Tigor EV",
+      "manufacturer": "Tata",
+      "category_id": "sedan",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "tata-tigorev-ziptron26kwh-20261202",
+          "version": "Ziptron · 26 kWh",
+          "battery_kwh": 26,
+          "range_km": 265,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-tigorev-ziptron24kwh-20261202",
+          "version": "Ziptron · 24 kWh",
+          "battery_kwh": 24,
+          "range_km": 250,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "tata-tiago-ev",
+      "name": "Tata Tiago EV",
+      "manufacturer": "Tata",
+      "category_id": "hatchback",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "tata-tiagoev-mr192kwhsupportspecification-20261202",
+          "version": "MR · 19.2 kWh (support specification)",
+          "battery_kwh": 19.2,
+          "range_km": 221,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-tiagoev-lr24kwhsupportspecification-20261202",
+          "version": "LR · 24 kWh (support specification)",
+          "battery_kwh": 24,
+          "range_km": 275,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "tata-punch-ev",
+      "name": "Tata Punch EV",
+      "manufacturer": "Tata",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "tata-punchev-2024launch25kwh-20261202",
+          "version": "2024 launch · 25 kWh",
+          "battery_kwh": 25,
+          "range_km": 315,
+          "range_cycle": "MIDC · 2024 launch specification",
+          "source": "https://www.tatamotors.com/press-releases/tata-passenger-electric-mobility-launches-its-first-pure-ev-punch-ev-powered-by-acti-ev/",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-punchev-2024launchlr35kwh-20261202",
+          "version": "2024 launch LR · 35 kWh",
+          "battery_kwh": 35,
+          "range_km": 421,
+          "range_cycle": "MIDC · 2024 launch specification",
+          "source": "https://www.tatamotors.com/press-releases/tata-passenger-electric-mobility-launches-its-first-pure-ev-punch-ev-powered-by-acti-ev/",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "tata-curvv-ev",
+      "name": "Tata Curvv EV",
+      "manufacturer": "Tata",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "tata-curvvev-45kwh-20261202",
+          "version": "45 kWh",
+          "battery_kwh": 45,
+          "range_km": 430,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-curvvev-55kwh-20261202",
+          "version": "55 kWh",
+          "battery_kwh": 55,
+          "range_km": 502,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "tata-harrier-ev",
+      "name": "Tata Harrier EV",
+      "manufacturer": "Tata",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "tata-harrierev-65kwhrwd-20261202",
+          "version": "65 kWh RWD",
+          "battery_kwh": 65,
+          "range_km": 538,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-harrierev-75kwhrwd-20261202",
+          "version": "75 kWh RWD",
+          "battery_kwh": 75,
+          "range_km": 627,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tata-harrierev-75kwhqwd-20261202",
+          "version": "75 kWh QWD",
+          "battery_kwh": 75,
+          "range_km": 622,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://ev.tata.cars/support.html",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "tata-ace-ev",
+      "name": "Tata Ace EV",
+      "manufacturer": "Tata",
+      "category_id": "delivery_van",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "tata-aceev-213kwh154kmspecification-20261202",
+          "version": "21.3 kWh · 154 km specification",
+          "battery_kwh": 21.3,
+          "range_km": 154,
+          "range_cycle": "Manufacturer published range",
+          "source": "https://smalltrucks.tatamotors.com/ev",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "tata-starbus-ev",
+      "name": "Tata Starbus EV",
+      "manufacturer": "Tata",
+      "category_id": "bus",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "tata-prima-ev",
+      "name": "Tata Prima EV",
+      "manufacturer": "Tata",
+      "category_id": "truck",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mg-zs-ev",
+      "name": "MG ZS EV",
+      "manufacturer": "MG",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "mg-zsev-503kwh-20261202",
+          "version": "50.3 kWh",
+          "battery_kwh": 50.3,
+          "range_km": 461,
+          "range_cycle": "Manufacturer published range",
+          "source": "https://www.mgmotor.co.in/vehicles/mgzsev-electric-car-in-india",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "mg-comet",
+      "name": "MG Comet EV",
+      "manufacturer": "MG",
+      "category_id": "hatchback",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "mg-cometev-173kwh33kwcharger-20261202",
+          "version": "17.3 kWh · 3.3 kW charger",
+          "battery_kwh": 17.3,
+          "range_km": 230,
+          "range_cycle": "Manufacturer published range",
+          "source": "https://www.mgmotor.co.in/vehicles/comet-ev-electric-car-in-india/specifications",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "mg-windsor",
+      "name": "MG Windsor EV",
+      "manufacturer": "MG",
+      "category_id": "mpv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "mg-windsorev-38kwh2024launch-20261202",
+          "version": "38 kWh · 2024 launch",
+          "battery_kwh": 38,
+          "range_km": 331,
+          "range_cycle": "Manufacturer published launch range",
+          "source": "https://www.mgmotor.co.in/media-center/newsroom/mg-windsor-to-disrupt-the-car-industry",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "mg-windsorev-pro529kwh-20261202",
+          "version": "Pro · 52.9 kWh",
+          "battery_kwh": 52.9,
+          "range_km": 449,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://www.mgmotor.co.in/vehicles/windsor-ev-electric-car-in-india",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kona",
+      "name": "Hyundai Kona Electric",
+      "manufacturer": "Hyundai",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "hyundai-ioniq-5",
+      "name": "Hyundai Ioniq 5",
+      "manufacturer": "Hyundai",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "hyundai-ioniq5-earlierrwd726kwh-20261202",
+          "version": "Earlier RWD · 72.6 kWh",
+          "battery_kwh": 72.6,
+          "range_km": 631,
+          "range_cycle": "ARAI certified · earlier 72.6 kWh specification",
+          "source": "https://www.hyundai.com/in/en/blog/best-5-seater-electric-car-to-choose-in-india",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-ioniq-6",
+      "name": "Hyundai Ioniq 6",
+      "manufacturer": "Hyundai",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "hyundai-creta-ev",
+      "name": "Hyundai Creta EV",
+      "manufacturer": "Hyundai",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "hyundai-cretaev-42kwh-20261202",
+          "version": "42 kWh",
+          "battery_kwh": 42,
+          "range_km": 390,
+          "range_cycle": "Manufacturer published · 2025 launch",
+          "source": "https://www.hyundai.com/content/dam/hyundai/in/en/data/hyundai-story/announcements/Intimation-of-Press-release-The-Hyundai-CRETA-Electric-Innovative-Technology-Unparalleled-Safety-and-Electrifying-Performce.pdf",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "hyundai-cretaev-longrange514kwh-20261202",
+          "version": "Long range · 51.4 kWh",
+          "battery_kwh": 51.4,
+          "range_km": 473,
+          "range_cycle": "Manufacturer published · 2025 launch",
+          "source": "https://www.hyundai.com/content/dam/hyundai/in/en/data/hyundai-story/announcements/Intimation-of-Press-release-The-Hyundai-CRETA-Electric-Innovative-Technology-Unparalleled-Safety-and-Electrifying-Performce.pdf",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "mahindra-e2o-plus",
+      "name": "Mahindra e2oPlus",
+      "manufacturer": "Mahindra",
+      "category_id": "hatchback",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mahindra-e-verito",
+      "name": "Mahindra e-Verito",
+      "manufacturer": "Mahindra",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mahindra-xuv400",
+      "name": "Mahindra XUV400",
+      "manufacturer": "Mahindra",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "mahindra-xuv400-ec345kwh-20261202",
+          "version": "EC · 34.5 kWh",
+          "battery_kwh": 34.5,
+          "range_km": 375,
+          "range_cycle": "MIDC · 2023 launch specification",
+          "source": "https://www.mahindra.com/news-room/press-release/en/mahindra-launches-its-first-csegment-electric-suv-the-fun-and-fast-xuv400-starting-at-inr-15-99-lakh",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "mahindra-xuv400-el394kwh-20261202",
+          "version": "EL · 39.4 kWh",
+          "battery_kwh": 39.4,
+          "range_km": 456,
+          "range_cycle": "MIDC · 2023 launch specification",
+          "source": "https://www.mahindra.com/news-room/press-release/en/mahindra-launches-its-first-csegment-electric-suv-the-fun-and-fast-xuv400-starting-at-inr-15-99-lakh",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "mahindra-xev-9e",
+      "name": "Mahindra XEV 9e",
+      "manufacturer": "Mahindra",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "mahindra-xev9e-59kwh-20261202",
+          "version": "59 kWh",
+          "battery_kwh": 59,
+          "range_km": 542,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://www.mahindraelectricsuv.com/tnc.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "mahindra-xev9e-79kwh-20261202",
+          "version": "79 kWh",
+          "battery_kwh": 79,
+          "range_km": 656,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://www.mahindraelectricsuv.com/tnc.html",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "mahindra-be-6e",
+      "name": "Mahindra BE 6e",
+      "manufacturer": "Mahindra",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "mahindra-be6e-be659kwh-20261202",
+          "version": "BE 6 · 59 kWh",
+          "battery_kwh": 59,
+          "range_km": 557,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://www.mahindraelectricsuv.com/tnc.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "mahindra-be6e-be679kwh-20261202",
+          "version": "BE 6 · 79 kWh",
+          "battery_kwh": 79,
+          "range_km": 683,
+          "range_cycle": "MIDC Part 1 + Part 2",
+          "source": "https://www.mahindraelectricsuv.com/tnc.html",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "mahindra-treo",
+      "name": "Mahindra Treo",
+      "manufacturer": "Mahindra",
+      "category_id": "rickshaw",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mahindra-treo-zor",
+      "name": "Mahindra Treo Zor",
+      "manufacturer": "Mahindra",
+      "category_id": "cargo_three_wheeler",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "ola-s1-pro",
+      "name": "Ola Electric S1 Pro",
+      "manufacturer": "Ola Electric",
+      "category_id": "scooter",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "olaelectric-s1pro-gen33kwh-20261202",
+          "version": "Gen 3 · 3 kWh",
+          "battery_kwh": 3,
+          "range_km": 176,
+          "range_cycle": "IDC",
+          "source": "https://www.olaelectric.com/s1pro-gen3",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "olaelectric-s1pro-gen34kwh-20261202",
+          "version": "Gen 3 · 4 kWh",
+          "battery_kwh": 4,
+          "range_km": 242,
+          "range_cycle": "IDC",
+          "source": "https://www.olaelectric.com/s1pro-gen3",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "ola-s1-air",
+      "name": "Ola Electric S1 Air",
+      "manufacturer": "Ola Electric",
+      "category_id": "scooter",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "ola-s1-x-plus",
+      "name": "Ola Electric S1 X Plus",
+      "manufacturer": "Ola Electric",
+      "category_id": "scooter",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "ather-450s",
+      "name": "Ather 450S",
+      "manufacturer": "Ather",
+      "category_id": "scooter",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "ather-450s-29kwh-20261202",
+          "version": "2.9 kWh",
+          "battery_kwh": 2.9,
+          "range_km": 122,
+          "range_cycle": "IDC",
+          "source": "https://www.atherenergy.com/450/specifications",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "ather-450s-35kwhcurrentspecification-20261202",
+          "version": "3.5 kWh · current specification",
+          "battery_kwh": 3.5,
+          "range_km": 161,
+          "range_cycle": "IDC",
+          "source": "https://www.atherenergy.com/450/specifications",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "ather-450x",
+      "name": "Ather 450X",
+      "manufacturer": "Ather",
+      "category_id": "scooter",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "ather-450x-29kwh-20261202",
+          "version": "2.9 kWh",
+          "battery_kwh": 2.9,
+          "range_km": 126,
+          "range_cycle": "IDC",
+          "source": "https://www.atherenergy.com/450/specifications",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "ather-450x-35kwhcurrentspecification-20261202",
+          "version": "3.5 kWh · current specification",
+          "battery_kwh": 3.5,
+          "range_km": 161,
+          "range_cycle": "IDC",
+          "source": "https://www.atherenergy.com/450/specifications",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "ather-rizta-s",
+      "name": "Ather Rizta S",
+      "manufacturer": "Ather",
+      "category_id": "scooter",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "ather-riztas-s29kwh-20261202",
+          "version": "S · 2.9 kWh",
+          "battery_kwh": 2.9,
+          "range_km": 123,
+          "range_cycle": "IDC",
+          "source": "https://www.atherenergy.com/rizta/specifications",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "ather-riztas-s35kwh-20261202",
+          "version": "S · 3.5 kWh",
+          "battery_kwh": 3.5,
+          "range_km": 161,
+          "range_cycle": "IDC",
+          "source": "https://www.atherenergy.com/rizta/specifications",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "ather-rizta",
+      "name": "Ather Rizta",
+      "manufacturer": "Ather",
+      "category_id": "scooter",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "ather-rizta-z29kwh-20261202",
+          "version": "Z · 2.9 kWh",
+          "battery_kwh": 2.9,
+          "range_km": 123,
+          "range_cycle": "IDC",
+          "source": "https://www.atherenergy.com/rizta/specifications",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "ather-rizta-z35kwh-20261202",
+          "version": "Z · 3.5 kWh",
+          "battery_kwh": 3.5,
+          "range_km": 161,
+          "range_cycle": "IDC",
+          "source": "https://www.atherenergy.com/rizta/specifications",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "tesla-model-y",
+      "name": "Tesla Model Y",
+      "manufacturer": "Tesla",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "tesla-model-3",
+      "name": "Tesla Model 3",
+      "manufacturer": "Tesla",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "tesla-model-s",
+      "name": "Tesla Model S",
+      "manufacturer": "Tesla",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "tesla-model-x",
+      "name": "Tesla Model X",
+      "manufacturer": "Tesla",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "tesla-cybertruck",
+      "name": "Tesla Cybertruck",
+      "manufacturer": "Tesla",
+      "category_id": "truck",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "tesla-semi",
+      "name": "Tesla Semi",
+      "manufacturer": "Tesla",
+      "category_id": "truck",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "byd-emax-7",
+      "name": "BYD eMax 7",
+      "manufacturer": "BYD",
+      "category_id": "mpv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "byd-emax7-premium554kwh-20261202",
+          "version": "Premium · 55.4 kWh",
+          "battery_kwh": 55.4,
+          "range_km": 420,
+          "range_cycle": "NEDC · 2024 launch",
+          "source": "https://bydautoindia.com/news/BYD-India-Launches-Country%27s-First-Electric-MPV-in-6-and-7-Seater-Options",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "byd-emax7-superior718kwh-20261202",
+          "version": "Superior · 71.8 kWh",
+          "battery_kwh": 71.8,
+          "range_km": 530,
+          "range_cycle": "NEDC · 2024 launch",
+          "source": "https://bydautoindia.com/news/BYD-India-Launches-Country%27s-First-Electric-MPV-in-6-and-7-Seater-Options",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "byd-atto-3",
+      "name": "BYD Atto 3",
+      "manufacturer": "BYD",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "byd-atto3-dynamic4992kwh-20261202",
+          "version": "Dynamic · 49.92 kWh",
+          "battery_kwh": 49.92,
+          "range_km": 468,
+          "range_cycle": "ARAI tested",
+          "source": "https://bydautoindia.com/car-dealer/electric-car-price",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "byd-atto3-premium6048kwh-20261202",
+          "version": "Premium · 60.48 kWh",
+          "battery_kwh": 60.48,
+          "range_km": 521,
+          "range_cycle": "ARAI tested",
+          "source": "https://bydautoindia.com/car-dealer/electric-car-price",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "byd-atto3-superior6048kwh-20261202",
+          "version": "Superior · 60.48 kWh",
+          "battery_kwh": 60.48,
+          "range_km": 521,
+          "range_cycle": "ARAI tested",
+          "source": "https://bydautoindia.com/car-dealer/electric-car-price",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "byd-seal",
+      "name": "BYD Seal",
+      "manufacturer": "BYD",
+      "category_id": "sedan",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "byd-seal-dynamic6144kwh-20261202",
+          "version": "Dynamic · 61.44 kWh",
+          "battery_kwh": 61.44,
+          "range_km": 510,
+          "range_cycle": "NEDC combined",
+          "source": "https://bydautoindia.com/bydseal",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "byd-seal-premium8256kwh-20261202",
+          "version": "Premium · 82.56 kWh",
+          "battery_kwh": 82.56,
+          "range_km": 650,
+          "range_cycle": "NEDC combined",
+          "source": "https://bydautoindia.com/bydseal",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "byd-seal-performanceawd8256kwh-20261202",
+          "version": "Performance AWD · 82.56 kWh",
+          "battery_kwh": 82.56,
+          "range_km": 580,
+          "range_cycle": "NEDC combined",
+          "source": "https://bydautoindia.com/bydseal",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "byd-dolphin",
+      "name": "BYD Dolphin",
+      "manufacturer": "BYD",
+      "category_id": "hatchback",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "byd-han",
+      "name": "BYD Han",
+      "manufacturer": "BYD",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "byd-tang",
+      "name": "BYD Tang",
+      "manufacturer": "BYD",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "byd-yuan-plus",
+      "name": "BYD Yuan Plus",
+      "manufacturer": "BYD",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "byd-atto-2",
+      "name": "BYD Atto 2",
+      "manufacturer": "BYD",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "byd-e6",
+      "name": "BYD e6 MPV",
+      "manufacturer": "BYD",
+      "category_id": "mpv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "byd-k9",
+      "name": "BYD K9 Electric Bus",
+      "manufacturer": "BYD",
+      "category_id": "bus",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mercedes-eqs",
+      "name": "Mercedes-Benz EQS",
+      "manufacturer": "Mercedes",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mercedes-eqs-suv",
+      "name": "Mercedes-Benz EQS SUV",
+      "manufacturer": "Mercedes",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mercedes-eqe",
+      "name": "Mercedes-Benz EQE",
+      "manufacturer": "Mercedes",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mercedes-eqb",
+      "name": "Mercedes-Benz EQB",
+      "manufacturer": "Mercedes",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mercedes-eqc",
+      "name": "Mercedes-Benz EQC",
+      "manufacturer": "Mercedes",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mercedes-eqv",
+      "name": "Mercedes-Benz EQV",
+      "manufacturer": "Mercedes",
+      "category_id": "mpv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mercedes-esprinter",
+      "name": "Mercedes-Benz eSprinter",
+      "manufacturer": "Mercedes",
+      "category_id": "van",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mercedes-evito",
+      "name": "Mercedes-Benz eVito",
+      "manufacturer": "Mercedes",
+      "category_id": "van",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "bmw-i4",
+      "name": "BMW i4",
+      "manufacturer": "BMW",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "bmw-ix",
+      "name": "BMW iX",
+      "manufacturer": "BMW",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "bmw-ix3",
+      "name": "BMW iX3",
+      "manufacturer": "BMW",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "bmw-ix1",
+      "name": "BMW iX1",
+      "manufacturer": "BMW",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "bmw-ce-04",
+      "name": "BMW CE 04",
+      "manufacturer": "BMW",
+      "category_id": "scooter",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "audi-etron",
+      "name": "Audi e-tron",
+      "manufacturer": "Audi",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "audi-etron-gt",
+      "name": "Audi e-tron GT",
+      "manufacturer": "Audi",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "audi-q4-etron",
+      "name": "Audi Q4 e-tron",
+      "manufacturer": "Audi",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "audi-q8-etron",
+      "name": "Audi Q8 e-tron",
+      "manufacturer": "Audi",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "volvo-xc40-recharge",
+      "name": "Volvo XC40 Recharge",
+      "manufacturer": "Volvo",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "volvo-c40-recharge",
+      "name": "Volvo C40 Recharge",
+      "manufacturer": "Volvo",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "volvo-ex30",
+      "name": "Volvo EX30",
+      "manufacturer": "Volvo",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "volvo-ex90",
+      "name": "Volvo EX90",
+      "manufacturer": "Volvo",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "polestar-2",
+      "name": "Polestar 2",
+      "manufacturer": "Polestar",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "kia-ev6",
+      "name": "Kia EV6",
+      "manufacturer": "Kia",
+      "category_id": "suv",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "kia-ev6-2025gt-lineawd84kwh-20261202",
+          "version": "2025 GT-Line AWD · 84 kWh",
+          "battery_kwh": 84,
+          "range_km": 663,
+          "range_cycle": "ARAI MIDC full",
+          "source": "https://www.kia.com/content/dam/kia2/in/en/images/buy/download-brochure/ev6/EV6_Desktop_2025.pdf",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "kia-ev9",
+      "name": "Kia EV9",
+      "manufacturer": "Kia",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "kia-niro-ev",
+      "name": "Kia Niro EV",
+      "manufacturer": "Kia",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "kia-ev5",
+      "name": "Kia EV5",
+      "manufacturer": "Kia",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "mini-cooper-se",
+      "name": "Mini Cooper SE",
+      "manufacturer": "Mini",
+      "category_id": "hatchback",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "porsche-taycan",
+      "name": "Porsche Taycan",
+      "manufacturer": "Porsche",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "porsche-macan-ev",
+      "name": "Porsche Macan Electric",
+      "manufacturer": "Porsche",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "jaguar-i-pace",
+      "name": "Jaguar I-PACE",
+      "manufacturer": "Jaguar",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "rivian-r1s",
+      "name": "Rivian R1S",
+      "manufacturer": "Rivian",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "rivian-r1t",
+      "name": "Rivian R1T",
+      "manufacturer": "Rivian",
+      "category_id": "truck",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "rivian-edv",
+      "name": "Rivian Commercial EDV",
+      "manufacturer": "Rivian",
+      "category_id": "delivery_van",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "bajaj-chetak",
+      "name": "Bajaj Chetak",
+      "manufacturer": "Bajaj",
+      "category_id": "scooter",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "bajaj-chetak-c350135kwh-20261202",
+          "version": "C3501 · 3.5 kWh",
+          "battery_kwh": 3.5,
+          "range_km": 153,
+          "range_cycle": "IDC",
+          "source": "https://www.chetak.com/series-35/chetak-c3501",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "bajaj-re-ev",
+      "name": "Bajaj RE EV",
+      "manufacturer": "Bajaj",
+      "category_id": "rickshaw",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "tvs-iqube",
+      "name": "TVS iQube",
+      "manufacturer": "TVS",
+      "category_id": "scooter",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "tvs-iqube-23-comparison",
+          "version": "iQube 2.3 kWh",
+          "battery_kwh": 2.3,
+          "range_km": 114,
+          "range_cycle": "IDC",
+          "source": "https://www.tvsmotor.com/electric-scooters/tvs-iqube/variant-comparison",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tvs-iqube-31-comparison",
+          "version": "iQube 3.1 kWh",
+          "battery_kwh": 3.1,
+          "range_km": 123,
+          "range_cycle": "IDC",
+          "source": "https://www.tvsmotor.com/electric-scooters/tvs-iqube/variant-comparison",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tvs-iqube-35-comparison",
+          "version": "iQube 3.5 kWh",
+          "battery_kwh": 3.5,
+          "range_km": 145,
+          "range_cycle": "IDC",
+          "source": "https://www.tvsmotor.com/electric-scooters/tvs-iqube/variant-comparison",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tvs-iqube-millionr-comparison",
+          "version": "iQube MillionR Edition",
+          "battery_kwh": 3.5,
+          "range_km": 145,
+          "range_cycle": "IDC",
+          "source": "https://www.tvsmotor.com/electric-scooters/tvs-iqube/variant-comparison",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tvs-iqube-s47-comparison",
+          "version": "iQube S 4.7 kWh",
+          "battery_kwh": 4.7,
+          "range_km": 175,
+          "range_cycle": "IDC",
+          "source": "https://www.tvsmotor.com/electric-scooters/tvs-iqube/variant-comparison",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tvs-iqube-st53-comparison",
+          "version": "iQube ST 5.3 kWh",
+          "battery_kwh": 5.3,
+          "range_km": 212,
+          "range_cycle": "IDC",
+          "source": "https://www.tvsmotor.com/electric-scooters/tvs-iqube/variant-comparison",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tvs-iqube-st53-auto-comparison",
+          "version": "iQube ST (Android Auto) 5.3 kWh",
+          "battery_kwh": 5.3,
+          "range_km": 212,
+          "range_cycle": "IDC",
+          "source": "https://www.tvsmotor.com/electric-scooters/tvs-iqube/variant-comparison",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "tvs-iqube-st",
+      "name": "TVS iQube ST",
+      "manufacturer": "TVS",
+      "category_id": "scooter",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "tvs-iqube-st53-comparison",
+          "version": "iQube ST 5.3 kWh",
+          "battery_kwh": 5.3,
+          "range_km": 212,
+          "range_cycle": "IDC",
+          "source": "https://www.tvsmotor.com/electric-scooters/tvs-iqube/variant-comparison",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "tvs-iqube-st53-auto-comparison",
+          "version": "iQube ST (Android Auto) 5.3 kWh",
+          "battery_kwh": 5.3,
+          "range_km": 212,
+          "range_cycle": "IDC",
+          "source": "https://www.tvsmotor.com/electric-scooters/tvs-iqube/variant-comparison",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "hero-vida-v1",
+      "name": "VIDA V1",
+      "manufacturer": "VIDA",
+      "category_id": "scooter",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "vida-v1-v1plus344kwh-20261202",
+          "version": "V1 Plus · 3.44 kWh",
+          "battery_kwh": 3.44,
+          "range_km": 143,
+          "range_cycle": "IDC",
+          "source": "https://www.vidaworld.com/content/dam/vida/pdfs/product-specs/vida-v1-sepcification.pdf",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "vida-v1-v1pro394kwh-20261202",
+          "version": "V1 Pro · 3.94 kWh",
+          "battery_kwh": 3.94,
+          "range_km": 165,
+          "range_cycle": "IDC",
+          "source": "https://www.vidaworld.com/content/dam/vida/pdfs/product-specs/vida-v1-sepcification.pdf",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "hero-optima",
+      "name": "Hero Electric Optima",
+      "manufacturer": "Hero Electric",
+      "category_id": "scooter",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "hero-lectro-c8",
+      "name": "Hero Lectro C8",
+      "manufacturer": "Hero Lectro",
+      "category_id": "bicycle",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "revolt-rv400",
+      "name": "Revolt RV400",
+      "manufacturer": "Revolt",
+      "category_id": "motorcycle",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "revolt-rv400-324kwh-20261202",
+          "version": "3.24 kWh",
+          "battery_kwh": 3.24,
+          "range_km": 150,
+          "range_cycle": "IDC",
+          "source": "https://www.revoltmotors.com/rv400",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "revolt-rv1",
+      "name": "Revolt RV1",
+      "manufacturer": "Revolt",
+      "category_id": "motorcycle",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "ultraviolette-f77",
+      "name": "Ultraviolette F77",
+      "manufacturer": "Ultraviolette",
+      "category_id": "motorcycle",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "zero-sr-f",
+      "name": "Zero SR/F",
+      "manufacturer": "Zero",
+      "category_id": "motorcycle",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "harley-livewire",
+      "name": "LiveWire ONE",
+      "manufacturer": "LiveWire",
+      "category_id": "motorcycle",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "vespa-elettrica",
+      "name": "Vespa Elettrica",
+      "manufacturer": "Piaggio",
+      "category_id": "scooter",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "piaggio-ape-electrik",
+      "name": "Piaggio Ape Electrik",
+      "manufacturer": "Piaggio",
+      "category_id": "rickshaw",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "piaggio-ape-e-xtra",
+      "name": "Piaggio Ape E-Xtra",
+      "manufacturer": "Piaggio",
+      "category_id": "cargo_three_wheeler",
+      "has_bundled_specifications": true,
+      "versions": [
+        {
+          "id": "piaggio-apee-xtra-e-xtrafx8kwh-20261202",
+          "version": "E-Xtra FX · 8 kWh",
+          "battery_kwh": 8,
+          "range_km": 90,
+          "range_cycle": "Typical on-road range · ±5 km",
+          "source": "https://piaggio-cv.co.in/apeelectrik/wp-content/uploads/2022/01/ape-e-cargo-brochure-english.pdf",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "id": "piaggio-apee-xtra-e-xtrafxmax834kwh-20261202",
+          "version": "E-Xtra FX Max · 8.34 kWh",
+          "battery_kwh": 8.34,
+          "range_km": 130,
+          "range_cycle": "Typical on-road range · ±5 km",
+          "source": "https://piaggio-cv.co.in/electric/ape-e-xtra-fx-max/",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "switch-eiv12",
+      "name": "Switch EiV 12",
+      "manufacturer": "Switch Mobility",
+      "category_id": "bus",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "euler-hiload",
+      "name": "Euler HiLoad EV",
+      "manufacturer": "Euler Motors",
+      "category_id": "cargo_three_wheeler",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "niu-nqi-gts",
+      "name": "NIU NQi GTS",
+      "manufacturer": "NIU",
+      "category_id": "scooter",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "energica-ego",
+      "name": "Energica Ego",
+      "manufacturer": "Energica",
+      "category_id": "motorcycle",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "emotorad-t-rex",
+      "name": "EMotorad T-Rex",
+      "manufacturer": "EMotorad",
+      "category_id": "bicycle",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "specialized-turbo-vado",
+      "name": "Specialized Turbo Vado",
+      "manufacturer": "Specialized",
+      "category_id": "bicycle",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "citroen-ec3",
+      "name": "Citroën ë-C3",
+      "manufacturer": "Citroen",
+      "category_id": "hatchback",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "citroen-e-c4",
+      "name": "Citroën ë-C4",
+      "manufacturer": "Citroen",
+      "category_id": "hatchback",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "peugeot-e208",
+      "name": "Peugeot e-208",
+      "manufacturer": "Peugeot",
+      "category_id": "hatchback",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "peugeot-e2008",
+      "name": "Peugeot e-2008",
+      "manufacturer": "Peugeot",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "nissan-leaf",
+      "name": "Nissan Leaf",
+      "manufacturer": "Nissan",
+      "category_id": "hatchback",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "nissan-ariya",
+      "name": "Nissan Ariya",
+      "manufacturer": "Nissan",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "toyota-bz4x",
+      "name": "Toyota bZ4X",
+      "manufacturer": "Toyota",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "honda-e",
+      "name": "Honda e",
+      "manufacturer": "Honda",
+      "category_id": "hatchback",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "honda-prologue",
+      "name": "Honda Prologue",
+      "manufacturer": "Honda",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "lucid-air",
+      "name": "Lucid Air",
+      "manufacturer": "Lucid",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "ford-mustang-mach-e",
+      "name": "Ford Mustang Mach-E",
+      "manufacturer": "Ford",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "vw-id-buzz",
+      "name": "Volkswagen ID. Buzz",
+      "manufacturer": "Volkswagen",
+      "category_id": "mpv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "ford-e-transit",
+      "name": "Ford E-Transit",
+      "manufacturer": "Ford",
+      "category_id": "delivery_van",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "volvo-fe-electric",
+      "name": "Volvo FE Electric",
+      "manufacturer": "Volvo",
+      "category_id": "truck",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "daimler-eactros",
+      "name": "Mercedes-Benz eActros",
+      "manufacturer": "Mercedes",
+      "category_id": "truck",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "nio-et7",
+      "name": "NIO ET7",
+      "manufacturer": "NIO",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "nio-et5",
+      "name": "NIO ET5",
+      "manufacturer": "NIO",
+      "category_id": "sedan",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "nio-es8",
+      "name": "NIO ES8",
+      "manufacturer": "NIO",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "nio-el8",
+      "name": "NIO EL8",
+      "manufacturer": "NIO",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "vinfast-vf6",
+      "name": "VinFast VF 6",
+      "manufacturer": "VinFast",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "vinfast-vf8",
+      "name": "VinFast VF 8",
+      "manufacturer": "VinFast",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    },
+    {
+      "id": "vinfast-vf9",
+      "name": "VinFast VF 9",
+      "manufacturer": "VinFast",
+      "category_id": "suv",
+      "has_bundled_specifications": false,
+      "versions": []
+    }
+  ]
+}

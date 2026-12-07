@@ -1,0 +1,21 @@
+{
+  "city": "Anand",
+  "radius_km": 50,
+  "status": 200,
+  "elapsed_seconds": 3.77,
+  "station_rows_on_page": 4,
+  "coverage": {
+    "state": "updated",
+    "imported": 4,
+    "checked_at": "2026-11-20T18:02:38.612Z",
+    "limited": true,
+    "message": "Locations updated from Open Charge Map. Live availability is not confirmed."
+  },
+  "next_offset": null,
+  "names": [
+    "Regenta Fairlark Jio",
+    "Regenta Fairlark",
+    "NE4 Eest Area Saraswani",
+    "Rest Area Mumbai - Vadodara Expressway"
+  ]
+}

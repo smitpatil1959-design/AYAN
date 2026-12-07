@@ -1,0 +1,713 @@
+.workspace .jp-content {
+  max-width: 1600px;
+}
+.jp-content :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  background: #faf8f0;
+  border: 1px solid #dad4c4;
+  border-radius: 9px;
+  padding: 12px;
+  font: inherit;
+  color: #262a33;
+  min-height: 44px;
+}
+.jp-content label {
+  display: grid;
+  gap: 9px;
+  font-size: 12px;
+}
+.jp-content p {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #777d6c;
+}
+.jp-content small {
+  font-size: 10px;
+  line-height: 1.7;
+  color: #858b78;
+}
+.jp-content h2 {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.7px;
+}
+.jp-panel {
+  padding: 24px;
+  border: 1px solid #dcd7c8;
+  border-radius: 15px;
+  background: #fffdf6;
+  min-width: 0;
+}
+.jp-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(270px, 1fr);
+  gap: 22px;
+  margin: 26px 0 32px;
+}
+.jp-generator {
+  display: grid;
+  gap: 18px;
+}
+.jp-generator h2 {
+  margin: 12px 0 0;
+}
+.jp-generator .button {
+  justify-self: start;
+}
+.jp-form-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 15px;
+}
+.jp-saved ul {
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+  max-height: 305px;
+  overflow: auto;
+}
+.jp-saved li + li {
+  margin-top: 6px;
+}
+.jp-saved li button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 13px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #262a33;
+  text-align: left;
+  cursor: pointer;
+}
+.jp-saved li button:hover,
+.jp-saved li button.selected {
+  background: #f2efdf;
+  border-color: #ded6b7;
+}
+.jp-saved li button > span {
+  flex: 1;
+  min-width: 0;
+}
+.jp-saved li strong,
+.jp-saved li small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.jp-saved li strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+.jp-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+}
+.jp-pagination button {
+  border: 1px solid #dcd7c8;
+  border-radius: 7px;
+  background: transparent;
+  padding: 9px;
+  font-size: 10px;
+  color: #777d6c;
+  cursor: pointer;
+}
+.jp-muted {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px !important;
+  color: #8c917f !important;
+}
+.jp-document-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 24px 0 18px;
+}
+.jp-document-heading h2 {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.jp-document-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.jp-readiness {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  border: 1px solid #d9cc76;
+  border-radius: 15px;
+  padding: 28px;
+  background: #f5efc5;
+  margin: 22px 0;
+}
+.jp-readiness-icon {
+  display: grid;
+  place-items: center;
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  background: #ffe014;
+  color: #262a33;
+  flex-shrink: 0;
+}
+.jp-readiness h2 {
+  margin: 10px 0;
+  font-size: 31px;
+}
+.jp-readiness p {
+  margin: 0 0 10px;
+}
+.jp-readiness .jp-private {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.jp-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: #6e745f;
+}
+.jp-blocked {
+  background: #faece4;
+  border-color: #e2b8a0;
+}
+.jp-blocked .jp-readiness-icon {
+  background: #f3cbb3;
+}
+.jp-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 20px 0;
+}
+.jp-overview h2 {
+  margin: 16px 0;
+}
+.jp-overview .ws-subtle-link {
+  margin-top: 16px;
+}
+.jp-road h2 {
+  font-size: 42px;
+  letter-spacing: -2px;
+}
+.jp-road h2 small {
+  font-size: 18px;
+}
+.jp-endpoints {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+.jp-endpoints span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.jp-battery {
+  margin: 20px 0;
+}
+.jp-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.jp-panel-title h2 {
+  margin: 0;
+}
+.jp-panel-title svg {
+  flex-shrink: 0;
+  color: #808866;
+}
+.jp-battery-track {
+  height: 13px;
+  border-radius: 6px;
+  background: #ebe8d9;
+  position: relative;
+  margin: 30px 0 20px;
+}
+.jp-battery-track > div {
+  height: 100%;
+  background: #8b925e;
+  border-radius: 6px;
+}
+.jp-battery-track > span {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: #b5795c;
+}
+.jp-battery-values,
+.jp-shared-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.jp-battery-values strong,
+.jp-shared-stats strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  margin-top: 6px;
+}
+.jp-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 36px 0 20px;
+  gap: 15px;
+}
+.jp-section-heading h2 {
+  margin: 12px 0 0;
+}
+.jp-section-heading > span {
+  font-size: 11px;
+  color: #818773;
+}
+.jp-stop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.jp-stop header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.jp-stop header > div {
+  flex: 1;
+  min-width: 0;
+}
+.jp-stop h3 {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.jp-stop-number {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #eeebdc;
+  color: #818866;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.jp-stop-charge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 18px 0;
+  border-top: 1px solid #e6e0d1;
+  border-bottom: 1px solid #e6e0d1;
+}
+.jp-stop-charge strong {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+.jp-stop-charge strong span {
+  color: #8b925e;
+}
+.jp-stop-charge > span {
+  font-size: 10px;
+  color: #808773;
+}
+.jp-facts {
+  margin: 18px 0;
+  display: grid;
+  gap: 13px;
+}
+.jp-facts > div {
+  display: grid;
+  grid-template-columns: minmax(95px, 0.8fr) minmax(0, 1.5fr);
+  gap: 12px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.jp-facts dt {
+  color: #8b907f;
+}
+.jp-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.jp-content details {
+  padding-top: 17px;
+  border-top: 1px solid #e4dfcf;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.jp-content summary {
+  cursor: pointer;
+  color: #33392d;
+}
+.jp-content details ul,
+.jp-evidence-panel ul {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #737b65;
+  padding-left: 18px;
+}
+.jp-evidence {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0;
+  font-size: 10px;
+  color: #838a75;
+}
+.jp-evidence a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.jp-cost {
+  background: #eeead2;
+}
+.jp-cost h2 {
+  font-size: 31px;
+}
+.jp-backups {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+.jp-backups li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #e5dfcd;
+}
+.jp-backups li > svg {
+  flex-shrink: 0;
+  color: #8b925e;
+  margin-top: 2px;
+}
+.jp-backups strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+.jp-backups p {
+  font-size: 11px;
+  margin: 7px 0;
+}
+.jp-evidence-panel {
+  margin: 20px 0;
+}
+.jp-review-actions {
+  display: flex;
+  gap: 22px;
+  justify-content: space-between;
+  margin: 22px 0;
+}
+.jp-review-actions > div {
+  min-width: 0;
+}
+.jp-review-actions > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.jp-review-actions h2 {
+  margin: 0;
+}
+.jp-sharing {
+  margin: 22px 0;
+}
+.jp-sharing > p {
+  max-width: 850px;
+}
+.jp-sharing form {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.5fr) 1fr auto;
+  gap: 16px;
+  align-items: end;
+  margin: 26px 0 16px;
+}
+.jp-sharing form .button {
+  height: 44px;
+}
+.jp-sharing .jp-share-url {
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 10px;
+  background: #f1eedc;
+}
+.jp-share-url .button {
+  justify-self: start;
+}
+.jp-share-list {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0 0;
+}
+.jp-share-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid #e5dfd0;
+}
+.jp-share-list li > div {
+  min-width: 0;
+}
+.jp-share-list strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.jp-share-list small {
+  display: block;
+  margin-top: 7px;
+}
+.jp-delete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: transparent;
+}
+.jp-delete h3 {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+}
+.jp-delete p {
+  font-size: 11px;
+}
+.jp-delete .button {
+  flex-shrink: 0;
+  color: #8a584a;
+}
+.jp-shared-stats {
+  margin: 25px 0;
+}
+.jp-content > .jp-panel {
+  margin: 20px 0;
+}
+@media (max-width: 1200px) {
+  .jp-setup {
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 1fr);
+  }
+  .jp-readiness .jp-private {
+    display: none;
+  }
+  .jp-sharing form {
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .jp-sharing form > .button {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+  .jp-stop-grid {
+    grid-template-columns: 1fr;
+  }
+  .jp-review-actions {
+    flex-direction: column;
+  }
+  .jp-review-actions > div:last-child {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  .jp-panel {
+    padding: 20px;
+  }
+  .jp-setup,
+  .jp-overview {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .jp-setup {
+    margin-top: 20px;
+  }
+  .jp-content h2 {
+    font-size: 21px;
+  }
+  .jp-form-row {
+    grid-template-columns: 1fr;
+  }
+  .jp-generator .button {
+    width: 100%;
+  }
+  .jp-document-heading {
+    display: block;
+  }
+  .jp-document-actions {
+    margin-top: 18px;
+  }
+  .jp-readiness {
+    padding: 22px 18px;
+    gap: 14px;
+  }
+  .jp-readiness-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .jp-readiness-icon svg {
+    width: 23px;
+  }
+  .jp-readiness h2 {
+    font-size: 24px;
+  }
+  .jp-readiness .ws-kicker {
+    font-size: 8px;
+  }
+  .jp-battery-values,
+  .jp-shared-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .jp-battery-values strong {
+    font-size: 25px;
+  }
+  .jp-panel-title {
+    align-items: flex-start;
+  }
+  .jp-panel-title h2 {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+  .jp-section-heading {
+    align-items: flex-start;
+  }
+  .jp-section-heading > span {
+    white-space: nowrap;
+    margin-top: 20px;
+  }
+  .jp-stop-charge {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .jp-sharing form {
+    grid-template-columns: 1fr;
+  }
+  .jp-share-list li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .jp-delete {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .jp-road h2 {
+    font-size: 40px;
+  }
+  .jp-saved ul {
+    max-height: 230px;
+  }
+}
+@media print {
+  body:has(.jp-document) {
+    background: #fff !important;
+  }
+  .workspace:has(.jp-document) {
+    display: block !important;
+  }
+  .workspace:has(.jp-document)
+    :is(
+      .workspace-sidebar,
+      .workspace-top,
+      .ws-mobile-nav,
+      .ws-skip-link,
+      .ws-page-intro,
+      .ws-workflow,
+      .jp-setup,
+      .jp-review-actions,
+      .jp-sharing,
+      .jp-delete,
+      .jp-document-actions,
+      .form-success
+    ) {
+    display: none !important;
+  }
+  .workspace:has(.jp-document) .workspace-main {
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  .workspace .jp-content {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .jp-document {
+    color: #000 !important;
+  }
+  .jp-content .jp-panel,
+  .jp-readiness {
+    break-inside: avoid;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  .jp-content .jp-overview,
+  .jp-stop-grid {
+    display: block;
+  }
+  .jp-content .jp-panel {
+    margin: 15px 0;
+  }
+  .jp-content details {
+    display: block;
+  }
+  .jp-document-heading:before {
+    content: "AYAN / PRIVATE JOURNEYPROOF — contains personal route and vehicle details";
+    font-size: 10px;
+  }
+  .jp-document a {
+    color: #000 !important;
+  }
+  .jp-readiness {
+    border-color: #333 !important;
+  }
+}
+.jp-content .jp-management {
+  border: 0;
+  padding-top: 0;
+  margin: 22px 0;
+}
+.jp-management > summary {
+  padding: 15px 20px;
+  background: #eeebdd;
+  border: 1px solid #dcd6c5;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.jp-management[open] > summary {
+  margin-bottom: 18px;
+}
+.jp-content .jp-road h2 {
+  font-size: 42px;
+}
+.jp-stop-grid:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+@media print {
+  .jp-management {
+    display: none !important;
+  }
+}

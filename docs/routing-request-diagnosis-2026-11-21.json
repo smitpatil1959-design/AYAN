@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-21T07:47:37.684194+00:00",
+  "scope": "Read-only, authorized provider probes for representative Vadodara-to-Mumbai road endpoints. No user account or database writes.",
+  "checks": [
+    {
+      "case": "current_fastest",
+      "http_status": 406,
+      "provider_code": 2007,
+      "message": "This response format is not supported"
+    },
+    {
+      "case": "fastest_without_empty_options",
+      "http_status": 406,
+      "provider_code": 2007,
+      "message": "This response format is not supported"
+    },
+    {
+      "case": "shortest",
+      "http_status": 406,
+      "provider_code": 2007,
+      "message": "This response format is not supported"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "ayan",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "dev:api": "wrangler dev --port 8788",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.worker.json",
+    "test": "tsx --test --test-concurrency=2 tests/*.test.ts",
+    "db:new": "supabase migration new",
+    "db:push": "supabase db push",
+    "deploy:api": "wrangler deploy",
+    "test:browser": "playwright test",
+    "check:production": "node scripts/check-production.mjs",
+    "check:backend": "node scripts/check-backend.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "test:workflow": "tsx --test tests/workflow-database.test.ts tests/trusted-storage-db.test.ts tests/trusted-storage-api.test.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "lucide-react": "^0.577.0",
+    "motion": "^12.36.0",
+    "@supabase/supabase-js": "2.119.0",
+    "@tanstack/react-query": "5.108.0",
+    "react-router-dom": "7.18.5",
+    "hono": "4.13.19",
+    "zod": "4.6.7",
+    "maplibre-gl": "6.19.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "wrangler": "4.164.0",
+    "@cloudflare/workers-types": "5.20261118.1",
+    "tsx": "4.23.15",
+    "@types/node": "26.6.6",
+    "supabase": "3.2.0",
+    "@electric-sql/pglite": "0.5.16",
+    "@playwright/test": "1.65.1",
+    "prettier": "3.10.1"
+  }
+}

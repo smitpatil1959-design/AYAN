@@ -1,0 +1,55 @@
+/* Shared route feedback, without changing landing or workspace themes. */
+.app-loading {
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  font-size: 13px;
+}
+.app-loading-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: var(--yellow);
+  font-size: 27px;
+}
+.app-loading > span:last-child {
+  color: #65685f;
+}
+.workspace-content.not-found-page {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 24px;
+  min-height: 100dvh;
+  max-width: none;
+  padding: clamp(24px, 8vw, 120px);
+  background: var(--paper);
+  color: var(--ink);
+}
+.not-found-page h1 {
+  margin: 0;
+}
+.workspace-content.not-found-page > p {
+  margin: 0;
+  color: #65685f;
+  font-size: 14px;
+}
+#root h1[tabindex="-1"]:focus {
+  outline: none;
+}
+.auth-page.auth-premium :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.auth-page.auth-premium .auth-story a:focus-visible {
+  outline-color: var(--yellow);
+}

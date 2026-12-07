@@ -1,0 +1,174 @@
+{
+  "checked_at": "2026-11-21T11:12:26.514Z",
+  "scope": "Read-only live diagnostics; no signup, import, migration or private user writes.",
+  "overall": "BLOCKED",
+  "checks": [
+    {
+      "area": "Secure calculated storage credential",
+      "status": "UNVERIFIED",
+      "detail": "Server secret present; successful authenticated save still required."
+    },
+    {
+      "area": "Running development Worker",
+      "status": "BLOCKED",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Anonymous boundary /profile",
+      "status": "FAIL",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Anonymous boundary /ev/garage",
+      "status": "FAIL",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Anonymous boundary /favorites/stations",
+      "status": "FAIL",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Anonymous boundary /truecost/comparisons",
+      "status": "FAIL",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Anonymous boundary /saferoute/journeys",
+      "status": "FAIL",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Anonymous boundary /journeyproof/proofs",
+      "status": "FAIL",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Anonymous boundary /admin/readiness",
+      "status": "FAIL",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Google OAuth",
+      "status": "UNVERIFIED",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Public dataset ev_manufacturers",
+      "status": "UNVERIFIED",
+      "detail": {
+        "http_status": 0,
+        "visible_count": null,
+        "scope": "Public row count only; source quality and freshness require separate review."
+      }
+    },
+    {
+      "area": "Public dataset ev_models",
+      "status": "UNVERIFIED",
+      "detail": {
+        "http_status": 0,
+        "visible_count": null,
+        "scope": "Public row count only; source quality and freshness require separate review."
+      }
+    },
+    {
+      "area": "Public dataset ev_variants",
+      "status": "UNVERIFIED",
+      "detail": {
+        "http_status": 0,
+        "visible_count": null,
+        "scope": "Public row count only; source quality and freshness require separate review."
+      }
+    },
+    {
+      "area": "Public dataset ev_charging_capabilities",
+      "status": "UNVERIFIED",
+      "detail": {
+        "http_status": 0,
+        "visible_count": null,
+        "scope": "Public row count only; source quality and freshness require separate review."
+      }
+    },
+    {
+      "area": "Public dataset charging_stations",
+      "status": "UNVERIFIED",
+      "detail": {
+        "http_status": 0,
+        "visible_count": null,
+        "scope": "Public row count only; source quality and freshness require separate review."
+      }
+    },
+    {
+      "area": "Public dataset evse_connectors",
+      "status": "UNVERIFIED",
+      "detail": {
+        "http_status": 0,
+        "visible_count": null,
+        "scope": "Public row count only; source quality and freshness require separate review."
+      }
+    },
+    {
+      "area": "Hosted migration charging_comparisons",
+      "status": "UNVERIFIED",
+      "detail": {
+        "http_status": 0,
+        "reason": "Anonymous denial is expected. Use the administrator readiness endpoint or hosted SQL inventory to verify the new column and grants."
+      }
+    },
+    {
+      "area": "Hosted migration journey_plans",
+      "status": "UNVERIFIED",
+      "detail": {
+        "http_status": 0,
+        "reason": "Anonymous denial is expected. Use the administrator readiness endpoint or hosted SQL inventory to verify the new column and grants."
+      }
+    },
+    {
+      "area": "Hosted migration journeyproof_summaries",
+      "status": "UNVERIFIED",
+      "detail": {
+        "http_status": 0,
+        "reason": "Anonymous denial is expected. Use the administrator readiness endpoint or hosted SQL inventory to verify the new column and grants."
+      }
+    },
+    {
+      "area": "Open Charge Map",
+      "status": "BLOCKED",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Real routing",
+      "status": "BLOCKED",
+      "detail": {
+        "http_status": 0
+      }
+    },
+    {
+      "area": "Real geocoding",
+      "status": "BLOCKED",
+      "detail": {
+        "http_status": 0
+      }
+    }
+  ]
+}

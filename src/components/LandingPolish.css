@@ -1,0 +1,78 @@
+/* Preserve the landing composition, with readable copy and usable controls. */
+#main
+  :is(
+    .feature-panel p,
+    .vehicle-details p,
+    .manifesto-bottom > p,
+    .faq-item p,
+    .section-heading > p,
+    .closing-main p
+  ) {
+  font-size: 13px;
+  line-height: 1.85;
+}
+#main .feature-panel p {
+  color: #62665c;
+}
+#main .vehicle-details p {
+  color: #c2c4c5;
+}
+#main .feature-panel li {
+  font-size: 12px;
+  line-height: 1.7;
+}
+#main .faq-item h3 > button {
+  font-size: 14px;
+  line-height: 1.6;
+}
+#main .faq-item p {
+  color: #c2c4c5;
+}
+#main .feature-tabs button {
+  min-height: 44px;
+  font-size: 13px;
+}
+#main .vehicle-tabs button > span {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.site-header .desktop-nav a {
+  min-height: 44px;
+  font-size: 12px;
+}
+.site-header .nav-cta {
+  min-height: 46px;
+  font-size: 12px;
+}
+.site-header .mobile-nav > .button {
+  padding-inline: 18px;
+  border: 0;
+}
+#main :is(.discovery-section, .manifesto-section) :is(a, button, input, select):focus-visible,
+.journey-dialog :is(a, button, input, select):focus-visible {
+  outline-color: var(--ink);
+}
+.journey-dialog :is(.dialog-intro, .demo-notice, .journey-result p) {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.journey-dialog label {
+  font-size: 12px;
+}
+.journey-dialog .input-wrap :is(input, select) {
+  font-size: 14px;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  .journey-dialog .journey-fields {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .journey-dialog .field-connector {
+    display: none;
+  }
+  .journey-dialog .input-wrap :is(input, select) {
+    font-size: 16px;
+  }
+}

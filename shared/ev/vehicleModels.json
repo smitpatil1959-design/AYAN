@@ -1,0 +1,1109 @@
+[
+  {
+    "id": "tata-nexon-ev",
+    "name": "Tata Nexon EV",
+    "manufacturer": "Tata",
+    "model": "Nexon EV",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tata-xpres-t-ev",
+    "name": "Tata Xpres-T EV",
+    "manufacturer": "Tata",
+    "model": "Xpres-T EV",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tata-tigor-ev",
+    "name": "Tata Tigor EV",
+    "manufacturer": "Tata",
+    "model": "Tigor EV",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tata-tiago-ev",
+    "name": "Tata Tiago EV",
+    "manufacturer": "Tata",
+    "model": "Tiago EV",
+    "category_id": "hatchback",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tata-punch-ev",
+    "name": "Tata Punch EV",
+    "manufacturer": "Tata",
+    "model": "Punch EV",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tata-curvv-ev",
+    "name": "Tata Curvv EV",
+    "manufacturer": "Tata",
+    "model": "Curvv EV",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tata-harrier-ev",
+    "name": "Tata Harrier EV",
+    "manufacturer": "Tata",
+    "model": "Harrier EV",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tata-ace-ev",
+    "name": "Tata Ace EV",
+    "manufacturer": "Tata",
+    "model": "Ace EV",
+    "category_id": "delivery_van",
+    "family": "commercial",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tata-starbus-ev",
+    "name": "Tata Starbus EV",
+    "manufacturer": "Tata",
+    "model": "Starbus EV",
+    "category_id": "bus",
+    "family": "commercial",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tata-prima-ev",
+    "name": "Tata Prima EV",
+    "manufacturer": "Tata",
+    "model": "Prima EV",
+    "category_id": "truck",
+    "family": "commercial",
+    "regions": ["IN"]
+  },
+  {
+    "id": "mg-zs-ev",
+    "name": "MG ZS EV",
+    "manufacturer": "MG",
+    "model": "ZS EV",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["IN", "GLOBAL"]
+  },
+  {
+    "id": "mg-comet",
+    "name": "MG Comet EV",
+    "manufacturer": "MG",
+    "model": "Comet EV",
+    "category_id": "hatchback",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "mg-windsor",
+    "name": "MG Windsor EV",
+    "manufacturer": "MG",
+    "model": "Windsor EV",
+    "category_id": "mpv",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "hyundai-kona",
+    "name": "Hyundai Kona Electric",
+    "manufacturer": "Hyundai",
+    "model": "Kona Electric",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["IN", "GLOBAL"]
+  },
+  {
+    "id": "hyundai-ioniq-5",
+    "name": "Hyundai Ioniq 5",
+    "manufacturer": "Hyundai",
+    "model": "Ioniq 5",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "hyundai-ioniq-6",
+    "name": "Hyundai Ioniq 6",
+    "manufacturer": "Hyundai",
+    "model": "Ioniq 6",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "hyundai-creta-ev",
+    "name": "Hyundai Creta EV",
+    "manufacturer": "Hyundai",
+    "model": "Creta EV",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "mahindra-e2o-plus",
+    "name": "Mahindra e2oPlus",
+    "manufacturer": "Mahindra",
+    "model": "e2oPlus",
+    "category_id": "hatchback",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "mahindra-e-verito",
+    "name": "Mahindra e-Verito",
+    "manufacturer": "Mahindra",
+    "model": "e-Verito",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "mahindra-xuv400",
+    "name": "Mahindra XUV400",
+    "manufacturer": "Mahindra",
+    "model": "XUV400",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "mahindra-xev-9e",
+    "name": "Mahindra XEV 9e",
+    "manufacturer": "Mahindra",
+    "model": "XEV 9e",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "mahindra-be-6e",
+    "name": "Mahindra BE 6e",
+    "manufacturer": "Mahindra",
+    "model": "BE 6e",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "mahindra-treo",
+    "name": "Mahindra Treo",
+    "manufacturer": "Mahindra",
+    "model": "Treo",
+    "category_id": "rickshaw",
+    "family": "three_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "mahindra-treo-zor",
+    "name": "Mahindra Treo Zor",
+    "manufacturer": "Mahindra",
+    "model": "Treo Zor",
+    "category_id": "cargo_three_wheeler",
+    "family": "three_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "ola-s1-pro",
+    "name": "Ola Electric S1 Pro",
+    "manufacturer": "Ola Electric",
+    "model": "S1 Pro",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "ola-s1-air",
+    "name": "Ola Electric S1 Air",
+    "manufacturer": "Ola Electric",
+    "model": "S1 Air",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "ola-s1-x-plus",
+    "name": "Ola Electric S1 X Plus",
+    "manufacturer": "Ola Electric",
+    "model": "S1 X Plus",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "ather-450s",
+    "name": "Ather 450S",
+    "manufacturer": "Ather",
+    "model": "450S",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "ather-450x",
+    "name": "Ather 450X",
+    "manufacturer": "Ather",
+    "model": "450X",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "ather-rizta-s",
+    "name": "Ather Rizta S",
+    "manufacturer": "Ather",
+    "model": "Rizta S",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "ather-rizta",
+    "name": "Ather Rizta",
+    "manufacturer": "Ather",
+    "model": "Rizta",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tesla-model-y",
+    "name": "Tesla Model Y",
+    "manufacturer": "Tesla",
+    "model": "Model Y",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "tesla-model-3",
+    "name": "Tesla Model 3",
+    "manufacturer": "Tesla",
+    "model": "Model 3",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "tesla-model-s",
+    "name": "Tesla Model S",
+    "manufacturer": "Tesla",
+    "model": "Model S",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "tesla-model-x",
+    "name": "Tesla Model X",
+    "manufacturer": "Tesla",
+    "model": "Model X",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "tesla-cybertruck",
+    "name": "Tesla Cybertruck",
+    "manufacturer": "Tesla",
+    "model": "Cybertruck",
+    "category_id": "truck",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "tesla-semi",
+    "name": "Tesla Semi",
+    "manufacturer": "Tesla",
+    "model": "Semi",
+    "category_id": "truck",
+    "family": "commercial",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "byd-emax-7",
+    "name": "BYD eMax 7",
+    "manufacturer": "BYD",
+    "model": "eMax 7",
+    "category_id": "mpv",
+    "family": "four_wheeler",
+    "regions": ["IN", "GLOBAL"]
+  },
+  {
+    "id": "byd-atto-3",
+    "name": "BYD Atto 3",
+    "manufacturer": "BYD",
+    "model": "Atto 3",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "byd-seal",
+    "name": "BYD Seal",
+    "manufacturer": "BYD",
+    "model": "Seal",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "byd-dolphin",
+    "name": "BYD Dolphin",
+    "manufacturer": "BYD",
+    "model": "Dolphin",
+    "category_id": "hatchback",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "byd-han",
+    "name": "BYD Han",
+    "manufacturer": "BYD",
+    "model": "Han",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "byd-tang",
+    "name": "BYD Tang",
+    "manufacturer": "BYD",
+    "model": "Tang",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "byd-yuan-plus",
+    "name": "BYD Yuan Plus",
+    "manufacturer": "BYD",
+    "model": "Yuan Plus",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "byd-atto-2",
+    "name": "BYD Atto 2",
+    "manufacturer": "BYD",
+    "model": "Atto 2",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "byd-e6",
+    "name": "BYD e6 MPV",
+    "manufacturer": "BYD",
+    "model": "e6 MPV",
+    "category_id": "mpv",
+    "family": "four_wheeler",
+    "regions": ["IN", "GLOBAL"]
+  },
+  {
+    "id": "byd-k9",
+    "name": "BYD K9 Electric Bus",
+    "manufacturer": "BYD",
+    "model": "K9 Electric Bus",
+    "category_id": "bus",
+    "family": "commercial",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "mercedes-eqs",
+    "name": "Mercedes-Benz EQS",
+    "manufacturer": "Mercedes",
+    "model": "EQS",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "mercedes-eqs-suv",
+    "name": "Mercedes-Benz EQS SUV",
+    "manufacturer": "Mercedes",
+    "model": "EQS SUV",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "mercedes-eqe",
+    "name": "Mercedes-Benz EQE",
+    "manufacturer": "Mercedes",
+    "model": "EQE",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "mercedes-eqb",
+    "name": "Mercedes-Benz EQB",
+    "manufacturer": "Mercedes",
+    "model": "EQB",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "mercedes-eqc",
+    "name": "Mercedes-Benz EQC",
+    "manufacturer": "Mercedes",
+    "model": "EQC",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "mercedes-eqv",
+    "name": "Mercedes-Benz EQV",
+    "manufacturer": "Mercedes",
+    "model": "EQV",
+    "category_id": "mpv",
+    "family": "commercial",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "mercedes-esprinter",
+    "name": "Mercedes-Benz eSprinter",
+    "manufacturer": "Mercedes",
+    "model": "eSprinter",
+    "category_id": "van",
+    "family": "commercial",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "mercedes-evito",
+    "name": "Mercedes-Benz eVito",
+    "manufacturer": "Mercedes",
+    "model": "eVito",
+    "category_id": "van",
+    "family": "commercial",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "bmw-i4",
+    "name": "BMW i4",
+    "manufacturer": "BMW",
+    "model": "i4",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "bmw-ix",
+    "name": "BMW iX",
+    "manufacturer": "BMW",
+    "model": "iX",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "bmw-ix3",
+    "name": "BMW iX3",
+    "manufacturer": "BMW",
+    "model": "iX3",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "bmw-ix1",
+    "name": "BMW iX1",
+    "manufacturer": "BMW",
+    "model": "iX1",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "bmw-ce-04",
+    "name": "BMW CE 04",
+    "manufacturer": "BMW",
+    "model": "CE 04",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "audi-etron",
+    "name": "Audi e-tron",
+    "manufacturer": "Audi",
+    "model": "e-tron",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "audi-etron-gt",
+    "name": "Audi e-tron GT",
+    "manufacturer": "Audi",
+    "model": "e-tron GT",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "audi-q4-etron",
+    "name": "Audi Q4 e-tron",
+    "manufacturer": "Audi",
+    "model": "Q4 e-tron",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "audi-q8-etron",
+    "name": "Audi Q8 e-tron",
+    "manufacturer": "Audi",
+    "model": "Q8 e-tron",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "volvo-xc40-recharge",
+    "name": "Volvo XC40 Recharge",
+    "manufacturer": "Volvo",
+    "model": "XC40 Recharge",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "volvo-c40-recharge",
+    "name": "Volvo C40 Recharge",
+    "manufacturer": "Volvo",
+    "model": "C40 Recharge",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "volvo-ex30",
+    "name": "Volvo EX30",
+    "manufacturer": "Volvo",
+    "model": "EX30",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "volvo-ex90",
+    "name": "Volvo EX90",
+    "manufacturer": "Volvo",
+    "model": "EX90",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "polestar-2",
+    "name": "Polestar 2",
+    "manufacturer": "Polestar",
+    "model": "2",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "kia-ev6",
+    "name": "Kia EV6",
+    "manufacturer": "Kia",
+    "model": "EV6",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "kia-ev9",
+    "name": "Kia EV9",
+    "manufacturer": "Kia",
+    "model": "EV9",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "kia-niro-ev",
+    "name": "Kia Niro EV",
+    "manufacturer": "Kia",
+    "model": "Niro EV",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "kia-ev5",
+    "name": "Kia EV5",
+    "manufacturer": "Kia",
+    "model": "EV5",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "mini-cooper-se",
+    "name": "Mini Cooper SE",
+    "manufacturer": "Mini",
+    "model": "Cooper SE",
+    "category_id": "hatchback",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "porsche-taycan",
+    "name": "Porsche Taycan",
+    "manufacturer": "Porsche",
+    "model": "Taycan",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "porsche-macan-ev",
+    "name": "Porsche Macan Electric",
+    "manufacturer": "Porsche",
+    "model": "Macan Electric",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "jaguar-i-pace",
+    "name": "Jaguar I-PACE",
+    "manufacturer": "Jaguar",
+    "model": "I-PACE",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "rivian-r1s",
+    "name": "Rivian R1S",
+    "manufacturer": "Rivian",
+    "model": "R1S",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["US"]
+  },
+  {
+    "id": "rivian-r1t",
+    "name": "Rivian R1T",
+    "manufacturer": "Rivian",
+    "model": "R1T",
+    "category_id": "truck",
+    "family": "four_wheeler",
+    "regions": ["US"]
+  },
+  {
+    "id": "rivian-edv",
+    "name": "Rivian Commercial EDV",
+    "manufacturer": "Rivian",
+    "model": "Commercial EDV",
+    "category_id": "delivery_van",
+    "family": "commercial",
+    "regions": ["US"]
+  },
+  {
+    "id": "bajaj-chetak",
+    "name": "Bajaj Chetak",
+    "manufacturer": "Bajaj",
+    "model": "Chetak",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "bajaj-re-ev",
+    "name": "Bajaj RE EV",
+    "manufacturer": "Bajaj",
+    "model": "RE EV",
+    "category_id": "rickshaw",
+    "family": "three_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tvs-iqube",
+    "name": "TVS iQube",
+    "manufacturer": "TVS",
+    "model": "iQube",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "tvs-iqube-st",
+    "name": "TVS iQube ST",
+    "manufacturer": "TVS",
+    "model": "iQube ST",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "hero-vida-v1",
+    "name": "VIDA V1",
+    "manufacturer": "VIDA",
+    "model": "V1",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "hero-optima",
+    "name": "Hero Electric Optima",
+    "manufacturer": "Hero Electric",
+    "model": "Optima",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "hero-lectro-c8",
+    "name": "Hero Lectro C8",
+    "manufacturer": "Hero Lectro",
+    "model": "C8",
+    "category_id": "bicycle",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "revolt-rv400",
+    "name": "Revolt RV400",
+    "manufacturer": "Revolt",
+    "model": "RV400",
+    "category_id": "motorcycle",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "revolt-rv1",
+    "name": "Revolt RV1",
+    "manufacturer": "Revolt",
+    "model": "RV1",
+    "category_id": "motorcycle",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "ultraviolette-f77",
+    "name": "Ultraviolette F77",
+    "manufacturer": "Ultraviolette",
+    "model": "F77",
+    "category_id": "motorcycle",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "zero-sr-f",
+    "name": "Zero SR/F",
+    "manufacturer": "Zero",
+    "model": "SR/F",
+    "category_id": "motorcycle",
+    "family": "two_wheeler",
+    "regions": ["US", "EU"]
+  },
+  {
+    "id": "harley-livewire",
+    "name": "LiveWire ONE",
+    "manufacturer": "LiveWire",
+    "model": "ONE",
+    "category_id": "motorcycle",
+    "family": "two_wheeler",
+    "regions": ["US", "EU"]
+  },
+  {
+    "id": "vespa-elettrica",
+    "name": "Vespa Elettrica",
+    "manufacturer": "Piaggio",
+    "model": "Vespa Elettrica",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["EU", "US"]
+  },
+  {
+    "id": "piaggio-ape-electrik",
+    "name": "Piaggio Ape Electrik",
+    "manufacturer": "Piaggio",
+    "model": "Ape Electrik",
+    "category_id": "rickshaw",
+    "family": "three_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "piaggio-ape-e-xtra",
+    "name": "Piaggio Ape E-Xtra",
+    "manufacturer": "Piaggio",
+    "model": "Ape E-Xtra",
+    "category_id": "cargo_three_wheeler",
+    "family": "three_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "switch-eiv12",
+    "name": "Switch EiV 12",
+    "manufacturer": "Switch Mobility",
+    "model": "Switch EiV 12",
+    "category_id": "bus",
+    "family": "commercial",
+    "regions": ["IN", "GLOBAL"]
+  },
+  {
+    "id": "euler-hiload",
+    "name": "Euler HiLoad EV",
+    "manufacturer": "Euler Motors",
+    "model": "Euler HiLoad EV",
+    "category_id": "cargo_three_wheeler",
+    "family": "three_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "niu-nqi-gts",
+    "name": "NIU NQi GTS",
+    "manufacturer": "NIU",
+    "model": "NQi GTS",
+    "category_id": "scooter",
+    "family": "two_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "energica-ego",
+    "name": "Energica Ego",
+    "manufacturer": "Energica",
+    "model": "Ego",
+    "category_id": "motorcycle",
+    "family": "two_wheeler",
+    "regions": ["EU", "US"]
+  },
+  {
+    "id": "emotorad-t-rex",
+    "name": "EMotorad T-Rex",
+    "manufacturer": "EMotorad",
+    "model": "T-Rex",
+    "category_id": "bicycle",
+    "family": "two_wheeler",
+    "regions": ["IN"]
+  },
+  {
+    "id": "specialized-turbo-vado",
+    "name": "Specialized Turbo Vado",
+    "manufacturer": "Specialized",
+    "model": "Turbo Vado",
+    "category_id": "bicycle",
+    "family": "two_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "citroen-ec3",
+    "name": "Citroën ë-C3",
+    "manufacturer": "Citroen",
+    "model": "ë-C3",
+    "category_id": "hatchback",
+    "family": "four_wheeler",
+    "regions": ["IN", "EU"]
+  },
+  {
+    "id": "citroen-e-c4",
+    "name": "Citroën ë-C4",
+    "manufacturer": "Citroen",
+    "model": "ë-C4",
+    "category_id": "hatchback",
+    "family": "four_wheeler",
+    "regions": ["EU"]
+  },
+  {
+    "id": "peugeot-e208",
+    "name": "Peugeot e-208",
+    "manufacturer": "Peugeot",
+    "model": "e-208",
+    "category_id": "hatchback",
+    "family": "four_wheeler",
+    "regions": ["EU"]
+  },
+  {
+    "id": "peugeot-e2008",
+    "name": "Peugeot e-2008",
+    "manufacturer": "Peugeot",
+    "model": "e-2008",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["EU"]
+  },
+  {
+    "id": "nissan-leaf",
+    "name": "Nissan Leaf",
+    "manufacturer": "Nissan",
+    "model": "Leaf",
+    "category_id": "hatchback",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "nissan-ariya",
+    "name": "Nissan Ariya",
+    "manufacturer": "Nissan",
+    "model": "Ariya",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "toyota-bz4x",
+    "name": "Toyota bZ4X",
+    "manufacturer": "Toyota",
+    "model": "bZ4X",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "honda-e",
+    "name": "Honda e",
+    "manufacturer": "Honda",
+    "model": "e",
+    "category_id": "hatchback",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "honda-prologue",
+    "name": "Honda Prologue",
+    "manufacturer": "Honda",
+    "model": "Prologue",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["US"]
+  },
+  {
+    "id": "lucid-air",
+    "name": "Lucid Air",
+    "manufacturer": "Lucid",
+    "model": "Air",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["US", "GLOBAL"]
+  },
+  {
+    "id": "ford-mustang-mach-e",
+    "name": "Ford Mustang Mach-E",
+    "manufacturer": "Ford",
+    "model": "Mustang Mach-E",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "vw-id-buzz",
+    "name": "Volkswagen ID. Buzz",
+    "manufacturer": "Volkswagen",
+    "model": "ID. Buzz",
+    "category_id": "mpv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "ford-e-transit",
+    "name": "Ford E-Transit",
+    "manufacturer": "Ford",
+    "model": "E-Transit",
+    "category_id": "delivery_van",
+    "family": "commercial",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "volvo-fe-electric",
+    "name": "Volvo FE Electric",
+    "manufacturer": "Volvo",
+    "model": "FE Electric",
+    "category_id": "truck",
+    "family": "commercial",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "daimler-eactros",
+    "name": "Mercedes-Benz eActros",
+    "manufacturer": "Mercedes",
+    "model": "eActros",
+    "category_id": "truck",
+    "family": "commercial",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "nio-et7",
+    "name": "NIO ET7",
+    "manufacturer": "NIO",
+    "model": "ET7",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "nio-et5",
+    "name": "NIO ET5",
+    "manufacturer": "NIO",
+    "model": "ET5",
+    "category_id": "sedan",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "nio-es8",
+    "name": "NIO ES8",
+    "manufacturer": "NIO",
+    "model": "ES8",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "nio-el8",
+    "name": "NIO EL8",
+    "manufacturer": "NIO",
+    "model": "EL8",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "vinfast-vf6",
+    "name": "VinFast VF 6",
+    "manufacturer": "VinFast",
+    "model": "VF 6",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL", "IN"]
+  },
+  {
+    "id": "vinfast-vf8",
+    "name": "VinFast VF 8",
+    "manufacturer": "VinFast",
+    "model": "VF 8",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  },
+  {
+    "id": "vinfast-vf9",
+    "name": "VinFast VF 9",
+    "manufacturer": "VinFast",
+    "model": "VF 9",
+    "category_id": "suv",
+    "family": "four_wheeler",
+    "regions": ["GLOBAL"]
+  }
+]

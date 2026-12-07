@@ -1,0 +1,146 @@
+.nc-dialog {
+  box-sizing: border-box;
+  width: min(540px, calc(100vw - 28px));
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  border: 1px solid #d8d7cd;
+  border-radius: 22px;
+  padding: 24px;
+  background: #fffdf7;
+  color: #262a23;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.65;
+  box-shadow: 0 24px 90px #151b2440;
+}
+.nc-dialog::backdrop {
+  background: #17201b66;
+  backdrop-filter: blur(4px);
+}
+.nc-dialog header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+.nc-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #686b60;
+}
+.nc-dialog h2 {
+  font-size: 24px;
+  margin: 4px 0;
+}
+.nc-dialog p {
+  margin: 12px 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.nc-dialog button {
+  font: inherit;
+  cursor: pointer;
+}
+.nc-dialog header button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #deddd3;
+  border-radius: 50%;
+  padding: 9px;
+  background: transparent;
+}
+.nc-counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.nc-counts > div {
+  background: #f1f0e7;
+  border: 1px solid #e6e4d9;
+  border-radius: 12px;
+  padding: 14px;
+}
+.nc-counts dt {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.nc-counts dd {
+  font-size: 28px;
+  line-height: 1.3;
+  margin: 7px 0 0;
+  letter-spacing: -0.04em;
+}
+.nc-dialog .nc-explanation,
+.nc-dialog small {
+  color: #666b5e;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.nc-live-note {
+  padding: 12px;
+  border-left: 3px solid #cfb828;
+  background: #faf5d9;
+}
+.nc-reference {
+  border-top: 1px solid #deddd3;
+  margin: 20px 0;
+  padding-top: 16px;
+}
+.nc-reference > span {
+  display: block;
+  font-size: 11px;
+  color: #666b5e;
+}
+.nc-reference strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+}
+.nc-reference a {
+  color: #34452b;
+  font-size: 11px;
+  text-underline-offset: 3px;
+}
+.nc-dialog footer {
+  margin-top: 18px;
+}
+.nc-dialog footer button,
+.ce-coverage-button {
+  border: 1px solid #c8cabd;
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: #f7f3e6;
+  color: #31372b;
+}
+.nc-dialog button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+.nc-dialog button:focus-visible,
+.ce-coverage-button:focus-visible {
+  outline: 3px solid #8a7920;
+  outline-offset: 3px;
+}
+.ce-coverage-button {
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.ce-results-header .ce-coverage-button {
+  flex-shrink: 0;
+}
+@media (max-width: 380px) {
+  .nc-dialog {
+    padding: 18px;
+  }
+  .nc-counts {
+    gap: 8px;
+  }
+  .nc-counts > div {
+    padding: 10px;
+  }
+  .nc-counts dd {
+    font-size: 24px;
+  }
+}

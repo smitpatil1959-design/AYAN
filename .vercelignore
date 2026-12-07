@@ -1,0 +1,15 @@
+.env*
+.dev.vars*
+.wrangler
+supabase/.temp
+node_modules
+dist
+scratch
+test-results
+tests
+docs
+*.log
+.phase*
+.workspace-browser*
+.vehicle-browser*
+.vehicle-image-review

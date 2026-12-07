@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-11-21T07:50:41.410Z",
+  "scope": "Actual RoutingProvider module; authorized place lookup and road requests for screenshot place names. No authenticated app, vehicle battery model, database writes or browser test.",
+  "checks": [
+    {
+      "stage": "start_place_lookup",
+      "status": "PASS",
+      "matches": 1
+    },
+    {
+      "stage": "destination_place_lookup",
+      "status": "PASS",
+      "matches": 3
+    },
+    {
+      "stage": "fastest",
+      "status": "PASS",
+      "distance_m": 394286.2,
+      "duration_s": 16564.7,
+      "geometry_points": 2853
+    },
+    {
+      "stage": "shortest",
+      "status": "PASS",
+      "distance_m": 384220.2,
+      "duration_s": 21521.2,
+      "geometry_points": 3599
+    }
+  ]
+}

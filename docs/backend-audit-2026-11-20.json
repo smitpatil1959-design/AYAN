@@ -1,0 +1,778 @@
+{
+  "audit_date": "2026-11-20",
+  "overall": "FAIL",
+  "production_ready": false,
+  "hosted_writes_performed": false,
+  "deployment_performed": false,
+  "credential_values_included": false,
+  "standard_suite": {
+    "passed": 163,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "existing unit, calculation, fixture API and isolated PostgreSQL-compatible migration/RLS tests"
+  },
+  "typecheck": "PASS",
+  "dependency_advisories": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 58,
+      "dev": 197,
+      "optional": 93,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 254
+    }
+  },
+  "configuration_presence": {
+    ".env.local": {
+      "exists": true,
+      "variables": {
+        "VITE_SUPABASE_URL": {
+          "present": true,
+          "origin": "https://fgrqdkqbtkzlyblynlth.supabase.co"
+        },
+        "VITE_SUPABASE_PUBLISHABLE_KEY": {
+          "present": true,
+          "placeholder": false,
+          "kind": "publishable"
+        },
+        "VITE_API_BASE_URL": {
+          "present": false,
+          "origin": "relative/empty"
+        }
+      }
+    },
+    ".env.production": {
+      "exists": false
+    },
+    ".env.production.local": {
+      "exists": false
+    },
+    ".dev.vars": {
+      "exists": true,
+      "variables": {
+        "SUPABASE_URL": {
+          "present": true,
+          "origin": "https://fgrqdkqbtkzlyblynlth.supabase.co"
+        },
+        "SUPABASE_PUBLISHABLE_KEY": {
+          "present": true,
+          "placeholder": false,
+          "kind": "publishable"
+        },
+        "OCM_API_KEY": {
+          "present": true,
+          "placeholder": false,
+          "kind": "other"
+        },
+        "ORS_USE_AUTHORIZED": "true",
+        "ORS_API_KEY": {
+          "present": true,
+          "placeholder": false,
+          "kind": "other"
+        },
+        "ORS_BASE_URL": {
+          "present": true,
+          "origin": "https://api.heigit.org"
+        }
+      }
+    },
+    ".dev.vars.production": {
+      "exists": false
+    }
+  },
+  "configuration_consistency": {
+    "same_supabase_project": true,
+    "same_publishable_key": true,
+    "scheduled_service_key_present": false
+  },
+  "running_worker_and_native_provider_checks": [
+    {
+      "check": "Running Worker /api/health",
+      "http_status": 200,
+      "elapsed_ms": 78,
+      "content_type": "application/json",
+      "cors_origin": null
+    },
+    {
+      "check": "Running Worker /api/ev/catalog/categories",
+      "http_status": 200,
+      "elapsed_ms": 879,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "rows": 16
+    },
+    {
+      "check": "Running Worker /api/ev/catalog/manufacturers",
+      "http_status": 200,
+      "elapsed_ms": 316,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "rows": 0
+    },
+    {
+      "check": "Running Worker /api/ev/catalog/variants",
+      "http_status": 200,
+      "elapsed_ms": 617,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "rows": 0
+    },
+    {
+      "check": "Running Worker /api/stations?country=IN&limit=2",
+      "http_status": 200,
+      "elapsed_ms": 420,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "rows": 2
+    },
+    {
+      "check": "Running Worker /api/stations/filters",
+      "http_status": 200,
+      "elapsed_ms": 32,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "configured": true
+    },
+    {
+      "check": "Running Worker /api/stations?limit=0",
+      "http_status": 400,
+      "elapsed_ms": 39,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "INVALID_QUERY",
+      "safe_error": "Check your search, filters and geographic bounds."
+    },
+    {
+      "check": "Unauthenticated /api/profile",
+      "http_status": 401,
+      "elapsed_ms": 27,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "UNAUTHORIZED",
+      "safe_error": "Sign in to continue."
+    },
+    {
+      "check": "Unauthenticated /api/preferences",
+      "http_status": 401,
+      "elapsed_ms": 25,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "UNAUTHORIZED",
+      "safe_error": "Sign in to continue."
+    },
+    {
+      "check": "Unauthenticated /api/ev/garage",
+      "http_status": 401,
+      "elapsed_ms": 26,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "UNAUTHORIZED",
+      "safe_error": "Sign in to continue."
+    },
+    {
+      "check": "Unauthenticated /api/favorites/stations",
+      "http_status": 401,
+      "elapsed_ms": 26,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "UNAUTHORIZED",
+      "safe_error": "Sign in to continue."
+    },
+    {
+      "check": "Unauthenticated /api/truecost/comparisons",
+      "http_status": 401,
+      "elapsed_ms": 25,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "UNAUTHORIZED",
+      "safe_error": "Sign in to continue."
+    },
+    {
+      "check": "Unauthenticated /api/saferoute/journeys",
+      "http_status": 401,
+      "elapsed_ms": 25,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "UNAUTHORIZED",
+      "safe_error": "Sign in to continue."
+    },
+    {
+      "check": "Unauthenticated /api/journeyproof/proofs",
+      "http_status": 401,
+      "elapsed_ms": 27,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "UNAUTHORIZED",
+      "safe_error": "Sign in to continue."
+    },
+    {
+      "check": "Unauthenticated /api/admin/stations/configuration",
+      "http_status": 401,
+      "elapsed_ms": 24,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "UNAUTHORIZED",
+      "safe_error": "Sign in to continue."
+    },
+    {
+      "check": "Invalid JWT rejected",
+      "http_status": 401,
+      "elapsed_ms": 336,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "UNAUTHORIZED",
+      "safe_error": "Your session has expired. Sign in again."
+    },
+    {
+      "check": "Disallowed origin rejected",
+      "http_status": 403,
+      "elapsed_ms": 22,
+      "content_type": "application/json",
+      "cors_origin": null,
+      "safe_error_code": "ORIGIN_FORBIDDEN",
+      "safe_error": "This origin is not allowed."
+    },
+    {
+      "check": "Allowed development origin",
+      "http_status": 200,
+      "elapsed_ms": 26,
+      "content_type": "application/json",
+      "cors_origin": "http://localhost:5173"
+    },
+    {
+      "check": "OCM real fetch with application headers",
+      "http_status": 200,
+      "elapsed_ms": 7439,
+      "content_type": "application/json",
+      "cors_origin": "*"
+    },
+    {
+      "check": "ORS real fetch route",
+      "http_status": 404,
+      "elapsed_ms": 6887,
+      "content_type": "text/plain; charset=utf-8",
+      "cors_origin": null,
+      "safe_error": "Not Found"
+    },
+    {
+      "check": "ORS real fetch geocode",
+      "http_status": 404,
+      "elapsed_ms": 5529,
+      "content_type": "text/plain; charset=utf-8",
+      "cors_origin": null,
+      "safe_error": "Not Found"
+    }
+  ],
+  "hosted_read_only_checks": [
+    {
+      "check": "Supabase Auth settings",
+      "http_status": 200,
+      "elapsed_ms": 9196,
+      "content_range": null,
+      "settings": {
+        "disable_signup": false,
+        "mailer_autoconfirm": false,
+        "phone_autoconfirm": false
+      },
+      "google_enabled": false
+    },
+    {
+      "check": "Supabase exposed REST schema",
+      "http_status": 401,
+      "elapsed_ms": 8698,
+      "content_range": null,
+      "error_code": null
+    },
+    {
+      "check": "Anonymous table access: ev_categories",
+      "http_status": 206,
+      "elapsed_ms": 9206,
+      "content_range": "*/16",
+      "returned_rows": 0
+    },
+    {
+      "check": "Anonymous table access: ev_manufacturers",
+      "http_status": 200,
+      "elapsed_ms": 9223,
+      "content_range": "*/0",
+      "returned_rows": 0
+    },
+    {
+      "check": "Anonymous table access: ev_models",
+      "http_status": 200,
+      "elapsed_ms": 9193,
+      "content_range": "*/0",
+      "returned_rows": 0
+    },
+    {
+      "check": "Anonymous table access: ev_variants",
+      "http_status": 200,
+      "elapsed_ms": 6430,
+      "content_range": "*/0",
+      "returned_rows": 0
+    },
+    {
+      "check": "Anonymous table access: ev_charging_capabilities",
+      "http_status": 200,
+      "elapsed_ms": 6165,
+      "content_range": "*/0",
+      "returned_rows": 0
+    },
+    {
+      "check": "Anonymous table access: charging_stations",
+      "http_status": 206,
+      "elapsed_ms": 5545,
+      "content_range": "*/2",
+      "returned_rows": 0
+    },
+    {
+      "check": "Anonymous table access: evse_connectors",
+      "http_status": 206,
+      "elapsed_ms": 5534,
+      "content_range": "*/2",
+      "returned_rows": 0
+    },
+    {
+      "check": "Anonymous table access: charging_tariffs",
+      "http_status": 401,
+      "elapsed_ms": 5906,
+      "content_range": null,
+      "error_code": "42501"
+    },
+    {
+      "check": "Anonymous table access: profiles",
+      "http_status": 401,
+      "elapsed_ms": 5327,
+      "content_range": null,
+      "error_code": "42501"
+    },
+    {
+      "check": "Anonymous table access: user_preferences",
+      "http_status": 401,
+      "elapsed_ms": 5649,
+      "content_range": null,
+      "error_code": "42501"
+    },
+    {
+      "check": "Anonymous table access: account_roles",
+      "http_status": 401,
+      "elapsed_ms": 4936,
+      "content_range": null,
+      "error_code": "42501"
+    },
+    {
+      "check": "Anonymous table access: user_vehicles",
+      "http_status": 401,
+      "elapsed_ms": 4937,
+      "content_range": null,
+      "error_code": "42501"
+    },
+    {
+      "check": "Anonymous table access: user_favorite_stations",
+      "http_status": 401,
+      "elapsed_ms": 4991,
+      "content_range": null,
+      "error_code": "42501"
+    },
+    {
+      "check": "Anonymous table access: charging_comparisons",
+      "http_status": 401,
+      "elapsed_ms": 5002,
+      "content_range": null,
+      "error_code": "42501"
+    },
+    {
+      "check": "Anonymous table access: journey_plans",
+      "http_status": 401,
+      "elapsed_ms": 5735,
+      "content_range": null,
+      "error_code": "42501"
+    },
+    {
+      "check": "Anonymous table access: journeyproof_summaries",
+      "http_status": 401,
+      "elapsed_ms": 4924,
+      "content_range": null,
+      "error_code": "42501"
+    },
+    {
+      "check": "Anonymous table access: journeyproof_shares",
+      "http_status": 401,
+      "elapsed_ms": 4747,
+      "content_range": null,
+      "error_code": "42501"
+    },
+    {
+      "check": "Anonymous table access: charging_sync_regions",
+      "http_status": 401,
+      "elapsed_ms": 5414,
+      "content_range": null,
+      "error_code": "42501"
+    }
+  ],
+  "station_data_quality": {
+    "http_status": 200,
+    "stations": 2,
+    "next_offset": null,
+    "connectors": 2,
+    "fresh_station_sources": 0,
+    "connectors_with_reviewed_specs": 0,
+    "connectors_with_interfaces": 2,
+    "authorized_live_observations": 0,
+    "stations_with_payment_methods": 0,
+    "stations_with_confirmed_access": 0,
+    "statuses": {
+      "UNKNOWN": 2
+    }
+  },
+  "isolated_adversarial_database_checks": [
+    {
+      "check": "All migrations apply to an isolated database",
+      "status": "PASS",
+      "evidence": {
+        "count": 7,
+        "files": [
+          "20261118134353_phase01_accounts.sql",
+          "20261118141556_phase02_universalfit.sql",
+          "20261118150003_phase03_chargeready.sql",
+          "20261118161408_chargeready_completion.sql",
+          "20261119073006_phase04_truecost.sql",
+          "20261119080337_phase05_saferoute.sql",
+          "20261119193000_phase06_journeyproof.sql"
+        ]
+      }
+    },
+    {
+      "check": "RLS enabled on every public application table",
+      "status": "PASS",
+      "evidence": [
+        {
+          "table_name": "account_roles",
+          "rls": true,
+          "policies": 1
+        },
+        {
+          "table_name": "charging_comparisons",
+          "rls": true,
+          "policies": 4
+        },
+        {
+          "table_name": "charging_operators",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "charging_stations",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "charging_sync_regions",
+          "rls": true,
+          "policies": 1
+        },
+        {
+          "table_name": "charging_tariffs",
+          "rls": true,
+          "policies": 3
+        },
+        {
+          "table_name": "data_providers",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "ev_categories",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "ev_charging_capabilities",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "ev_data_sources",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "ev_garage_settings",
+          "rls": true,
+          "policies": 1
+        },
+        {
+          "table_name": "ev_interface_relationships",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "ev_manufacturers",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "ev_models",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "ev_variants",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "evse_connectors",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "journey_plans",
+          "rls": true,
+          "policies": 4
+        },
+        {
+          "table_name": "journeyproof_shares",
+          "rls": true,
+          "policies": 3
+        },
+        {
+          "table_name": "journeyproof_summaries",
+          "rls": true,
+          "policies": 4
+        },
+        {
+          "table_name": "profiles",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "provider_station_references",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "station_access_information",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "station_evses",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "station_status_observations",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "user_custom_charging_capabilities",
+          "rls": true,
+          "policies": 1
+        },
+        {
+          "table_name": "user_favorite_stations",
+          "rls": true,
+          "policies": 1
+        },
+        {
+          "table_name": "user_preferences",
+          "rls": true,
+          "policies": 2
+        },
+        {
+          "table_name": "user_vehicles",
+          "rls": true,
+          "policies": 4
+        }
+      ]
+    },
+    {
+      "check": "Security-definer inventory",
+      "status": "INFO",
+      "evidence": [
+        {
+          "schema": "ayan_private",
+          "name": "provision_account",
+          "security_definer": true,
+          "settings": [
+            "search_path=\"\""
+          ],
+          "anon_execute": false,
+          "authenticated_execute": false
+        },
+        {
+          "schema": "public",
+          "name": "received_journeyproof",
+          "security_definer": true,
+          "settings": [
+            "search_path=\"\""
+          ],
+          "anon_execute": false,
+          "authenticated_execute": true
+        }
+      ]
+    },
+    {
+      "check": "Direct owner writes cannot forge calculated JourneyProof status",
+      "status": "FAIL",
+      "evidence": {
+        "original_status": "NEEDS_VERIFICATION",
+        "direct_database_status": "MODEL_FEASIBLE",
+        "scope": "isolated database; owner modifies own summary without calculation API"
+      }
+    },
+    {
+      "check": "Shared readiness does not relay a forged owner status",
+      "status": "FAIL",
+      "evidence": {
+        "recipient_observed_status": "MODEL_FEASIBLE"
+      }
+    },
+    {
+      "check": "Recipient cannot read raw owner summary",
+      "status": "PASS",
+      "evidence": {
+        "visible_owner_rows": 0
+      }
+    },
+    {
+      "check": "Anonymous Garage table access denied",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "check": "Read-only hosted audit SQL executes on migrated local schema",
+      "status": "PASS",
+      "evidence": {}
+    }
+  ],
+  "production_configuration_checks": {
+    "checks": [
+      {
+        "area": "Worker production CORS",
+        "status": "FAIL",
+        "detail": "Configure wrangler.jsonc env.production.vars.ALLOWED_ORIGINS with the exact HTTPS frontend origin(s)."
+      },
+      {
+        "area": "Worker production guard / quotas",
+        "status": "PASS",
+        "detail": "Production must enable the configuration guard and both rate-limit bindings."
+      },
+      {
+        "area": "VITE_SUPABASE_URL",
+        "status": "PASS",
+        "detail": "Configured HTTPS endpoint; reachability and hosted configuration remain unverified."
+      },
+      {
+        "area": "VITE_API_BASE_URL",
+        "status": "FAIL",
+        "detail": "Set the production HTTPS endpoint before building for split hosting."
+      },
+      {
+        "area": "Frontend Supabase key",
+        "status": "PASS",
+        "detail": "Use only a publishable or legacy anon key."
+      },
+      {
+        "area": "Built bundle secret scan",
+        "status": "PASS",
+        "detail": "Configured local server secrets were not found in JavaScript assets."
+      },
+      {
+        "area": "Static hosting assets",
+        "status": "PASS",
+        "detail": "Headers and SPA fallback copied into build; confirm hosting supports these files."
+      },
+      {
+        "area": "Hosted migrations / RLS",
+        "status": "UNVERIFIED",
+        "detail": "Requires verification in the deployment environment; no production data was modified."
+      },
+      {
+        "area": "Production Worker secrets / CORS",
+        "status": "UNVERIFIED",
+        "detail": "Requires verification in the deployment environment; no production data was modified."
+      },
+      {
+        "area": "Supabase auth email and redirect URLs",
+        "status": "UNVERIFIED",
+        "detail": "Requires verification in the deployment environment; no production data was modified."
+      },
+      {
+        "area": "Authorized routing and charger provider terms / quotas",
+        "status": "UNVERIFIED",
+        "detail": "Requires verification in the deployment environment; no production data was modified."
+      },
+      {
+        "area": "Hosted smoke tests / monitoring",
+        "status": "UNVERIFIED",
+        "detail": "Requires verification in the deployment environment; no production data was modified."
+      }
+    ],
+    "ready": false
+  },
+  "management_access": {
+    "status": "DENIED",
+    "scope": "AYAN configured project; unrelated projects not inspected"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "title": "Calculated JourneyProof status is directly owner-writable and relayed to its share recipient",
+      "confirmed_scope": "checked-in migrations on isolated database",
+      "hosted_policy_state": "UNVERIFIED"
+    },
+    {
+      "id": "F02",
+      "severity": "HIGH_FUNCTIONAL",
+      "status": "FAIL",
+      "title": "Configured real routing and geocoding endpoints return 404",
+      "key_present": true,
+      "key_validity": "UNVERIFIED"
+    },
+    {
+      "id": "F03",
+      "status": "FAIL",
+      "title": "Supabase reports Google OAuth disabled"
+    },
+    {
+      "id": "F04",
+      "status": "INCOMPLETE",
+      "title": "Reviewed public vehicle catalog empty and both stored stations lack readiness evidence"
+    },
+    {
+      "id": "F05",
+      "status": "UNVERIFIED",
+      "title": "Hosted tariff population and real authenticated comparison not inspected"
+    },
+    {
+      "id": "F06",
+      "status": "FAIL",
+      "title": "Production origins/API hosting arrangement not configured; deployed secrets and hosted sign-off unverified"
+    }
+  ],
+  "limitations": [
+    "No fresh production build or deployment",
+    "No hosted two-user authenticated CRUD or policy/index inventory",
+    "No actual Google/email delivery flow",
+    "No production load, restore or monitoring exercise",
+    "OCM urllib probe rejected; application-style native fetch succeeded and is the authoritative provider-key result"
+  ],
+  "artifacts": {
+    "report": "docs/BACKEND-AUDIT-2026-11-20.md",
+    "readonly_sql": "docs/backend-readonly-audit.sql",
+    "isolated_reproducer": "scripts/backend-audit-db.ts"
+  }
+}

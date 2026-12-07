@@ -1,0 +1,332 @@
+/* AYAN's shared geometry. Root scope keeps shapes consistent when route CSS loads later. */
+:root {
+  --ayan-radius-pill: 999px;
+  --ayan-radius-panel: 40px;
+  --ayan-radius-card: 32px;
+  --ayan-radius-inset: 24px;
+}
+
+/* Compact actions and single-line fields share the reference capsule silhouette. */
+#root
+  :is(
+    button,
+    .button,
+    .uf-primary,
+    .uf-secondary,
+    .uf-danger,
+    .account-entry,
+    .nav-cta,
+    .vb-continue,
+    .tcs-outline-button,
+    .tcs-dark-button,
+    .tcs-primary-button,
+    .tcs-page-button,
+    .ws-skip-link
+  ) {
+  border-radius: var(--ayan-radius-pill);
+}
+#root
+  :is(input, select):not([type="checkbox"]):not([type="radio"]):not(
+    [type="range"]
+  ):not([type="color"]):not([type="hidden"]) {
+  border-radius: var(--ayan-radius-pill);
+}
+#root textarea {
+  border-radius: var(--ayan-radius-inset);
+}
+#root
+  :is(
+    .auth-mode-nav,
+    .auth-mode-nav > a,
+    .ws2-navigation,
+    .ws2-navigation > a,
+    .ws-mobile-nav a,
+    .workspace-sidebar nav a,
+    .ws-settings-nav a,
+    .cr-view-switch,
+    .ws2-settings-tabs,
+    .ce-quick-filters,
+    .jr-tabs
+  ) {
+  border-radius: var(--ayan-radius-pill);
+}
+
+/* Composite search fields and vehicle selectors round as one unit. */
+#root
+  :is(
+    .uf-active-selector,
+    .cr-search,
+    .cr-vehicle,
+    .vb-search,
+    .ws-quick-search,
+    .ws2-search-field,
+    .ws2-vehicle-switcher,
+    .tcs-search,
+    .sr-location-selected,
+    .jr-charger-search,
+    .input-wrap,
+    .uf-manufacturer-choice select
+  ) {
+  border-radius: var(--ayan-radius-pill);
+}
+
+/* Main surfaces retain room for their content, with pronounced rounded ends. */
+#root
+  :is(
+    .ws-page-intro,
+    .auth-main,
+    .auth-form-area,
+    .hero-visual,
+    .journey-teaser,
+    .feature-panel,
+    .feature-showcase,
+    .vehicle-showcase,
+    .vehicle-details,
+    .journey-dialog,
+    .uf-dialog,
+    .nc-dialog,
+    .ws2-my-electric,
+    .ws2-charge-search,
+    .ws-drive-hero,
+    .uf-vehicle-card,
+    .sg-showcase,
+    .sg-preview,
+    .tcs-directory,
+    .tcs-shortlist,
+    .tcs-charge-brief,
+    .tp-panel,
+    .cr-detail-sheet,
+    .ce-results-sheet,
+    .ce-search-dock,
+    dialog
+  ) {
+  border-radius: var(--ayan-radius-panel);
+}
+
+/* Content cards across Garage, discovery, costs, planning, readiness and Settings. */
+#root
+  :is(
+    .identity-card,
+    .settings-card,
+    .settings-security,
+    .ws2-settings-identity,
+    .ws2-account-panel,
+    .ws2-task-card,
+    .ws2-account-vehicle,
+    .ws-panel,
+    .ws-your-ev,
+    .ws-action-card,
+    .ws-history-empty,
+    .ws-sidebar-note,
+    .ws-settings-summary,
+    .uf-add-card,
+    .uf-empty,
+    .uf-editor,
+    .uf-detail-panel,
+    .uf-simple-confirm,
+    .uf-confirm-vehicle,
+    .uf-manufacturer-panel,
+    .uf-result,
+    .uf-catalog-summary,
+    .uf-paths > article,
+    .sg-form,
+    .sg-details,
+    .vb-header,
+    .vb-card,
+    .vb-sidebar,
+    .vb-empty,
+    .vb-custom-card,
+    .vb-selection,
+    .vb-connection-card,
+    .cr-filter-panel,
+    .cr-station-card,
+    .cr-empty,
+    .cr-map-column,
+    .cr-map-wrap,
+    .ce-station,
+    .ce-filters,
+    .cr-readiness-result,
+    .tc-control-panel,
+    .tc-picker,
+    .tc-card,
+    .tc-chart,
+    .tc-assumptions,
+    .tc-history,
+    .tc-snapshot,
+    .tc-save,
+    .tcs-save-panel,
+    .tcs-history-empty,
+    .tcs-history-card,
+    .sr-panel,
+    .sr-map-wrap,
+    .sr-cost-panel,
+    .sr-battery-chart,
+    .sr-empty,
+    .sr-stop,
+    .jp-panel,
+    .jp-readiness,
+    .jps-library-empty,
+    .aj-top,
+    .aj-bottom
+  ) {
+  border-radius: var(--ayan-radius-card);
+}
+
+/* Smaller inset cards, notices, selections and dropdown surfaces. */
+#root
+  :is(
+    .uf-card-specs,
+    .uf-card-complete,
+    .vb-card-image,
+    .uf-cap-fields,
+    .uf-notice,
+    .uf-error,
+    .uf-success,
+    .uf-version-hint,
+    .tc-vehicle,
+    .tc-controls > label,
+    .tc-selected > label,
+    .tcs-vehicle,
+    .tcs-selected-stop,
+    .tcs-open-slot,
+    .tcs-charge-controls > label,
+    .tcs-result-metrics,
+    .tcs-alert,
+    .sr-selected-ev,
+    .sr-slider,
+    .sr-step,
+    .sr-assumption-controls,
+    .sr-backup,
+    .sr-route-option,
+    .sr-metrics > div,
+    .sr-stop-numbers,
+    .sr-location-options,
+    .cr-city-options,
+    .ce-city-options,
+    .cr-sheet-section,
+    .tp-corridor-site,
+    .tp-map-heading,
+    .tp-route-charger-count,
+    .jps-vehicle-context,
+    .jps-inline-message,
+    .jp-stop-charge,
+    .account-notice,
+    .form-error,
+    .form-success,
+    .demo-notice,
+    .journey-result,
+    .sr-alert,
+    .sr-notice,
+    .sr-map-notice,
+    .cr-notice,
+    .cr-map-error,
+    .ce-notice,
+    .tc-notice,
+    .tc-error,
+    .ws-connection-status,
+    .aj-status p,
+    .maplibregl-popup-content,
+    .maplibregl-ctrl-group
+  ) {
+  border-radius: var(--ayan-radius-inset);
+}
+
+/* Status chips and selected-state labels use the same capsule language. */
+#root
+  :is(
+    .uf-badge,
+    .uf-active-badge,
+    .uf-active-selected,
+    .cr-status,
+    .cr-match,
+    .cr-stale,
+    .cr-connector-chips > span,
+    .ce-vehicle-chip,
+    .sr-status,
+    .tc-badge,
+    .tcs-best-badge,
+    .tcs-compatibility,
+    .jps-model-label,
+    .teaser-badge,
+    .ws2-selected-badge,
+    .vb-family-pill,
+    .vb-family-count
+  ) {
+  border-radius: var(--ayan-radius-pill);
+}
+#root
+  :is(
+    .auth-submit-icon,
+    .account-entry__arrow,
+    .auth-direction-mark,
+    .ws-tool-icon,
+    .ws2-task-icon,
+    .ws-recent-icon,
+    .uf-active-badge-icon,
+    .tcs-history-card-icon,
+    .tcs-station-icon,
+    .tcs-stop-number,
+    .tcs-station-check,
+    .jp-stop-number,
+    .jp-readiness-icon,
+    .jps-mini-icon,
+    .jps-step-number,
+    .jps-heading-icon,
+    .jps-library-index,
+    .vb-selection-icon,
+    .vb-custom-symbol,
+    .tp-corridor-icon,
+    .ce-station-icon
+  ) {
+  border-radius: 50%;
+}
+
+/* The login action follows the supplied yellow capsule and inset circular arrow. */
+#root .auth-premium .account-submit {
+  border-radius: var(--ayan-radius-pill);
+  padding: 6px 6px 6px 22px;
+  min-height: 59px;
+  border: 1px solid #fff9;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 #ffffff70,
+    0 7px 18px #262a330c;
+}
+#root .auth-premium .account-submit .auth-submit-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--yellow);
+}
+#root .auth-login-studio .auth-pass-body {
+  border-radius: var(--ayan-radius-panel) var(--ayan-radius-panel) 0 0;
+}
+#root .auth-login-studio .auth-pass-stub {
+  border-radius: 0 0 var(--ayan-radius-panel) var(--ayan-radius-panel);
+}
+#root .auth-login-studio .auth-pass-spine {
+  border-radius: var(--ayan-radius-panel) 0 0 0;
+}
+#root .auth-login-studio .auth-pass-stub-spine {
+  border-radius: 0 0 0 var(--ayan-radius-panel);
+}
+#root .auth-login-studio .auth-pass-tear::before,
+#root .auth-login-studio .auth-pass-tear::after {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --ayan-radius-panel: 32px;
+    --ayan-radius-card: 28px;
+    --ayan-radius-inset: 22px;
+  }
+}
+@media print {
+  #root .jp-document .jp-panel {
+    border-radius: 0;
+  }
+}

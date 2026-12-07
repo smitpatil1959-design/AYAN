@@ -1,0 +1,165 @@
+.workspace .vehicle-photo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: transparent;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+.workspace .vehicle-photo--small {
+  width: 58px;
+  height: 38px;
+  border-radius: 7px;
+}
+.workspace .vehicle-photo--compact {
+  width: 100px;
+  height: 64px;
+}
+.workspace .vehicle-photo--card {
+  width: 100%;
+  height: 170px;
+}
+.workspace .vehicle-photo--detail {
+  width: min(100%, 340px);
+  height: 190px;
+  margin-bottom: 20px;
+}
+.workspace .vehicle-photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+  mix-blend-mode: normal;
+}
+.workspace .vehicle-photo-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #817d75;
+  background: #f1eee6;
+}
+.workspace .uf-vehicle-card > .vehicle-photo {
+  margin: 24px 0 18px;
+  border: 0;
+  background: transparent;
+}
+.workspace .uf-active-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.workspace .ws-note-symbol.ws-note-vehicle {
+  width: 100%;
+  height: auto;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  justify-content: flex-start;
+}
+.workspace .ws-ev-illustration .vehicle-photo {
+  height: 155px;
+  max-width: 100%;
+  margin: 0;
+  background: transparent;
+}
+.workspace .cr-vehicle > .vehicle-photo {
+  background: transparent;
+  margin-bottom: 0;
+}
+.workspace .tc-vehicle > .vehicle-photo {
+  margin-right: 3px;
+}
+.workspace .sr-selected-ev > .vehicle-photo {
+  width: 94px;
+  height: 62px;
+  background: transparent;
+}
+.workspace .sr-selected-ev > div {
+  min-width: 0;
+}
+.workspace .vb-selection-icon:has(> .vehicle-photo) {
+  width: 74px;
+  height: 46px;
+  background: transparent;
+}
+.workspace .vb-selection-icon > .vehicle-photo {
+  width: 100%;
+  height: 100%;
+}
+.workspace .jp-panel > .vehicle-photo {
+  display: flex;
+  margin-bottom: 16px;
+}
+@media (max-width: 640px) {
+  .workspace .vehicle-photo--compact {
+    width: 78px;
+    height: 54px;
+  }
+  .workspace .uf-active-selector > .vehicle-photo {
+    width: 44px;
+    height: 32px;
+  }
+  .workspace .cr-vehicle > .vehicle-photo {
+    width: 74px;
+    height: 48px;
+  }
+  .workspace .sr-selected-ev > .vehicle-photo {
+    width: 74px;
+    height: 50px;
+  }
+  .workspace .vehicle-photo--detail {
+    height: 160px;
+  }
+}
+/* Images follow the active vehicle without changing its stored charging data. */
+.workspace .workspace-top .uf-active-selector > label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.workspace .workspace-top .uf-active-selector select {
+  width: 100%;
+  max-width: 180px;
+}
+.workspace .uf-heading .vehicle-photo--detail {
+  display: flex;
+}
+.workspace .ws-ev-illustration {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.workspace .ws-ev-illustration > span:not(.vehicle-photo) {
+  align-self: flex-start;
+}
+.workspace .cr-vehicle > div {
+  min-width: 0;
+  flex: 1;
+}
+.workspace .cr-vehicle select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+.workspace .tc-vehicle > div {
+  min-width: 0;
+}
+.workspace .vb-selection-icon:has(> .vehicle-photo) {
+  display: inline-flex;
+}
+.workspace .vb-selection-copy strong {
+  overflow-wrap: anywhere;
+}
+
+.workspace .sr-selected-ev strong,
+.workspace .tc-vehicle strong {
+  overflow-wrap: anywhere;
+}

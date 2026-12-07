@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-11-21T03:22:46.892795+00:00",
+  "scope": "Explicit regional city-search probes with normal licensed public-source caching; no private user writes or deployment.",
+  "checks": [
+    {
+      "city": "Kochi",
+      "failure_type": "HTTPError"
+    },
+    {
+      "city": "Guwahati",
+      "failure_type": "HTTPError"
+    },
+    {
+      "city": "Leh",
+      "failure_type": "HTTPError"
+    }
+  ]
+}

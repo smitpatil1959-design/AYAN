@@ -1,0 +1,1886 @@
+/* AYAN driver workspace. The public landing and authentication are separate. */
+.workspace.ws-redesign {
+  --ws-paper: #f1eee6;
+  --ws-card: #fffdf7;
+  --ws-line: #e9e3d8;
+  --ws-muted: #63625f;
+  --ws-ink: #262a33;
+  display: block;
+  min-height: 100svh;
+  background: var(--ws-paper);
+  color: var(--ws-ink);
+}
+.workspace.ws-redesign .workspace-main {
+  width: 100%;
+  margin: 0;
+  background: transparent;
+}
+.workspace.ws-redesign .ws-page-content {
+  min-height: calc(100svh - 136px);
+}
+.workspace.ws-redesign :is(.workspace-content, .uf-page) {
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: calc(100svh - 136px);
+  padding: 32px clamp(22px, 3.8vw, 60px) 50px;
+  background: transparent;
+}
+.ws2-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--ws-line);
+  background: #f8f5edf5;
+  /* Keep the mobile fixed dock relative to the viewport, not a filter layer. */
+  backdrop-filter: none;
+}
+.ws2-topbar {
+  max-width: 1720px;
+  margin: auto;
+  min-height: 78px;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.ws2-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  flex-shrink: 0;
+}
+.ws2-brand > span {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #262a33;
+  color: var(--yellow);
+}
+.ws2-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  gap: 3px;
+  background: #262a33;
+  border: 1px solid #262a33;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px #262a3312;
+}
+.ws2-navigation > a {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  color: #ddd6ca;
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.ws2-navigation > a:hover {
+  background: #ffffff12;
+  color: #fffdf7;
+}
+.ws2-navigation > a.active {
+  background: var(--yellow);
+  color: #262a33;
+}
+.ws2-mobile-label {
+  display: none;
+}
+.ws2-account-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.ws2-settings-link {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 42px;
+  font-size: 11px;
+  color: #63625f;
+}
+.ws2-account-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #fffdf7;
+  border: 1px solid #ddd6ca;
+  border-radius: 99px;
+  padding: 4px 9px 4px 4px;
+}
+.ws2-avatar {
+  width: 32px;
+  height: 32px;
+  background: #f1eee6;
+  color: #4b4e55;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 750;
+}
+.ws2-contextbar {
+  max-width: 1600px;
+  margin: auto;
+  min-height: 58px;
+  padding: 8px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid #e9e3d8;
+}
+.ws2-page-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #817d75;
+  min-width: 0;
+}
+.ws2-page-location strong {
+  color: #4b4e55;
+  font-weight: 600;
+}
+.ws2-public-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 9px;
+  color: #817d75;
+  font-size: 10px;
+}
+.ws2-vehicle-switcher {
+  font-size: 11px;
+  color: #63625f;
+  min-width: 0;
+}
+.ws2-vehicle-switcher > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--ws-line);
+  border-radius: 10px;
+  padding: 9px 13px;
+  background: #fffdf7;
+  color: #4b4e55;
+}
+.workspace.ws-redesign .uf-active-selector {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 5px 10px;
+  max-width: 340px;
+  border: 1px solid #e9e3d8;
+  border-radius: 11px;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .uf-active-selector label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9px;
+  color: #817d75;
+}
+.workspace.ws-redesign .uf-active-selector select {
+  min-height: 31px;
+  padding: 4px 24px 4px 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  max-width: 190px;
+  font-size: 11px;
+  color: #343841;
+}
+.workspace.ws-redesign .uf-active-selector .vehicle-photo {
+  width: 47px;
+  height: 31px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+}
+.workspace.ws-redesign .ws-connection-status {
+  max-width: 1480px;
+  margin: 14px auto 0;
+  border-radius: 12px;
+}
+.ws2-account-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+.ws2-account-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #262a335c;
+  backdrop-filter: blur(4px);
+}
+.ws2-account-panel {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  bottom: 18px;
+  width: min(360px, calc(100% - 36px));
+  padding: 25px;
+  border: 1px solid #e9e3d8;
+  border-radius: 23px;
+  background: #fffdf7;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  box-shadow: 0 24px 90px #262a3325;
+}
+.ws2-account-panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.ws2-icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #4b4e55;
+  background: #f1eee6;
+}
+.ws2-account-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  background: #e9e3d8;
+  border-radius: 20px;
+  color: #4b4e55;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 32px 0 16px;
+}
+.ws2-account-panel h2 {
+  font-size: 22px;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.ws2-account-panel > p {
+  font-size: 12px;
+  color: #817d75;
+  overflow-wrap: anywhere;
+  margin: 0 0 24px;
+}
+.ws2-account-panel > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ws-line);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ws2-account-panel > a > svg:last-child {
+  margin-left: auto;
+}
+.ws2-account-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0;
+  border: 1px solid var(--ws-line);
+  padding: 12px;
+  border-radius: 13px;
+}
+.ws2-account-vehicle .vehicle-photo {
+  width: 74px;
+  height: 48px;
+}
+.ws2-account-vehicle > span {
+  font-size: 12px;
+  font-weight: 650;
+}
+.ws2-account-vehicle small {
+  display: block;
+  color: #817d75;
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.ws2-signout {
+  margin-top: auto;
+  min-height: 46px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 11px;
+  background: #262a33;
+  color: #f1eee6;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* A small, consistent page header gives the task the space it needs. */
+.workspace.ws-redesign .ws-page-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 0 26px;
+  margin: 0 0 26px;
+  border-bottom: 1px solid #e9e3d8;
+}
+.workspace.ws-redesign .ws-page-intro .ws-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  color: #817d75;
+}
+.workspace.ws-redesign .ws-page-intro h1 {
+  font-size: clamp(28px, 2.7vw, 38px);
+  margin: 9px 0 9px;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  font-weight: 650;
+}
+.workspace.ws-redesign .ws-page-intro p {
+  font-size: 12px;
+  line-height: 1.75;
+  margin: 0;
+  max-width: 650px;
+  color: #817d75;
+}
+.workspace.ws-redesign .ws-page-intro-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.workspace.ws-redesign :is(.button, .uf-primary, .uf-secondary) {
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 650;
+  gap: 10px;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.workspace.ws-redesign :is(.uf-primary, .button-yellow) {
+  background: var(--yellow);
+  border: 1px solid #ddd6ca;
+  color: #262a33;
+  box-shadow: 0 2px 5px #262a3305;
+}
+.workspace.ws-redesign :is(.uf-secondary, .button-outline) {
+  color: #4b4e55;
+  border: 1px solid #ddd6ca;
+  background: #fffdf7;
+}
+.workspace.ws-redesign
+  :is(.button, .uf-primary, .uf-secondary):hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px #262a330b;
+}
+.workspace.ws-redesign :is(.button, .uf-primary, .uf-secondary):disabled {
+  transform: none;
+  box-shadow: none;
+}
+.workspace.ws-redesign
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea
+  ) {
+  border-radius: 10px;
+  border-color: #ddd6ca;
+  color: #343841;
+  background: #fffdf7;
+}
+.workspace.ws-redesign :is(input, select, textarea):focus-visible {
+  outline: 2px solid #63625f;
+  outline-offset: 2px;
+}
+.workspace.ws-redesign :is(a, button, summary):focus-visible {
+  outline: 2px solid #63625f;
+  outline-offset: 4px;
+}
+.workspace.ws-redesign .ws2-navigation > a:focus-visible {
+  outline-color: var(--yellow);
+}
+.workspace.ws-redesign .ws-workflow {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.workspace.ws-redesign .ws-workflow > li {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e9e3d8;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .ws-workflow > li.current {
+  border-color: #cfc8bc;
+  background: #fffdf7;
+  box-shadow: inset 3px 0 var(--yellow);
+}
+.workspace.ws-redesign .ws-workflow-number {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 10px;
+  background: #f1eee6;
+  color: #63625f;
+}
+.workspace.ws-redesign .ws-workflow > li.current .ws-workflow-number {
+  background: var(--yellow);
+  color: #262a33;
+}
+.workspace.ws-redesign .ws-workflow strong {
+  font-size: 11px;
+  color: #4b4e55;
+}
+.workspace.ws-redesign .ws-workflow li > div > span {
+  display: block;
+  font-size: 9px;
+  line-height: 1.55;
+  margin-top: 3px;
+  color: #817d75;
+}
+
+/* Overview: the real selected vehicle, practical search, and saved work. */
+.ws2-dashboard-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: 22px;
+}
+.ws2-my-electric {
+  background: #fffdf7;
+  border: 1px solid #e9e3d8;
+  border-radius: 22px;
+  padding: 24px 27px 0;
+  overflow: hidden;
+  min-width: 0;
+}
+.ws2-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.ws2-card-top > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: #63625f;
+}
+.ws2-vehicle-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 19px;
+}
+.ws2-vehicle-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.8px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.ws2-vehicle-heading p {
+  margin: 5px 0 0;
+  color: #817d75;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+.ws2-selected-badge {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #f1eee6;
+  color: #63625f;
+  border: 1px solid #ddd6ca;
+  font-size: 9px;
+  font-weight: 600;
+}
+.ws2-vehicle-stage {
+  height: 204px;
+  margin: 10px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ws2-vehicle-stage .vehicle-photo {
+  width: min(100%, 520px);
+  height: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
+}
+.ws2-vehicle-stage .vehicle-photo img {
+  padding: 6px 12px;
+}
+.ws2-vehicle-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 0;
+  border-top: 1px solid #f1eee6;
+}
+.ws2-vehicle-facts > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #817d75;
+}
+.ws2-vehicle-facts span {
+  font-size: 9px;
+  color: #817d75;
+}
+.ws2-vehicle-facts strong {
+  display: block;
+  color: #262a33;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  margin-top: 5px;
+}
+.ws2-vehicle-facts > a {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #f1eee6;
+  color: #63625f;
+  border-radius: 11px;
+}
+.ws2-empty-vehicle {
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  color: #817d75;
+}
+.ws2-empty-vehicle h2 {
+  color: #262a33;
+  margin: 0;
+  font-size: 24px;
+}
+.ws2-empty-vehicle p {
+  color: #817d75;
+  margin: 0;
+  font-size: 12px;
+  max-width: 380px;
+}
+.ws2-charge-search {
+  display: flex;
+  flex-direction: column;
+  background: #262a33;
+  color: #f1eee6;
+  padding: 28px;
+  border-radius: 22px;
+  min-width: 0;
+}
+.ws2-charge-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.ws2-charge-heading .ws-kicker {
+  color: #ddd6ca;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+.ws2-charge-heading > span:last-child {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  color: var(--yellow);
+  border: 1px solid #f1eee622;
+  border-radius: 15px;
+}
+.ws2-charge-search h2 {
+  margin: 18px 0 14px;
+  font-size: clamp(26px, 2.4vw, 37px);
+  letter-spacing: -1.4px;
+  line-height: 1.13;
+  font-weight: 550;
+}
+.ws2-charge-search h2 > span {
+  color: #cfc8bc;
+}
+.ws2-charge-search > p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #cfc8bc;
+  margin: 0 0 21px;
+  max-width: 340px;
+}
+.ws2-charge-search form {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+}
+.ws2-charge-search form > label {
+  font-size: 11px;
+  color: #ddd6ca;
+}
+.ws2-search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  min-width: 0;
+  border: 1px solid #fffdf733;
+  background: #fffdf7;
+  padding: 7px 7px 7px 18px;
+  border-radius: 16px;
+  color: #817d75;
+  box-shadow: 0 6px 20px #262a3318;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.ws2-search-field > svg {
+  flex-shrink: 0;
+}
+/* Override the generic light form styles without adding a second input surface. */
+.workspace.ws-redesign #dashboard-city {
+  flex: 1;
+  width: 100%;
+  padding: 10px 0;
+  min-height: 46px;
+  font-size: 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #262a33;
+  min-width: 0;
+  box-shadow: none;
+  outline: none;
+  appearance: none;
+  caret-color: #262a33;
+}
+.workspace.ws-redesign #dashboard-city::placeholder {
+  color: #817d75;
+  opacity: 1;
+}
+.workspace.ws-redesign #dashboard-city:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.ws2-search-field:focus-within {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px #ffe01426;
+}
+.workspace.ws-redesign .ws2-search-field > .button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  min-height: 46px;
+  padding: 0;
+  border-radius: 11px;
+  gap: 0;
+  box-shadow: none;
+}
+.workspace.ws-redesign .ws2-search-field > .button:hover {
+  transform: none;
+  background: #ddd6ca;
+}
+.workspace.ws-redesign .ws2-search-field > .button:focus-visible {
+  outline-color: #262a33;
+  outline-offset: 2px;
+}
+.ws2-search-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 9px;
+  color: #ddd6ca;
+  margin-top: 16px;
+}
+.ws2-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 31px 0 16px;
+}
+.ws2-section-title h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  font-weight: 650;
+}
+.ws2-section-title > span {
+  font-size: 11px;
+  color: #817d75;
+}
+.ws2-task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 28px;
+}
+.ws2-task-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 23px 20px;
+  background: #fffdf7;
+  border: 1px solid #ddd6ca;
+  border-radius: 17px;
+  min-width: 0;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.ws2-task-card:hover {
+  transform: translateY(-3px);
+  border-color: #cfc8bc;
+  box-shadow: 0 8px 24px #34384109;
+}
+.ws2-task-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: #f1eee6;
+  color: #817d75;
+  flex-shrink: 0;
+}
+.ws2-task-card > div {
+  min-width: 0;
+}
+.ws2-task-card small {
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #817d75;
+}
+.ws2-task-card h3 {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+  margin: 5px 0;
+}
+.ws2-task-card p {
+  margin: 0;
+  color: #817d75;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.ws2-task-card > svg:last-child {
+  margin-left: auto;
+  color: #817d75;
+}
+.workspace.ws-redesign .ws-dashboard-bottom {
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+  gap: 22px;
+}
+.workspace.ws-redesign .ws-panel {
+  padding: 26px;
+  border-radius: 18px;
+  border-color: #ddd6ca;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .ws-card-heading h2 {
+  font-size: 20px;
+}
+.workspace.ws-redesign .ws-next-step {
+  background: #f1eee6;
+  border-color: #ddd6ca;
+}
+.workspace.ws-redesign .ws-next-step h2 {
+  font-size: 24px;
+  margin-block: 16px;
+  line-height: 1.25;
+}
+.workspace.ws-redesign .ws-dashboard-foot {
+  border: 0;
+  padding-top: 25px;
+  font-size: 9px;
+}
+
+/* Garage and catalogue: proper vehicle stages, compact factual details. */
+.workspace.ws-redesign .uf-garage-summary {
+  margin: 0 0 20px;
+  padding: 12px 0;
+  border: 0;
+  font-size: 11px;
+}
+.workspace.ws-redesign .uf-vehicle-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 22px;
+}
+.workspace.ws-redesign .uf-vehicle-card {
+  background: #fffdf7;
+  border: 1px solid #ddd6ca;
+  border-radius: 19px;
+  padding: 23px;
+  box-shadow: 0 4px 18px #262a3304;
+  overflow: hidden;
+}
+.workspace.ws-redesign .uf-vehicle-card.uf-is-active {
+  border-color: #aaa499;
+  background: #fffdf7;
+  box-shadow: inset 0 3px var(--yellow);
+}
+.workspace.ws-redesign .uf-vehicle-card > .vehicle-photo {
+  height: 175px;
+  margin: 20px 0 22px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  padding: 9px;
+}
+.workspace.ws-redesign .uf-vehicle-card h2 {
+  font-size: 22px;
+  letter-spacing: -0.8px;
+}
+.workspace.ws-redesign .uf-card-specs {
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 12px;
+  background: #f8f5ed;
+  gap: 16px;
+}
+.workspace.ws-redesign .uf-card-specs > div > strong {
+  font-size: 18px;
+}
+.workspace.ws-redesign .uf-card-specs > div > span {
+  font-size: 9px;
+}
+.workspace.ws-redesign .uf-card-actions {
+  padding-top: 18px;
+  border-top: 1px solid #e9e3d8;
+}
+.workspace.ws-redesign .uf-add-card {
+  background: transparent;
+  border: 1px dashed #cfc8bc;
+  border-radius: 19px;
+  min-height: 290px;
+}
+.workspace.ws-redesign
+  :is(.uf-detail-panel, .uf-editor, .uf-simple-confirm, .uf-confirm-vehicle) {
+  border-radius: 17px;
+  border-color: #ddd6ca;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .uf-detail-grid {
+  gap: 22px;
+}
+.workspace.ws-redesign .vb-header {
+  border-radius: 18px;
+  background: #fffdf7;
+  border-color: #ddd6ca;
+}
+.workspace.ws-redesign .vb-card {
+  border-radius: 15px;
+  border-color: #ddd6ca;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .vb-card.selected {
+  border-color: #aaa499;
+  box-shadow: inset 0 0 0 1px #aaa499;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .vb-card-image {
+  background: transparent;
+  border-radius: 11px;
+}
+.workspace.ws-redesign .vb-search {
+  border-radius: 12px;
+  background: #fffdf7;
+  border-color: #ddd6ca;
+}
+.workspace.ws-redesign .vb-family-pill {
+  border-radius: 10px;
+}
+.workspace.ws-redesign .vb-layout {
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+.workspace.ws-redesign .vb-sidebar {
+  position: static;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid #ddd6ca;
+  border-radius: 15px;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .vb-sidebar > .vb-section-label {
+  display: none;
+}
+.workspace.ws-redesign .vb-family-filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.workspace.ws-redesign .vb-family-filters > button {
+  min-width: 100px;
+  flex: 1;
+  padding: 12px;
+}
+.workspace.ws-redesign .vb-family-copy > small {
+  display: none;
+}
+.workspace.ws-redesign .vb-custom-card {
+  margin: 0;
+  padding: 0 0 0 20px;
+  border: 0;
+  border-left: 1px solid #e9e3d8;
+  background: transparent;
+  max-width: 260px;
+  border-radius: 0;
+}
+.workspace.ws-redesign .vb-custom-card > h3,
+.workspace.ws-redesign .vb-custom-card > p,
+.workspace.ws-redesign .vb-custom-symbol {
+  display: none;
+}
+.workspace.ws-redesign .vb-entry-choice {
+  margin: 0;
+}
+
+/* Charger discovery: search, optional filters, then an uncluttered map/list. */
+.workspace.ws-redesign .cr-hero {
+  gap: 24px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  margin-bottom: 24px;
+}
+.workspace.ws-redesign .cr-hero .ws-page-intro {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.workspace.ws-redesign .cr-vehicle {
+  min-width: 240px;
+  background: #fffdf7;
+  border: 1px solid #ddd6ca;
+  border-radius: 14px;
+  padding: 14px 17px;
+}
+.workspace.ws-redesign .cr-search {
+  border: 1px solid #ddd6ca;
+  border-radius: 15px;
+  padding: 13px;
+  margin: 0 0 16px;
+  background: #fffdf7;
+  gap: 12px;
+}
+.workspace.ws-redesign .cr-search-input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  flex: 1;
+}
+.workspace.ws-redesign .cr-search-input input {
+  min-height: 42px;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+}
+.workspace.ws-redesign .cr-toolbar {
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.workspace.ws-redesign .cr-toolbar > label {
+  font-size: 9px;
+  color: #817d75;
+}
+.workspace.ws-redesign .cr-filter-panel {
+  padding: 22px;
+  border: 1px solid #ddd6ca;
+  border-radius: 15px;
+  background: #fffdf7;
+  margin-bottom: 20px;
+}
+.workspace.ws-redesign .cr-view-switch {
+  padding: 4px;
+  border: 1px solid #ddd6ca;
+  background: #e9e3d8;
+  border-radius: 10px;
+}
+.workspace.ws-redesign .cr-view-switch button {
+  border-radius: 7px;
+  font-size: 10px;
+}
+.workspace.ws-redesign .cr-view-switch button[aria-pressed="true"] {
+  background: #fffdf7;
+  color: #343841;
+  box-shadow: 0 2px 5px #34384108;
+}
+.workspace.ws-redesign .cr-discovery.cr-view-map {
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.8fr);
+  gap: 20px;
+}
+.workspace.ws-redesign .cr-map-column {
+  border-radius: 18px;
+  border: 1px solid #ddd6ca;
+  overflow: hidden;
+  background: #fffdf7;
+  top: 155px;
+}
+.workspace.ws-redesign .cr-map-column .cr-map {
+  height: 520px;
+}
+.workspace.ws-redesign .cr-station-card {
+  border-radius: 16px;
+  padding: 21px;
+  border-color: #ddd6ca;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .cr-card-title h2 {
+  font-size: 19px;
+}
+.workspace.ws-redesign .cr-results-head {
+  margin-block: 24px 16px;
+}
+.workspace.ws-redesign .cr-card-footer small {
+  font-size: 9px;
+}
+.workspace.ws-redesign .cr-result-tabs {
+  gap: 6px;
+}
+.workspace.ws-redesign .cr-result-tabs button {
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 11px;
+}
+.workspace.ws-redesign .cr-result-tabs button[aria-pressed="true"] {
+  background: #f1eee6;
+  color: #4b4e55;
+}
+.workspace.ws-redesign .cr-disclaimer {
+  margin-top: 24px;
+  font-size: 10px;
+}
+
+/* Cost comparison: a charge target beside the station collection. */
+.workspace.ws-redesign .tc-vehicle {
+  padding: 13px 18px;
+  border: 1px solid #ddd6ca;
+  background: #f1eee6;
+  border-radius: 13px;
+  margin: 0 0 22px;
+}
+.workspace.ws-redesign .tc-setup-grid {
+  grid-template-columns: minmax(290px, 0.8fr) minmax(0, 1.5fr);
+  gap: 22px;
+}
+.workspace.ws-redesign
+  :is(
+    .tc-control-panel,
+    .tc-picker,
+    .tc-card,
+    .tc-chart,
+    .tc-assumptions,
+    .tc-history,
+    .tc-snapshot
+  ) {
+  background: #fffdf7;
+  border: 1px solid #ddd6ca;
+  border-radius: 17px;
+  box-shadow: 0 3px 14px #34384103;
+}
+.workspace.ws-redesign .tc-control-panel {
+  top: 155px;
+  padding: 25px;
+}
+.workspace.ws-redesign .tc-controls > label {
+  padding: 17px;
+  border: 1px solid #e9e3d8;
+  border-radius: 12px;
+  background: #f8f5ed;
+}
+.workspace.ws-redesign .tc-controls strong {
+  font-size: 31px;
+  letter-spacing: -1px;
+  color: #262a33;
+}
+.workspace.ws-redesign .tc-options > button {
+  border-radius: 11px;
+  border-color: #e9e3d8;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .tc-options > button[aria-pressed="true"] {
+  border-color: #aaa499;
+  background: #f1eee6;
+}
+.workspace.ws-redesign .tc-selected > label {
+  background: #f1eee6;
+  border-radius: 12px;
+  padding: 14px;
+}
+.workspace.ws-redesign .tc-price {
+  font-size: 35px;
+}
+.workspace.ws-redesign .tc-breakdown {
+  padding: 16px;
+  background: #f8f5ed;
+  border-radius: 12px;
+}
+.workspace.ws-redesign .tc-source {
+  border-radius: 10px;
+  background: #f8f5ed;
+}
+
+/* Route planning: a focused form and a generous results canvas. */
+.workspace.ws-redesign .sr-layout {
+  grid-template-columns: minmax(300px, 350px) minmax(0, 1fr);
+  gap: 24px;
+}
+.workspace.ws-redesign .sr-panel {
+  padding: 25px;
+  border: 1px solid #ddd6ca;
+  border-radius: 17px;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .sr-planner {
+  position: static;
+}
+.workspace.ws-redesign .sr-selected-ev {
+  padding: 13px;
+  border-radius: 12px;
+  background: #f1eee6;
+  border-color: #ddd6ca;
+}
+.workspace.ws-redesign .sr-location {
+  padding-bottom: 20px;
+}
+.workspace.ws-redesign .sr-slider {
+  padding: 16px;
+  border: 1px solid #e9e3d8;
+  border-radius: 12px;
+  background: #f8f5ed;
+  margin-block: 15px;
+}
+.workspace.ws-redesign .sr-slider strong {
+  color: #343841;
+  font-size: 22px;
+}
+.workspace.ws-redesign .sr-map-wrap {
+  border-radius: 17px;
+  border-color: #ddd6ca;
+}
+.workspace.ws-redesign .sr-map {
+  height: 480px;
+}
+.workspace.ws-redesign .sr-empty {
+  min-height: 440px;
+  border: 1px solid #ddd6ca;
+  border-radius: 18px;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .sr-empty h2 {
+  font-size: 27px;
+  letter-spacing: -1px;
+  max-width: 420px;
+}
+.workspace.ws-redesign .sr-empty-orbit {
+  background: #f1eee6;
+  border: 1px solid #ddd6ca;
+  color: #aaa499;
+}
+.workspace.ws-redesign .sr-route-options > button {
+  border-radius: 13px;
+  border-color: #ddd6ca;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .sr-route-options > button[aria-pressed="true"] {
+  border-color: #aaa499;
+  background: #f1eee6;
+}
+.workspace.ws-redesign .sr-metrics > div {
+  border-radius: 11px;
+  background: #f8f5ed;
+}
+.workspace.ws-redesign .sr-stop {
+  border-radius: 12px;
+  border-color: #e9e3d8;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .sr-stop-numbers {
+  border-radius: 11px;
+  background: #f1eee6;
+}
+
+/* Readiness is presented as a readable travel document, with evidence intact. */
+.workspace.ws-redesign .jp-management {
+  border: 1px solid #ddd6ca;
+  background: #fffdf7;
+  padding: 18px 22px;
+  border-radius: 16px;
+  margin: 0 0 24px;
+}
+.workspace.ws-redesign .jp-management > summary {
+  font-size: 13px;
+  font-weight: 650;
+  color: #4b4e55;
+}
+.workspace.ws-redesign .jp-setup {
+  margin: 20px 0 3px;
+  gap: 20px;
+}
+.workspace.ws-redesign .jp-panel {
+  border-color: #ddd6ca;
+  border-radius: 16px;
+  background: #fffdf7;
+  padding: 25px;
+}
+.workspace.ws-redesign .jp-setup > .jp-panel {
+  background: #f8f5ed;
+}
+.workspace.ws-redesign .jp-readiness {
+  border-radius: 15px;
+}
+.workspace.ws-redesign .jp-document {
+  padding: 24px;
+  border: 1px solid #ddd6ca;
+  border-radius: 20px;
+  background: #fffdf7;
+  margin-top: 24px;
+}
+.workspace.ws-redesign .jp-document-heading {
+  margin: 0 0 24px;
+}
+.workspace.ws-redesign .jp-document-heading h2 {
+  font-size: 27px;
+  letter-spacing: -0.9px;
+}
+.workspace.ws-redesign .jp-battery-track {
+  border-radius: 99px;
+}
+.workspace.ws-redesign .jp-sharing {
+  margin-top: 24px;
+}
+.workspace.ws-redesign .jp-evidence {
+  font-size: 11px;
+}
+
+/* Settings keeps each editable section mounted while the user switches tabs. */
+.workspace.ws-redesign .settings-content {
+  max-width: 1400px;
+}
+.ws2-settings-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 5px;
+  margin-bottom: 24px;
+  border: 1px solid #e9e3d8;
+  border-radius: 12px;
+  background: #e9e3d8;
+}
+.ws2-settings-tabs > button {
+  min-height: 38px;
+  padding: 9px 21px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #817d75;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 650;
+}
+.ws2-settings-tabs > button[aria-pressed="true"] {
+  background: #fffdf7;
+  color: #343841;
+  box-shadow: 0 2px 6px #34384108;
+}
+.ws2-settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.8fr);
+  gap: 25px;
+  align-items: start;
+}
+.ws2-settings-pane[hidden] {
+  display: none !important;
+}
+.workspace.ws-redesign .settings-card {
+  border: 1px solid #ddd6ca;
+  border-radius: 18px;
+  padding: 28px;
+  background: #fffdf7;
+  margin: 0;
+}
+.workspace.ws-redesign .settings-card h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+.workspace.ws-redesign .settings-security {
+  padding: 28px;
+  border: 1px solid #ddd6ca;
+  border-radius: 18px;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .settings-security h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+.workspace.ws-redesign .settings-security p {
+  font-size: 13px;
+  max-width: 500px;
+}
+.ws2-settings-identity {
+  padding: 27px;
+  border: 1px solid #ddd6ca;
+  background: #f1eee6;
+  border-radius: 18px;
+}
+.ws2-settings-identity .ws2-account-avatar {
+  margin: 0 0 18px;
+  background: #e9e3d8;
+}
+.ws2-settings-identity h2 {
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+.ws2-settings-identity > p {
+  color: #817d75;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.ws2-settings-identity details {
+  margin-block: 22px;
+  padding-block: 17px;
+  border-block: 1px solid #ddd6ca;
+}
+.ws2-settings-identity summary {
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ws2-settings-identity .ws-share-account {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+.ws2-settings-identity .ws-share-account input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  font-size: 10px;
+}
+.ws2-settings-identity .ws-share-account small {
+  line-height: 1.7;
+  font-size: 10px;
+}
+.ws2-settings-identity > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 1280px) {
+  .ws2-topbar {
+    padding-inline: 24px;
+    gap: 18px;
+  }
+  .ws2-navigation > a {
+    font-size: 10px;
+    padding: 10px;
+    gap: 6px;
+  }
+  .ws2-settings-link > span {
+    display: none;
+  }
+  .ws2-account-actions {
+    gap: 12px;
+  }
+  .ws2-brand {
+    font-size: 24px;
+    gap: 9px;
+  }
+}
+@media (max-width: 1080px) {
+  .workspace.ws-redesign :is(.workspace-content, .uf-page) {
+    padding-bottom: 110px;
+  }
+  .ws2-topbar {
+    min-height: 67px;
+    padding-block: 12px;
+  }
+  .ws2-navigation {
+    position: fixed;
+    left: max(12px, calc((100vw - 680px) / 2));
+    right: max(12px, calc((100vw - 680px) / 2));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 45;
+    justify-content: stretch;
+    padding: 6px;
+    border-radius: 21px;
+    box-shadow: 0 8px 35px #262a3335;
+  }
+  .ws2-navigation > a {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 53px;
+    padding: 7px 2px;
+    border-radius: 14px;
+    font-size: 9px;
+  }
+  .ws2-desktop-label {
+    display: none;
+  }
+  .ws2-mobile-label {
+    display: block;
+  }
+  .ws2-navigation svg {
+    width: 20px;
+    height: 20px;
+  }
+  .ws2-contextbar {
+    padding-inline: 24px;
+  }
+  .ws2-task-card {
+    padding: 19px 16px;
+    gap: 11px;
+  }
+  .ws2-task-card h3 {
+    font-size: 12px;
+  }
+  .ws2-task-card p {
+    font-size: 9px;
+  }
+  .ws2-task-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+  }
+  .workspace.ws-redesign .vb-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .workspace.ws-redesign .vb-custom-card {
+    max-width: none;
+    border-left: 0;
+    border-top: 1px solid #e9e3d8;
+    padding: 15px 0 0;
+  }
+  .workspace.ws-redesign .cr-discovery.cr-view-map {
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.8fr);
+  }
+  .workspace.ws-redesign .sr-layout {
+    grid-template-columns: minmax(270px, 310px) minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+@media (max-width: 850px) {
+  .ws2-dashboard-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 0.85fr);
+    gap: 17px;
+  }
+  .ws2-my-electric {
+    padding: 22px 21px 0;
+  }
+  .ws2-charge-search {
+    padding: 24px;
+  }
+  .ws2-vehicle-heading {
+    align-items: flex-start;
+  }
+  .ws2-vehicle-heading h2 {
+    font-size: 21px;
+  }
+  .ws2-vehicle-stage {
+    height: 180px;
+  }
+  .ws2-selected-badge {
+    font-size: 8px;
+  }
+  .ws2-vehicle-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .ws2-vehicle-facts > a {
+    display: none;
+  }
+  .ws2-task-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .ws2-task-card {
+    padding: 18px;
+  }
+  .ws2-task-card h3 {
+    font-size: 14px;
+  }
+  .ws2-task-card p {
+    font-size: 11px;
+  }
+  .workspace.ws-redesign .ws-dashboard-bottom {
+    grid-template-columns: 1fr;
+  }
+  .workspace.ws-redesign .ws-page-intro {
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .workspace.ws-redesign .ws-page-intro-actions {
+    max-width: 250px;
+  }
+  .workspace.ws-redesign .cr-discovery.cr-view-map {
+    grid-template-columns: 1fr;
+  }
+  .workspace.ws-redesign .sr-layout,
+  .workspace.ws-redesign .tc-setup-grid {
+    grid-template-columns: 1fr;
+  }
+  .workspace.ws-redesign .sr-planner,
+  .workspace.ws-redesign .tc-control-panel,
+  .workspace.ws-redesign .cr-map-column {
+    position: static;
+  }
+  .workspace.ws-redesign .cr-hero {
+    align-items: flex-start;
+  }
+  .workspace.ws-redesign .cr-vehicle {
+    min-width: 200px;
+  }
+  .workspace.ws-redesign .cr-toolbar {
+    flex-wrap: wrap;
+  }
+  .workspace.ws-redesign .ws-workflow li > div > span {
+    display: none;
+  }
+  .workspace.ws-redesign .ws-workflow > li {
+    padding: 11px;
+  }
+  .ws2-settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .ws2-topbar {
+    padding-inline: 18px;
+    min-height: 64px;
+  }
+  .ws2-brand {
+    font-size: 24px;
+  }
+  .ws2-account-button {
+    padding-right: 7px;
+  }
+  .ws2-contextbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px;
+    gap: 10px;
+    min-height: 54px;
+  }
+  .ws2-page-location > span,
+  .ws2-page-location > svg,
+  .ws2-public-link {
+    display: none;
+  }
+  .ws2-page-location {
+    font-size: 10px;
+  }
+  .ws2-vehicle-switcher {
+    max-width: 185px;
+  }
+  .workspace.ws-redesign .uf-active-selector {
+    padding: 5px 7px;
+    gap: 6px;
+  }
+  .workspace.ws-redesign .uf-active-selector label {
+    font-size: 0;
+    gap: 0;
+  }
+  .workspace.ws-redesign .uf-active-selector select {
+    max-width: 126px;
+    padding-right: 20px;
+    font-size: 10px;
+  }
+  .workspace.ws-redesign .uf-active-selector .vehicle-photo {
+    width: 32px;
+    height: 27px;
+  }
+  .ws2-vehicle-switcher > a {
+    font-size: 10px;
+    padding: 8px;
+  }
+  .workspace.ws-redesign :is(.workspace-content, .uf-page) {
+    padding: 24px 18px 110px;
+  }
+  .workspace.ws-redesign .ws-page-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 22px;
+    padding-bottom: 22px;
+    gap: 16px;
+  }
+  .workspace.ws-redesign .ws-page-intro h1 {
+    font-size: 29px;
+    letter-spacing: -1.15px;
+  }
+  .workspace.ws-redesign .ws-page-intro p {
+    font-size: 11px;
+  }
+  .workspace.ws-redesign .ws-page-intro-actions {
+    max-width: none;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .workspace.ws-redesign .ws-page-intro-actions > :last-child {
+    margin-left: auto;
+  }
+  .ws2-dashboard-hero {
+    grid-template-columns: 1fr;
+  }
+  .ws2-vehicle-stage {
+    height: 190px;
+    margin-block: 16px;
+  }
+  .ws2-vehicle-heading h2 {
+    font-size: 23px;
+  }
+  .ws2-charge-search {
+    padding: 25px;
+  }
+  .ws2-charge-search h2 {
+    font-size: 31px;
+  }
+  .ws2-charge-search form {
+    margin-top: 8px;
+  }
+  .ws2-section-title {
+    margin-top: 26px;
+  }
+  .ws2-section-title > span {
+    display: none;
+  }
+  .workspace.ws-redesign .ws-panel {
+    padding: 22px;
+  }
+  .workspace.ws-redesign .ws-workflow {
+    gap: 7px;
+  }
+  .workspace.ws-redesign .ws-workflow > li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 10px;
+  }
+  .workspace.ws-redesign .ws-workflow strong {
+    font-size: 9px;
+    line-height: 1.45;
+  }
+  .workspace.ws-redesign .uf-vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+  .workspace.ws-redesign .uf-vehicle-card > .vehicle-photo {
+    height: 190px;
+  }
+  .workspace.ws-redesign .vb-sidebar {
+    padding: 12px;
+  }
+  .workspace.ws-redesign .vb-family-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .workspace.ws-redesign .vb-family-filters > button {
+    flex-shrink: 0;
+    min-width: 130px;
+  }
+  .workspace.ws-redesign .cr-hero {
+    display: block;
+  }
+  .workspace.ws-redesign .cr-vehicle {
+    margin-top: 17px;
+    min-width: 0;
+    width: 100%;
+  }
+  .workspace.ws-redesign .cr-search {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+  }
+  .workspace.ws-redesign .cr-search-input {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0 5px;
+  }
+  .workspace.ws-redesign .cr-locate {
+    min-width: 0;
+    font-size: 10px;
+  }
+  .workspace.ws-redesign .cr-map-column .cr-map {
+    height: 410px;
+  }
+  .workspace.ws-redesign .cr-toolbar > label {
+    flex: 1;
+    min-width: 120px;
+  }
+  .workspace.ws-redesign .cr-view-switch {
+    margin-left: auto;
+  }
+  .workspace.ws-redesign .tc-options {
+    grid-template-columns: 1fr;
+  }
+  .workspace.ws-redesign .sr-map {
+    height: 360px;
+  }
+  .workspace.ws-redesign .sr-empty {
+    min-height: 310px;
+  }
+  .workspace.ws-redesign .jp-setup {
+    grid-template-columns: 1fr;
+  }
+  .workspace.ws-redesign .jp-document {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .workspace.ws-redesign .jp-panel {
+    padding: 20px;
+  }
+  .workspace.ws-redesign .settings-card,
+  .workspace.ws-redesign .settings-security {
+    padding: 23px 20px;
+  }
+  .ws2-settings-tabs {
+    display: flex;
+  }
+  .ws2-settings-tabs > button {
+    flex: 1;
+    padding: 9px 13px;
+  }
+  .workspace.ws-redesign
+    :is(input:not([type="checkbox"]):not([type="range"]), select, textarea) {
+    font-size: 16px;
+  }
+  .workspace.ws-redesign .uf-active-selector select {
+    font-size: 12px;
+  }
+  .workspace.ws-redesign #dashboard-city {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws2-navigation > a,
+  .ws2-task-card {
+    transition: none;
+  }
+  .ws2-task-card:hover {
+    transform: none;
+  }
+}
+@media print {
+  .ws2-header,
+  .ws2-account-layer {
+    display: none !important;
+  }
+  .workspace.ws-redesign :is(.workspace-content, .uf-page) {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+.workspace.ws-redesign .vb-filter-heading {
+  display: none;
+}
+.workspace.ws-redesign .vb-family-filters {
+  flex-direction: row;
+}
+.workspace.ws-redesign .vb-family-pill {
+  width: auto;
+  min-height: 47px;
+  border: 1px solid #ddd6ca;
+  background: #f8f5ed;
+}
+.workspace.ws-redesign .vb-family-pill.active {
+  background: #f1eee6;
+  border-color: #aaa499;
+  color: #4b4e55;
+}
+.workspace.ws-redesign .vb-family-copy strong {
+  font-size: 11px;
+}
+.workspace.ws-redesign .vb-header {
+  padding: 22px;
+  margin-bottom: 22px;
+  border: 1px solid #ddd6ca;
+}
+.workspace.ws-redesign .vb-title {
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+.workspace.ws-redesign .vb-subtitle {
+  font-size: 12px;
+}
+.workspace.ws-redesign .uf-heading h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+@media (max-width: 600px) {
+  .workspace.ws-redesign .ws-page-intro-actions > :only-child {
+    margin-left: 0;
+  }
+  .workspace.ws-redesign .vb-header {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 18px;
+  }
+  .workspace.ws-redesign .vb-family-filters {
+    flex-wrap: nowrap;
+  }
+}

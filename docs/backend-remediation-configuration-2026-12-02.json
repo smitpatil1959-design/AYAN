@@ -1,0 +1,14 @@
+{
+  "configuration_presence_only": {
+    "SUPABASE_URL": true,
+    "SUPABASE_PUBLISHABLE_KEY": true,
+    "SUPABASE_SERVICE_ROLE_KEY": true,
+    "OCM_API_KEY": true,
+    "ORS_API_KEY": true,
+    "ORS_BASE_URL": true,
+    "VITE_API_BASE_URL": false
+  },
+  "hosted_verified": false,
+  "deployed": false,
+  "scope": "Only presence booleans. No credentials, project account records or provider requests are included."
+}

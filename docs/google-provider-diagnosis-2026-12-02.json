@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-02T06:53:09.981014+00:00",
+  "scope": "One read-only public Supabase Auth settings request; no account/session data or writes",
+  "http_status": 200,
+  "google_enabled": false,
+  "confirmed_by_user_authorize_error": "Unsupported provider: provider is not enabled",
+  "configuration_modified": false,
+  "google_consent_completed": false,
+  "focused_google_tests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "browser": "UNVERIFIED",
+  "required_action": "Project owner enables Google OAuth and configures Web client credentials/callbacks in Supabase"
+}
