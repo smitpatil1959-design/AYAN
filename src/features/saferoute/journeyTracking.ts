@@ -1,5 +1,8 @@
 import { geographicKm } from "../../../shared/saferoute";
-import type { RoutePlan } from "../../../shared/saferoute";
+import type {
+  RouteInstruction,
+  RoutePlan,
+} from "../../../shared/saferoute";
 
 export type JourneyFix = {
   lat: number;
@@ -8,22 +11,24 @@ export type JourneyFix = {
   timestamp: number;
   heading: number | null;
 };
+export const MAX_JOURNEY_GPS_ACCURACY_M = 500;
 export function usableFix(fix: JourneyFix, now = Date.now()) {
   return (
     [fix.lat, fix.lon, fix.accuracy, fix.timestamp].every(Number.isFinite) &&
     Math.abs(fix.lat) <= 85 &&
     Math.abs(fix.lon) <= 180 &&
     fix.accuracy >= 0 &&
-    fix.accuracy <= 100 &&
+    fix.accuracy <= MAX_JOURNEY_GPS_ACCURACY_M &&
     now - fix.timestamp >= -5000 &&
-    now - fix.timestamp <= 15000
+    now - fix.timestamp <= 30000
   );
 }
 /** Project GPS onto supplied road geometry; never invent routing or turn instructions. */
 export function journeyProgress(plan: RoutePlan, fix: JourneyFix) {
   let total = 0,
     nearest = Infinity,
-    along = 0;
+    along = 0,
+    snappedPosition: { lat: number; lon: number } | null = null;
   const p = { ...fix, label: "GPS" };
   for (const leg of plan.legs)
     for (let i = 1; i < leg.coordinates.length; i++) {
@@ -49,6 +54,10 @@ export function journeyProgress(plan: RoutePlan, fix: JourneyFix) {
       if (distance < nearest) {
         nearest = distance;
         along = total + length * t;
+        snappedPosition = {
+          lon: a[0] + (b[0] - a[0]) * t,
+          lat: a[1] + (b[1] - a[1]) * t,
+        };
       }
       total += length;
     }
@@ -56,9 +65,31 @@ export function journeyProgress(plan: RoutePlan, fix: JourneyFix) {
   return {
     fraction,
     distanceFromRoadKm: nearest,
+    distanceAlongRouteM: plan.distance_m * fraction,
     remainingM: plan.distance_m * (1 - fraction),
     remainingDrivingS: plan.driving_s * (1 - fraction),
+    snappedPosition,
   };
+}
+export function nextJourneyInstruction(
+  plan: RoutePlan,
+  distanceAlongRouteM: number,
+): (RouteInstruction & { distance_to_m: number }) | null {
+  let routeOffset = 0;
+  for (const leg of plan.legs) {
+    let stepOffset = 0;
+    for (const step of leg.steps ?? []) {
+      const maneuverAt = routeOffset + stepOffset;
+      if (maneuverAt >= distanceAlongRouteM - 15)
+        return {
+          ...step,
+          distance_to_m: Math.max(0, maneuverAt - distanceAlongRouteM),
+        };
+      stepOffset += step.distance_m;
+    }
+    routeOffset += leg.distance_m;
+  }
+  return null;
 }
 export function nearbyAlert(
   fix: JourneyFix,

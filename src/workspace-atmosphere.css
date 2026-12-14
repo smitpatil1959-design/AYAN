@@ -1190,6 +1190,196 @@
 .workspace.ws-redesign .uf-heading .eyebrow {
   color: var(--yellow);
 }
+
+/* A quiet, product-like selector for the EV used across the workspace. */
+.workspace.ws-redesign .uf-active-selector {
+  position: relative;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 330px);
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 7px 13px 7px 8px;
+  overflow: hidden;
+  border: 1px solid #e7e1d6;
+  border-radius: 14px;
+  color: #292c33;
+  background: #fffdf9;
+  box-shadow: 0 4px 14px #262a330c;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+.workspace.ws-redesign .uf-active-selector:hover {
+  border-color: #d7d0c3;
+  box-shadow: 0 7px 18px #262a3312;
+}
+.workspace.ws-redesign .uf-active-selector:focus-within {
+  outline: 3px solid #e5c91d55;
+  outline-offset: 2px;
+  border-color: #d5bd31;
+}
+.workspace.ws-redesign .uf-active-selector__visual {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid #eee8dd;
+  border-radius: 10px;
+  color: #77796f;
+  background: #f4f1ea;
+}
+.workspace.ws-redesign .uf-active-selector__visual > .vehicle-photo {
+  width: 50px;
+  height: 36px;
+  border-radius: 7px;
+  background: transparent;
+}
+.workspace.ws-redesign .uf-active-selector label.uf-active-selector__label {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-width: 0;
+  color: #292c33;
+  font-size: initial;
+}
+.workspace.ws-redesign .uf-active-selector__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #77796f;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.05px;
+  line-height: 1;
+}
+.workspace.ws-redesign .uf-active-selector__status {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #c5a800;
+  box-shadow: 0 0 0 3px #c5a8001c;
+}
+.workspace.ws-redesign .uf-active-selector__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.workspace.ws-redesign .uf-active-selector__field select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 0 25px 0 0;
+  border: 0;
+  border-radius: 4px;
+  color: #292c33;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.workspace.ws-redesign .uf-active-selector__field select:focus-visible {
+  outline: none;
+}
+.workspace.ws-redesign .uf-active-selector__field select option {
+  color: #262a33;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .uf-active-selector__field > svg {
+  position: absolute;
+  right: 0;
+  flex: 0 0 auto;
+  color: #77796f;
+  pointer-events: none;
+  transition: transform 180ms ease;
+}
+.workspace.ws-redesign
+  .uf-active-selector__field
+  select:focus-visible
+  + svg {
+  transform: rotate(180deg);
+}
+.workspace.ws-redesign .uf-active-selector__field select:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+.workspace.ws-redesign .uf-active-selector__error {
+  grid-column: 1 / -1;
+  padding: 7px 9px;
+  border: 1px solid #edc9c1;
+  border-radius: 8px;
+  color: #8c4034;
+  background: #fbefec;
+  font-size: 10px;
+  line-height: 1.45;
+}
+@media (max-width: 700px) {
+  .workspace.ws-redesign .ws2-vehicle-switcher {
+    flex: 0 1 185px;
+    width: 185px;
+    max-width: 185px;
+  }
+  .workspace.ws-redesign .uf-active-selector {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 7px;
+    width: 100%;
+    min-height: 54px;
+    padding: 5px 8px 5px 6px;
+    border-radius: 12px;
+  }
+  .workspace.ws-redesign .uf-active-selector__visual {
+    width: 42px;
+    height: 38px;
+    border-radius: 9px;
+  }
+  .workspace.ws-redesign .uf-active-selector__visual > .vehicle-photo {
+    width: 39px;
+    height: 29px;
+  }
+  .workspace.ws-redesign .uf-active-selector label.uf-active-selector__label {
+    gap: 3px;
+  }
+  .workspace.ws-redesign .uf-active-selector__eyebrow {
+    gap: 6px;
+    font-size: 7px;
+    letter-spacing: 0.9px;
+  }
+  .workspace.ws-redesign .uf-active-selector__status {
+    width: 6px;
+    height: 6px;
+  }
+  .workspace.ws-redesign .uf-active-selector__field select {
+    min-height: 21px;
+    padding-right: 19px;
+    font-size: 11px;
+    letter-spacing: -0.15px;
+  }
+  .workspace.ws-redesign .uf-active-selector__field > svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace.ws-redesign .uf-active-selector,
+  .workspace.ws-redesign .uf-active-selector__field > svg {
+    transition: none;
+  }
+  .workspace.ws-redesign .uf-active-selector:hover {
+    transform: none;
+  }
+}
+
 @media print {
   .workspace.ws-redesign :is(.ws-page-intro, .uf-heading) {
     background: white;

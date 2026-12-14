@@ -354,9 +354,9 @@
 .workspace.ws-redesign .sr-trip-explorer .jr-charger-browser {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 280px;
-  height: 100%;
+  flex: 0 0 auto;
+  min-height: 0;
+  height: auto;
   margin: 0;
   padding: 17px 18px 12px;
   border: 0;
@@ -413,11 +413,7 @@
 .jr-charger-browser .tp-corridor-list {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 80px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
+  flex: 0 0 auto;
   padding: 2px 3px 2px 0;
   margin: 11px 0 8px;
   gap: 8px;
@@ -448,8 +444,6 @@
 }
 .jr-charger-browser details {
   margin-top: 3px;
-  max-height: 28%;
-  overflow-y: auto;
   font-size: 10px;
 }
 .jr-charger-browser .tp-corridor-footnote {

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
+import { Map as MapIcon, Navigation, PlugZap } from "lucide-react";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type {
@@ -10,9 +11,24 @@ import type {
 import { DEFAULT_MAP_STYLE, prepareMapStyle } from "../../lib/mapStyle";
 import { tripMapData, tripMapPadding } from "./tripMapData";
 import type { StationPin } from "../../../shared/stations";
+import { journeyProgress, nearbyAlert } from "./journeyTracking";
 import type { JourneyFix } from "./journeyTracking";
 import { MAP_LABEL_FONT } from "../../lib/mapStyle";
 maplibregl.setWorkerUrl(workerUrl);
+
+function gpsBearing(from: JourneyFix, to: JourneyFix) {
+  const lat1 = (from.lat * Math.PI) / 180;
+  const lat2 = (to.lat * Math.PI) / 180;
+  const deltaLon = ((to.lon - from.lon) * Math.PI) / 180;
+  if (Math.abs(to.lat - from.lat) + Math.abs(to.lon - from.lon) < 0.00004)
+    return null;
+  const y = Math.sin(deltaLon) * Math.cos(lat2);
+  const x =
+    Math.cos(lat1) * Math.sin(lat2) -
+    Math.sin(lat1) * Math.cos(lat2) * Math.cos(deltaLon);
+  return (((Math.atan2(y, x) * 180) / Math.PI) + 360) % 360;
+}
+
 export default function RouteMap({
   result,
   plan,
@@ -24,6 +40,10 @@ export default function RouteMap({
   selectedChargerId,
   onSelectCharger,
   userPosition,
+  activeJourney = false,
+  recenterVersion = 0,
+  chargersLoading = false,
+  chargersLimited = false,
 }: {
   result: JourneyResult | null;
   plan: RoutePlan | null;
@@ -35,6 +55,10 @@ export default function RouteMap({
   selectedChargerId?: string | null;
   onSelectCharger?(id: string): void;
   userPosition?: JourneyFix | null;
+  activeJourney?: boolean;
+  recenterVersion?: number;
+  chargersLoading?: boolean;
+  chargersLimited?: boolean;
 }) {
   const container = useRef<HTMLDivElement>(null),
     instance = useRef<maplibregl.Map | null>(null),
@@ -51,6 +75,11 @@ export default function RouteMap({
   selectedId.current = selectedChargerId;
   const currentLayout = useRef(layout);
   currentLayout.current = layout;
+  const currentActive = useRef(activeJourney);
+  currentActive.current = activeJourney;
+  const latestPosition = useRef(userPosition ?? null);
+  latestPosition.current = userPosition ?? null;
+  const latestMapPosition = useRef<{ lat: number; lon: number } | null>(null);
   const chargerData = useMemo(() => {
     const modeled = new Set([
       ...(plan?.stops.map((s) => s.station_id) ?? []),
@@ -80,21 +109,77 @@ export default function RouteMap({
           : [],
     };
   }, [chargers, result, plan]);
+  const nearbyChargerData = useMemo(
+    () => ({
+      type: "FeatureCollection" as const,
+      features:
+        activeJourney && userPosition
+          ? chargers
+              .filter((station) =>
+                nearbyAlert(
+                  userPosition,
+                  { lat: station.latitude, lon: station.longitude },
+                  500,
+                ),
+              )
+              .map((station) => ({
+                type: "Feature" as const,
+                properties: { id: station.id, name: station.name },
+                geometry: {
+                  type: "Point" as const,
+                  coordinates: [station.longitude, station.latitude],
+                },
+              }))
+          : [],
+    }),
+    [activeJourney, chargers, userPosition],
+  );
   const latestChargers = useRef(chargerData);
   latestChargers.current = chargerData;
+  const latestNearbyChargers = useRef(nearbyChargerData);
+  latestNearbyChargers.current = nearbyChargerData;
   const [error, setError] = useState(""),
     [ready, setReady] = useState(false),
     [attempt, setAttempt] = useState(0);
-  const padding = () =>
-    tripMapPadding(
-      container.current?.clientWidth || window.innerWidth,
-      container.current?.clientHeight || window.innerHeight,
-      currentLayout.current,
-    );
+  const [cameraMode, setCameraMode] = useState<"overview" | "follow" | "manual">(
+    "overview",
+  );
+  const cameraModeRef = useRef(cameraMode);
+  cameraModeRef.current = cameraMode;
+  const lastPosition = useRef<JourneyFix | null>(null);
+  const course = useRef<number | null>(null);
+  const padding = () => {
+    const width = container.current?.clientWidth || window.innerWidth;
+    const height = container.current?.clientHeight || window.innerHeight;
+    if (currentActive.current) {
+      if (width > 720)
+        return {
+          top: 24,
+          bottom: 48,
+          left: Math.min(740, width * 0.43),
+          right: 48,
+        };
+      return {
+        top: Math.min(130, height * 0.2),
+        bottom: Math.min(360, height * 0.44),
+        left: 16,
+        right: 16,
+      };
+    }
+    return tripMapPadding(width, height, currentLayout.current);
+  };
   const fit = () => {
     const map = instance.current;
     if (!map) return;
-    const points = latest.current.positions;
+    const points: [number, number][] = [
+      ...latest.current.positions,
+      ...latestChargers.current.features.map(
+        (feature) => feature.geometry.coordinates as [number, number],
+      ),
+      ...(latestPosition.current
+        ? [[latestPosition.current.lon, latestPosition.current.lat] as [number, number]]
+        : []),
+    ];
     if (!points.length)
       map.fitBounds(
         [
@@ -153,6 +238,29 @@ export default function RouteMap({
     });
     map.triggerRepaint();
   };
+  function focusVehicle(duration = 600) {
+    const map = instance.current;
+    const position = latestPosition.current;
+    if (!map || !position) return;
+    const target = latestMapPosition.current ?? position;
+    map.setPadding(padding());
+    map.easeTo({
+      center: [target.lon, target.lat],
+      zoom: Math.max(15.5, Math.min(16.5, map.getZoom())),
+      bearing: course.current ?? map.getBearing(),
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 0
+        : duration,
+    });
+  }
+  function showRouteOverview() {
+    const map = instance.current;
+    if (!map) return;
+    setCameraMode("overview");
+    map.setBearing(0);
+    map.setPitch(0);
+    fit();
+  }
   useEffect(() => {
     if (!container.current) return;
     let map: maplibregl.Map | undefined,
@@ -216,8 +324,20 @@ export default function RouteMap({
           source: "journey",
           paint: {
             "line-color": "#262a33",
-            "line-width": 9,
-            "line-opacity": 0.8,
+            "line-width": 14,
+            "line-opacity": 0.96,
+          },
+          layout: { "line-cap": "round", "line-join": "round" },
+        });
+        map.addLayer({
+          id: "journey-glow",
+          type: "line",
+          source: "journey",
+          paint: {
+            "line-color": "#ffe014",
+            "line-width": 10,
+            "line-opacity": 0.6,
+            "line-blur": 1.5,
           },
           layout: { "line-cap": "round", "line-join": "round" },
         });
@@ -225,8 +345,28 @@ export default function RouteMap({
           id: "journey-road",
           type: "line",
           source: "journey",
-          paint: { "line-color": "#ffe014", "line-width": 4 },
+          paint: { "line-color": "#ffe014", "line-width": 6 },
           layout: { "line-cap": "round", "line-join": "round" },
+        });
+        map.addLayer({
+          id: "journey-direction",
+          type: "symbol",
+          source: "journey",
+          layout: {
+            "symbol-placement": "line",
+            "symbol-spacing": 180,
+            "text-field": "›",
+            "text-font": [...MAP_LABEL_FONT],
+            "text-size": 25,
+            "text-keep-upright": false,
+            "text-allow-overlap": true,
+            "text-ignore-placement": true,
+          },
+          paint: {
+            "text-color": "#262a33",
+            "text-halo-color": "#ffe014",
+            "text-halo-width": 2.5,
+          },
         });
         map.addSource("route-locations", {
           type: "geojson",
@@ -235,16 +375,20 @@ export default function RouteMap({
           clusterRadius: 35,
           clusterMaxZoom: 13,
         });
+        map.addSource("nearby-route-chargers", {
+          type: "geojson",
+          data: latestNearbyChargers.current,
+        });
         map.addLayer({
           id: "route-location-clusters",
           type: "circle",
           source: "route-locations",
           filter: ["has", "point_count"],
           paint: {
-            "circle-color": "#cfc8bc",
-            "circle-radius": 20,
+            "circle-color": "#262a33",
+            "circle-radius": 21,
             "circle-stroke-width": 2,
-            "circle-stroke-color": "#262a33",
+            "circle-stroke-color": "#ffe014",
           },
         });
         map.addLayer({
@@ -257,7 +401,7 @@ export default function RouteMap({
             "text-size": 12,
             "text-font": [...MAP_LABEL_FONT],
           },
-          paint: { "text-color": "#262a33" },
+          paint: { "text-color": "#ffe014" },
         });
         map.addLayer({
           id: "route-location-points",
@@ -265,10 +409,10 @@ export default function RouteMap({
           source: "route-locations",
           filter: ["!", ["has", "point_count"]],
           paint: {
-            "circle-color": "#fffdf7",
-            "circle-radius": 10,
-            "circle-stroke-color": "#777c6b",
-            "circle-stroke-width": 2,
+            "circle-color": "#ffe014",
+            "circle-radius": 11,
+            "circle-stroke-color": "#262a33",
+            "circle-stroke-width": 2.5,
           },
         });
         map.addLayer({
@@ -296,9 +440,33 @@ export default function RouteMap({
             "circle-stroke-color": "#262a33",
           },
         });
+        map.addLayer({
+          id: "route-charger-nearby-halo",
+          type: "circle",
+          source: "nearby-route-chargers",
+          paint: {
+            "circle-color": "#ffe014",
+            "circle-opacity": 0.28,
+            "circle-radius": 25,
+          },
+        });
+        map.addLayer({
+          id: "route-charger-nearby-ring",
+          type: "circle",
+          source: "nearby-route-chargers",
+          paint: {
+            "circle-color": "rgba(255,224,20,.2)",
+            "circle-radius": 17,
+            "circle-stroke-color": "#262a33",
+            "circle-stroke-width": 3,
+          },
+        });
         map.on("click", "route-location-points", (event) => {
           const id = event.features?.[0]?.properties?.id;
-          if (typeof id === "string") selectCharger.current?.(id);
+          if (typeof id === "string") {
+            if (currentActive.current) setCameraMode("manual");
+            selectCharger.current?.(id);
+          }
         });
         map.on("click", "route-location-clusters", async (event) => {
           try {
@@ -307,7 +475,8 @@ export default function RouteMap({
             const zoom = await (
               map.getSource("route-locations") as maplibregl.GeoJSONSource
             ).getClusterExpansionZoom(Number(feature.properties?.cluster_id));
-            if (alive)
+            if (alive) {
+              if (currentActive.current) setCameraMode("manual");
               map.easeTo({
                 center: (feature.geometry as GeoJSON.Point).coordinates as [
                   number,
@@ -319,9 +488,13 @@ export default function RouteMap({
                   ? 0
                   : 250,
               });
+            }
           } catch {
             /* Source can change while a cluster expands. */
           }
+        });
+        map.on("dragstart", () => {
+          if (currentActive.current) setCameraMode("manual");
         });
         for (const layer of [
           "route-location-points",
@@ -336,16 +509,26 @@ export default function RouteMap({
         }
         update();
       });
-    } catch {
+    } catch (error) {
+      map?.remove();
+      instance.current = null;
+      console.error("SafeRoute map initialization failed", error);
       setError(
-        "The interactive map could not start. Trip inputs and route details remain available in the panel.",
+        error instanceof Error && /webgl/i.test(error.message)
+          ? "This browser could not create the map's WebGL context. Enable hardware acceleration or try an updated browser, then retry the map."
+          : "The map could not initialize. Check the browser console for details, then retry. Trip inputs and route details remain available in the panel.",
       );
     }
     const resize = new ResizeObserver(() => {
       if (!alive || !map) return;
-      map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
       map.resize();
-      fit();
+      if (
+        currentActive.current &&
+        cameraModeRef.current === "follow" &&
+        latestPosition.current
+      ) {
+        focusVehicle(0);
+      } else fit();
     });
     resize.observe(container.current);
     return () => {
@@ -371,6 +554,12 @@ export default function RouteMap({
     )?.setData(chargerData);
   }, [chargerData]);
   useEffect(() => {
+    (
+      instance.current?.getSource("nearby-route-chargers") as
+        maplibregl.GeoJSONSource | undefined
+    )?.setData(nearbyChargerData);
+  }, [nearbyChargerData]);
+  useEffect(() => {
     const map = instance.current;
     if (!map?.getLayer("route-location-selected")) return;
     map.setFilter("route-location-selected", [
@@ -381,7 +570,8 @@ export default function RouteMap({
     const point = latestChargers.current.features.find(
       (f) => f.properties.id === selectedChargerId,
     )?.geometry.coordinates;
-    if (point)
+    if (point) {
+      if (currentActive.current) setCameraMode("manual");
       map.easeTo({
         center: point as [number, number],
         zoom: Math.max(13.5, map.getZoom()),
@@ -389,31 +579,134 @@ export default function RouteMap({
           ? 0
           : 250,
       });
+    }
   }, [selectedChargerId]);
   const gpsMarker = useRef<maplibregl.Marker | null>(null);
+  const movementFrame = useRef<number | null>(null);
+  const lastMarkerTarget = useRef<{ lat: number; lon: number } | null>(null);
+  useEffect(() => {
+    lastPosition.current = null;
+    course.current = null;
+    setCameraMode("overview");
+  }, [activeJourney]);
   useEffect(() => {
     const map = instance.current;
     if (!map || !userPosition) {
+      if (movementFrame.current !== null)
+        cancelAnimationFrame(movementFrame.current);
+      movementFrame.current = null;
       gpsMarker.current?.remove();
       gpsMarker.current = null;
+      latestMapPosition.current = null;
+      lastMarkerTarget.current = null;
+      lastPosition.current = null;
+      course.current = null;
       return;
     }
+    const hasNewFix = lastPosition.current?.timestamp !== userPosition.timestamp;
+    if (hasNewFix) {
+      if (
+        typeof userPosition.heading === "number" &&
+        Number.isFinite(userPosition.heading) &&
+        userPosition.heading >= 0 &&
+        userPosition.heading <= 360
+      )
+        course.current = userPosition.heading;
+      else if (lastPosition.current) {
+        course.current =
+          gpsBearing(lastPosition.current, userPosition) ?? course.current;
+      }
+      lastPosition.current = userPosition;
+    }
+    const matched = plan ? journeyProgress(plan, userPosition) : null;
+    const snapLimitKm = Math.max(0.15, (userPosition.accuracy / 1000) * 2);
+    const mapPosition =
+      matched?.snappedPosition &&
+      matched.distanceFromRoadKm <= snapLimitKm
+        ? matched.snappedPosition
+        : { lat: userPosition.lat, lon: userPosition.lon };
+    latestMapPosition.current = mapPosition;
+    const target = new maplibregl.LngLat(mapPosition.lon, mapPosition.lat);
     if (!gpsMarker.current) {
-      const dot = document.createElement("div");
-      dot.className = "aj-gps-marker";
-      dot.setAttribute("aria-label", "Your GPS location");
-      gpsMarker.current = new maplibregl.Marker({ element: dot })
-        .setLngLat([userPosition.lon, userPosition.lat])
+      const vehicle = document.createElement("div");
+      vehicle.className = "aj-vehicle-marker";
+      vehicle.setAttribute("aria-label", "Your live vehicle position");
+      const arrow = document.createElement("span");
+      arrow.className = "aj-vehicle-marker__arrow";
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 32 32");
+      svg.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M16 2 29 29 16 22 3 29 16 2Z");
+      path.setAttribute("fill", "currentColor");
+      path.setAttribute("stroke", "#fffdf7");
+      path.setAttribute("stroke-width", "2");
+      path.setAttribute("stroke-linejoin", "round");
+      svg.append(path);
+      arrow.append(svg);
+      vehicle.append(arrow);
+      gpsMarker.current = new maplibregl.Marker({
+        element: vehicle,
+        anchor: "center",
+      })
+        .setLngLat(target)
         .addTo(map);
-    } else gpsMarker.current.setLngLat([userPosition.lon, userPosition.lat]);
-    map.easeTo({
-      center: [userPosition.lon, userPosition.lat],
-      zoom: Math.max(14, map.getZoom()),
-      duration: 0,
-    });
-  }, [userPosition, ready]);
+      lastMarkerTarget.current = mapPosition;
+    } else {
+      const previousTarget = lastMarkerTarget.current;
+      const changed =
+        !previousTarget ||
+        map.project([previousTarget.lon, previousTarget.lat]).dist(
+          map.project(target),
+        ) > 1;
+      if (changed && (hasNewFix || previousTarget)) {
+        if (movementFrame.current !== null)
+          cancelAnimationFrame(movementFrame.current);
+        movementFrame.current = null;
+        const marker = gpsMarker.current;
+        const from = marker.getLngLat();
+        const distance = from.distanceTo(target);
+        if (hasNewFix && distance >= 8 && distance <= 1200) {
+          const startedAt = performance.now();
+          const animate = (time: number) => {
+            if (gpsMarker.current !== marker) return;
+            const progress = Math.min(1, (time - startedAt) / 450);
+            const eased = 1 - (1 - progress) ** 3;
+            marker.setLngLat([
+              from.lng + (target.lng - from.lng) * eased,
+              from.lat + (target.lat - from.lat) * eased,
+            ]);
+            if (progress < 1)
+              movementFrame.current = requestAnimationFrame(animate);
+            else movementFrame.current = null;
+          };
+          movementFrame.current = requestAnimationFrame(animate);
+        } else marker.setLngLat(target);
+        lastMarkerTarget.current = mapPosition;
+      }
+    }
+    const arrow = gpsMarker.current
+      .getElement()
+      .querySelector<HTMLElement>(".aj-vehicle-marker__arrow");
+    if (arrow) {
+      const bearing =
+        cameraMode === "follow" ? 0 : (course.current ?? 0) - map.getBearing();
+      arrow.style.transform = `rotate(${bearing}deg)`;
+    }
+    if (activeJourney && cameraMode === "follow")
+      focusVehicle(ready ? 600 : 0);
+  }, [userPosition, ready, activeJourney, cameraMode, plan]);
+  useEffect(() => {
+    if (recenterVersion > 0 && activeJourney) {
+      setCameraMode("follow");
+      focusVehicle();
+    }
+  }, [recenterVersion, activeJourney]);
   useEffect(
     () => () => {
+      if (movementFrame.current !== null)
+        cancelAnimationFrame(movementFrame.current);
+      movementFrame.current = null;
       gpsMarker.current?.remove();
       gpsMarker.current = null;
     },
@@ -438,16 +731,64 @@ export default function RouteMap({
           </button>
         </div>
       )}
+      {activeJourney && (
+        <div className="aj-map-tools" role="group" aria-label="Journey map view">
+          <span className="aj-map-count" aria-live="polite">
+            <PlugZap size={15} aria-hidden="true" />
+            <strong>{chargers.length}</strong>
+            <span>
+              {chargers.length === 1 ? "route charger" : "route chargers"}
+              {chargersLoading ? " · updating" : ""}
+              {chargersLimited ? " · partial coverage" : ""}
+            </span>
+          </span>
+          <button
+            type="button"
+            aria-pressed={cameraMode === "overview"}
+            onClick={showRouteOverview}
+            title="Show the full route and its charger locations"
+          >
+            <MapIcon size={15} aria-hidden="true" />
+            <span>Route overview</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={cameraMode === "follow"}
+            onClick={() => {
+              setCameraMode("follow");
+              focusVehicle();
+            }}
+            title="Follow your live vehicle position"
+          >
+            <Navigation size={15} aria-hidden="true" />
+            <span>Follow vehicle</span>
+          </button>
+        </div>
+      )}
       {data.omittedLegs > 0 && (
         <p className="sr-map-notice" role="status">
           Some road geometry is invalid and has been omitted. No substitute
           route has been drawn.
         </p>
       )}
+      {result && plan && !data.roads.features.length && !data.omittedLegs && (
+        <p className="sr-map-notice" role="status">
+          The routing service returned no road path to draw. Recalculate the
+          route before starting navigation.
+        </p>
+      )}
       <div className="sr-map-legend">
         <span>
-          <i className="tp-key-location" /> Nearby location · check EV match
+          <i className="tp-key-location" />
+          {activeJourney
+            ? "Route-area charger · confirm access"
+            : "Nearby location · check EV match"}
         </span>
+        {activeJourney && nearbyChargerData.features.length > 0 && (
+          <span>
+            <i className="tp-key-charge" /> Charger within 500 m
+          </span>
+        )}
         <span>
           <i className="tp-key-endpoint" /> Start / destination
         </span>

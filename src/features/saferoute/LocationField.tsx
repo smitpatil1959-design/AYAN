@@ -60,7 +60,7 @@ export function LocationField({
           : state.status === "success" && !places.length
             ? "No matches yet. Try the full city name or add a state."
             : places.length
-              ? `${places.length} suggestions. Choose a place below.`
+              ? `${places.length} suggestions. Press Enter to choose the best match, or select a place below.`
               : "";
 
   function choose(place: JourneyPoint) {
@@ -130,7 +130,8 @@ export function LocationField({
                 );
             } else if (e.key === "Enter") {
               e.preventDefault();
-              if (places[active]) choose(places[active]);
+              const choice = places[active] ?? places[0];
+              if (choice) choose(choice);
               else if (state.status === "error") setAttempt((v) => v + 1);
             }
           }}

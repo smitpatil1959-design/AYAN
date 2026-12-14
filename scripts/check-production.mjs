@@ -50,7 +50,7 @@ try {
     "The production Worker configuration could not be validated.",
   );
 }
-for (const key of ["VITE_SUPABASE_URL", "VITE_API_BASE_URL"]) {
+for (const key of ["VITE_SUPABASE_URL"]) {
   try {
     const url = new URL(vars[key]);
     if (
@@ -70,6 +70,44 @@ for (const key of ["VITE_SUPABASE_URL", "VITE_API_BASE_URL"]) {
       "Set the production HTTPS endpoint before building for split hosting.",
     );
   }
+}
+try {
+  const explicitApiOrigin = vars.VITE_API_BASE_URL;
+  if (explicitApiOrigin) {
+    const url = new URL(explicitApiOrigin);
+    if (
+      url.protocol !== "https:" ||
+      /localhost|127\.0\.0\.1|YOUR_|example\./i.test(url.host)
+    )
+      throw new Error();
+  } else {
+    const vercel = JSON.parse(
+      await readFile(new URL("vercel.json", root), "utf8"),
+    );
+    const rewrite = vercel.rewrites?.find(
+      (entry) => entry.source === "/api/:path*",
+    );
+    const target = new URL(rewrite?.destination?.replace(/\/:path\*$/, "/health"));
+    if (
+      target.protocol !== "https:" ||
+      target.pathname !== "/api/health" ||
+      /localhost|127\.0\.0\.1|YOUR_|example\./i.test(target.host)
+    )
+      throw new Error();
+  }
+  result(
+    "Production API routing",
+    "PASS",
+    explicitApiOrigin
+      ? "Configured HTTPS API origin; reachability remains unverified."
+      : "Vercel proxies /api requests to the existing HTTPS Worker.",
+  );
+} catch {
+  result(
+    "Production API routing",
+    "FAIL",
+    "Set VITE_API_BASE_URL or configure the Vercel /api rewrite to the existing HTTPS Worker.",
+  );
 }
 const publicKey = vars.VITE_SUPABASE_PUBLISHABLE_KEY ?? "";
 let privileged = publicKey.startsWith("sb_secret_");

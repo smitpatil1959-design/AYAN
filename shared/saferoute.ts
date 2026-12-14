@@ -49,12 +49,21 @@ export const saveJourney = z
   .object({ name: z.string().trim().min(1).max(100), input: journeyInput })
   .strict();
 export type RouteProfile = "driving-car" | "driving-hgv" | "cycling-electric";
+export type RouteInstruction = {
+  instruction: string;
+  name: string;
+  distance_m: number;
+  duration_s: number;
+  type: number;
+  way_points: [number, number];
+};
 export type RoadEdge = {
   from: number;
   to: number;
   distance_m: number;
   duration_s: number;
   coordinates: [number, number][];
+  steps?: RouteInstruction[];
   fetched_at: string;
   warnings: string[];
 };

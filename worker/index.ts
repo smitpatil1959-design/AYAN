@@ -19,6 +19,7 @@ import { backendReadiness } from "./routes/readiness";
 import { refreshVdyut } from "./vdyut-service";
 
 export const app = new Hono<Env>();
+app.use("*", secureHeaders());
 app.use("*", async (c, next) => {
   c.set("requestId", crypto.randomUUID());
   c.header("X-Request-ID", c.get("requestId"));
@@ -35,14 +36,19 @@ app.use("*", async (c, next) => {
     }),
   );
 });
-app.use("*", secureHeaders());
 app.use("*", async (c, next) => {
-  if (productionIssues(c.env).length)
+  const issues = productionIssues(c.env);
+
+  if (issues.length) {
+    console.error("AYAN_PRODUCTION_CONFIG_ISSUES", issues);
+
     fail(
       503,
       "PRODUCTION_CONFIG_INCOMPLETE",
       "Production configuration is incomplete. Check the deployment readiness report and Worker settings.",
     );
+  }
+
   await next();
 });
 // The bare API origin is a useful entry point, not a workspace page.
@@ -180,11 +186,12 @@ app.onError((error, c) => {
 export default {
   fetch: app.fetch,
   scheduled(
-    _event: ScheduledController,
+    event: ScheduledController,
     env: Env["Bindings"],
     context: ExecutionContext,
   ) {
-    context.waitUntil(runStationSchedule(env));
+    if (new Date(event.scheduledTime).getUTCMinutes() % 15 === 0)
+      context.waitUntil(runStationSchedule(env));
     context.waitUntil(refreshVdyut(env));
   },
 };

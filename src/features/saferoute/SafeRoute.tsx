@@ -222,6 +222,8 @@ export default function SafeRoute() {
   const [journeyPosition, setJourneyPosition] = useState<JourneyFix | null>(
     null,
   );
+  const [journeyMapRecenterVersion, setJourneyMapRecenterVersion] =
+    useState(0);
   useEffect(() => {
     const timer = setInterval(() => setCheckedAt(Date.now()), 60000);
     return () => clearInterval(timer);
@@ -467,6 +469,10 @@ export default function SafeRoute() {
             selectedChargerId={chargerDetail}
             onSelectCharger={setChargerDetail}
             userPosition={journeyPosition}
+            activeJourney={journeyActive && resultsMode}
+            recenterVersion={journeyMapRecenterVersion}
+            chargersLoading={routeChargers.loading}
+            chargersLimited={routeChargers.limited}
           />
         </Suspense>
         <button
@@ -1468,7 +1474,10 @@ export default function SafeRoute() {
           result={visible}
           plan={route}
           locations={routeChargers.locations}
+          locationsLoading={routeChargers.loading}
+          locationsLimited={routeChargers.limited}
           onPosition={setJourneyPosition}
+          onRecenter={() => setJourneyMapRecenterVersion((v) => v + 1)}
           onEnd={() => {
             setJourneyActive(false);
             setJourneyPosition(null);

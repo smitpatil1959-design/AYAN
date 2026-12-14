@@ -55,7 +55,7 @@ export async function indianPlaces(
     const hash = [...new Uint8Array(digest)]
       .map((b) => b.toString(16).padStart(2, "0"))
       .join("");
-    const request = new Request("https://ayan-city-cache.invalid/v2/" + hash);
+    const request = new Request("https://ayan-city-cache.invalid/v4/" + hash);
     const shared = typeof caches !== "undefined" ? caches.default : undefined;
     try {
       const stored = await shared?.match(request);
@@ -103,7 +103,7 @@ export async function indianPlaces(
     const url = new URL(base.toString().replace(/\/$/, "") + "/api/");
     url.search = new URLSearchParams({
       q: query,
-      limit: "8",
+      limit: "20",
       lang: "en",
       bbox: "68,6,98,38",
       countrycode: "IN",
@@ -154,6 +154,25 @@ export async function indianPlaces(
         )
           return [];
         const { geometry, properties: p } = result.data;
+        // Administrative polygons resolve to centroids, which are often far
+        // from a drivable road (a state centroid is especially unsuitable for
+        // a trip endpoint). Keep place search focused on selectable cities,
+        // towns, addresses and facilities instead.
+        if (
+          p.osm_key === "boundary" ||
+          (p.osm_key === "place" &&
+            [
+              "state",
+              "province",
+              "district",
+              "county",
+              "region",
+              "city_district",
+            ].includes(
+              p.osm_value ?? "",
+            ))
+        )
+          return [];
         const street = [p.housenumber, p.street].filter(Boolean).join(" ");
         const name = p.name?.trim() || street.trim();
         if (!name) return [];

@@ -18,7 +18,11 @@ const corridorPins = [
     longitude: 73.8,
   },
 ];
-async function setup(page: Page, configured = true) {
+async function setup(
+  page: Page,
+  configured = true,
+  withTurnGuidance = false,
+) {
   await page.addInitScript(
     ({ uid }) => {
       const exp = Math.floor(Date.now() / 1000) + 3600;
@@ -142,7 +146,25 @@ async function setup(page: Page, configured = true) {
       }
       plans++;
       const b = request.postDataJSON();
-      data = tripResult(b.input ?? b, b.failed_station_id);
+      const result = tripResult(b.input ?? b, b.failed_station_id);
+      if (withTurnGuidance)
+        for (const route of result.routes)
+          route.legs.forEach((leg, index) => {
+            leg.steps = [
+              {
+                instruction:
+                  index === 0
+                    ? "Continue on TEST ROAD"
+                    : "Turn right onto TEST ROAD",
+                name: "TEST ROAD",
+                distance_m: leg.distance_m,
+                duration_s: leg.duration_s,
+                type: index === 0 ? 11 : 1,
+                way_points: [0, Math.max(0, leg.coordinates.length - 1)],
+              },
+            ];
+          });
+      data = result;
     } else if (p === "/api/saferoute/journeys" && method === "GET")
       data = { journeys: [...stored.values()], next_offset: null };
     else if (p === "/api/saferoute/journeys" && method === "POST") {
@@ -305,6 +327,7 @@ test("SafeRoute hides stale predictions, reports insufficient battery and does n
   page,
 }) => {
   await setup(page);
+  await page.setViewportSize({ width: 690, height: 666 });
   await page.goto("/app/journeys", { waitUntil: "domcontentloaded" });
   await endpoints(page);
   await page
@@ -319,6 +342,21 @@ test("SafeRoute hides stale predictions, reports insufficient battery and does n
     "0",
   );
   await expect(page.getByText(/Inputs or selected EV changed/)).toBeVisible();
+  await expect(page.locator(".tp-feedback")).toHaveCSS(
+    "overflow-y",
+    "visible",
+  );
+  expect(
+    await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLElement>("*"))
+        .filter(
+          (element) =>
+            element.scrollHeight > element.clientHeight + 1 &&
+            ["auto", "scroll"].includes(getComputedStyle(element).overflowY),
+        )
+        .map((element) => element.className),
+    ),
+  ).toEqual(["tp-panel-scroll"]);
   await page
     .getByRole("button", { name: "Plan my journey", exact: true })
     .click();
@@ -532,6 +570,7 @@ test("SafeRoute full map and trip panel fit desktop, tablet, phone and landscape
   for (const [width, height] of [
     [1440, 900],
     [768, 900],
+    [690, 666],
     [390, 844],
     [844, 390],
   ]) {
@@ -548,6 +587,26 @@ test("SafeRoute full map and trip panel fit desktop, tablet, phone and landscape
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollHeight <= innerHeight + 1,
+      ),
+    ).toBe(true);
+    if (width === 690) {
+      expect(
+        await page.evaluate(() =>
+          Array.from(document.querySelectorAll<HTMLElement>("*"))
+            .filter(
+              (element) =>
+                element.scrollHeight > element.clientHeight + 1 &&
+                ["auto", "scroll"].includes(
+                  getComputedStyle(element).overflowY,
+                ),
+            )
+            .map((element) => element.className),
+        ),
+      ).toEqual(["tp-panel-scroll"]);
+    }
     const collapse = page.getByRole("button", {
       name: "Show more map",
       exact: true,
@@ -621,6 +680,22 @@ test("SafeRoute shows sourced corridor chargers without promoting them into plan
   );
 });
 
+test("SafeRoute explains when the browser cannot create a WebGL map context", async ({
+  page,
+}) => {
+  await setup(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      configurable: true,
+      value: () => null,
+    });
+  });
+  await page.goto("/app/journeys", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".sr-map-notice")).toContainText(
+    "could not create the map's WebGL context",
+  );
+});
+
 test("SafeRoute keeps known corridor sites when charging source refresh fails", async ({
   page,
 }) => {
@@ -651,10 +726,11 @@ test("SafeRoute keeps known corridor sites when charging source refresh fails", 
   );
 });
 
-test("Planning opens a dedicated charger browser and editing keeps entered places", async ({
+test("Planning keeps charger results in one scroll area and preserves entered places", async ({
   page,
 }) => {
   await setup(page);
+  await page.setViewportSize({ width: 690, height: 666 });
   const stations = Array.from({ length: 40 }, (_, index) => ({
     id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
     name: `SYNTHETIC route location ${String(index + 1).padStart(2, "0")}`,
@@ -707,14 +783,24 @@ test("Planning opens a dedicated charger browser and editing keeps entered place
     .getByRole("searchbox", { name: "Search chargers on this route" })
     .fill("");
   await browser.getByRole("button", { name: /Show more locations/ }).click();
-  await browser
-    .locator(".tp-corridor-list")
-    .evaluate((element) => element.scrollTo(0, element.scrollHeight));
+  await expect(browser.locator(".tp-corridor-list")).toHaveCSS(
+    "overflow-y",
+    "visible",
+  );
   expect(
-    await page
-      .locator(".tp-panel-scroll")
-      .evaluate((element) => element.scrollTop),
-  ).toBe(0);
+    await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLElement>("*"))
+        .filter(
+          (element) =>
+            element.scrollHeight > element.clientHeight + 1 &&
+            ["auto", "scroll"].includes(getComputedStyle(element).overflowY),
+        )
+        .map((element) => element.className),
+    ),
+  ).toEqual(["tp-panel-scroll"]);
+  const panelScroll = page.locator(".tp-panel-scroll");
+  await panelScroll.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+  expect(await panelScroll.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   await page.getByRole("tab", { name: "Trip plan", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Trip details", exact: true }),
@@ -726,6 +812,17 @@ test("Planning opens a dedicated charger browser and editing keeps entered place
   await expect(
     page.getByRole("combobox", { name: "Destination place name" }),
   ).toHaveValue("TEST DESTINATION");
+  expect(
+    await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLElement>("*"))
+        .filter(
+          (element) =>
+            element.scrollHeight > element.clientHeight + 1 &&
+            ["auto", "scroll"].includes(getComputedStyle(element).overflowY),
+        )
+        .map((element) => element.className),
+    ),
+  ).toEqual(["tp-panel-scroll"]);
   await page.getByRole("button", { name: "Back to trip", exact: true }).click();
   await expect(page.locator(".sr-trip-explorer")).toHaveAttribute(
     "data-view",
@@ -746,6 +843,7 @@ test("Journey results fit desktop, tablet and mobile with an independent charger
     [1440, 900],
     [1024, 768],
     [768, 900],
+    [690, 666],
     [390, 844],
     [320, 568],
     [844, 390],
@@ -771,6 +869,11 @@ test("Journey results fit desktop, tablet and mobile with an independent charger
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollHeight <= innerHeight + 1,
+      ),
+    ).toBe(true);
     const mapToggle = page.getByRole("button", {
       name: "Show full map",
       exact: true,
@@ -782,15 +885,22 @@ test("Journey results fit desktop, tablet and mobile with an independent charger
 
 test("Active journey follows GPS, alerts once, pauses and clears tracking on exit", async ({
   page,
-}) => {
-  await setup(page);
+}, info) => {
+  await setup(page, true, true);
   await page.addInitScript(() => {
     let sequence = 0;
+    let watchStarts = 0;
+    let clockOffset = 0;
+    const realNow = Date.now.bind(Date);
+    Date.now = () => realNow() + clockOffset;
     const callbacks = new Map<number, PositionCallback>();
+    let latitude = 22;
+    let longitude = 73;
     Object.defineProperty(navigator, "geolocation", {
       configurable: true,
       value: {
         watchPosition(success: PositionCallback) {
+          watchStarts++;
           callbacks.set(++sequence, success);
           return sequence;
         },
@@ -801,12 +911,18 @@ test("Active journey follows GPS, alerts once, pauses and clears tracking on exi
     });
     (window as any).__ayanGps = {
       count: () => callbacks.size,
-      emit: () => {
+      starts: () => watchStarts,
+      advance: (milliseconds: number) => {
+        clockOffset += milliseconds;
+      },
+      emit: (lat = latitude, lon = longitude) => {
+        latitude = lat;
+        longitude = lon;
         for (const callback of callbacks.values())
           callback({
             coords: {
-              latitude: 22,
-              longitude: 73.3,
+              latitude,
+              longitude,
               accuracy: 10,
               heading: null,
               altitude: null,
@@ -827,16 +943,65 @@ test("Active journey follows GPS, alerts once, pauses and clears tracking on exi
     .getByRole("button", { name: "Start journey", exact: true })
     .click();
   await expect(page.locator(".aj-overlay")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Route overview" }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect
     .poll(() => page.evaluate(() => (window as any).__ayanGps.count()))
     .toBe(1);
   await page.evaluate(() => (window as any).__ayanGps.emit());
+  await expect(page.getByText("GPS tracking active")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Route overview" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Follow vehicle" }).click();
+  await expect(
+    page.getByRole("button", { name: "Follow vehicle" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Route overview" }).click();
+  await page.evaluate(() => (window as any).__ayanGps.emit());
+  await expect(page.locator(".aj-guidance")).toContainText("TEST ROAD");
+  await expect(page.locator(".aj-vehicle-marker")).toBeVisible();
+  await expect(page.locator(".sr-map[data-route-ready=true]")).toBeVisible();
+  expect(
+    Number(await page.locator(".sr-map").getAttribute("data-road-segments")),
+  ).toBeGreaterThan(0);
+  const remainingRoad = page.locator(".aj-metrics > div").first().locator("strong");
+  const initialRemainingRoad = await remainingRoad.textContent();
+  await page.evaluate(() => (window as any).__ayanGps.emit(22, 73.1));
+  await expect(remainingRoad).not.toHaveText(initialRemainingRoad ?? "");
+  await page.screenshot({
+    path: info.outputPath("active-journey-guidance.png"),
+  });
+  await page.evaluate(() => (window as any).__ayanGps.emit(22, 73.3));
   await expect(page.locator(".aj-alert")).toContainText(
-    "Charging location nearby",
+    "Charger ahead: TEST STATION 1",
   );
+  await page.evaluate(() => (window as any).__ayanGps.emit(23, 75));
+  await expect(page.locator(".aj-status")).toContainText(
+    "You appear away from the planned route",
+  );
+  await expect(page.locator(".aj-guidance")).toHaveCount(0);
+  await page.evaluate(() => (window as any).__ayanGps.emit(22, 73.3));
+  await expect(page.locator(".aj-guidance")).toContainText("TEST ROAD");
   await page.getByRole("button", { name: "Dismiss journey alert" }).click();
   await page.evaluate(() => (window as any).__ayanGps.emit());
   await expect(page.locator(".aj-alert")).toHaveCount(0);
+  await page.evaluate(() => (window as any).__ayanGps.advance(31000));
+  await expect(page.locator(".aj-status")).toContainText(
+    "Location is outdated",
+  );
+  const gpsStartsBeforeRetry = await page.evaluate(() =>
+    (window as any).__ayanGps.starts(),
+  );
+  await page.getByRole("button", { name: "Retry GPS", exact: true }).click();
+  await expect
+    .poll(() => page.evaluate(() => (window as any).__ayanGps.starts()))
+    .toBe(gpsStartsBeforeRetry + 1);
+  await expect(page.getByText("Waiting for location")).toBeVisible();
+  await page.evaluate(() => (window as any).__ayanGps.emit());
+  await expect(page.getByText("GPS tracking active")).toBeVisible();
+  await expect(page.locator(".aj-guidance")).toContainText("TEST ROAD");
   await page.getByRole("button", { name: "Pause", exact: true }).click();
   await expect
     .poll(() => page.evaluate(() => (window as any).__ayanGps.count()))

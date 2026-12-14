@@ -14,6 +14,17 @@ const positions = z.tuple([
   z.number().finite().min(-180).max(180),
   z.number().finite().min(-90).max(90),
 ]);
+const routeInstructionSchema = z.object({
+  distance: z.number().finite().nonnegative().max(7000000),
+  duration: z.number().finite().nonnegative().max(4000000),
+  instruction: z.string().trim().min(1).max(300),
+  name: z.string().max(180).nullish(),
+  type: z.number().int().min(0).max(100),
+  way_points: z.tuple([
+    z.number().int().min(0).max(49999),
+    z.number().int().min(0).max(49999),
+  ]),
+});
 const responseSchema = z.object({
   features: z
     .array(
@@ -27,6 +38,14 @@ const responseSchema = z.object({
             distance: z.number().finite().positive().max(7000000),
             duration: z.number().finite().positive().max(4000000),
           }),
+          segments: z
+            .array(
+              z.object({
+                steps: z.array(routeInstructionSchema).max(5000),
+              }),
+            )
+            .max(16)
+            .optional(),
           warnings: z.array(z.unknown()).optional(),
         }),
       }),
@@ -233,11 +252,17 @@ export class RoutingProvider {
       }
       const json = await limitedJson(response);
       if (!response.ok) {
-        // ORS 2009: no route; 2010: point could not be snapped to a routable segment.
+        // ORS 2009: no route; 2010: an endpoint could not be snapped to a road.
         const error = z
           .object({ error: z.object({ code: z.number() }) })
           .safeParse(json);
-        if (error.success && [2009, 2010].includes(error.data.error.code))
+        if (error.success && error.data.error.code === 2010)
+          fail(
+            400,
+            "ROUTING_ENDPOINT_UNSNAPPABLE",
+            "The road service could not connect one of these places to a road. Choose a specific city, address or road-accessible place instead of a broad region.",
+          );
+        if (error.success && error.data.error.code === 2009)
           return null;
         if (
           error.success &&
@@ -306,7 +331,8 @@ export class RoutingProvider {
       ],
       preference,
       radiuses: [350, 350],
-      instructions: false,
+      instructions: true,
+      language: "en",
       options: {
         ...(avoid.length ? { avoid_features: avoid } : {}),
         ...(profile === "driving-hgv"
@@ -351,6 +377,23 @@ export class RoutingProvider {
         );
       const route = parsed.data.features[0],
         coords = route.geometry.coordinates;
+      const steps = (route.properties.segments ?? []).flatMap((segment) =>
+        segment.steps.flatMap((step) => {
+          const [start, end] = step.way_points;
+          if (start >= coords.length || end >= coords.length || end < start)
+            return [];
+          return [
+            {
+              instruction: step.instruction,
+              name: step.name ?? "",
+              distance_m: step.distance,
+              duration_s: step.duration,
+              type: step.type,
+              way_points: [start, end] as [number, number],
+            },
+          ];
+        }),
+      );
       const snap = (p: [number, number], expected: JourneyPoint) =>
         geographicKm(
           { label: "Road endpoint", lon: p[0], lat: p[1] },
@@ -368,6 +411,7 @@ export class RoutingProvider {
         distance_m: route.properties.summary.distance,
         duration_s: route.properties.summary.duration,
         coordinates: coords,
+        ...(steps.length ? { steps } : {}),
         fetched_at: new Date().toISOString(),
         warnings: route.properties.warnings?.length
           ? [

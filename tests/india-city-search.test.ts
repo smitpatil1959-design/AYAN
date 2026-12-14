@@ -20,6 +20,7 @@ test("India place search filters foreign results, sends no credentials and cache
     const url = new URL(String(input));
     assert.equal(url.hostname, "photon.komoot.io");
     assert.equal(url.searchParams.get("bbox"), "68,6,98,38");
+    assert.equal(url.searchParams.get("limit"), "20");
     const headers = new Headers(init?.headers);
     assert.equal(headers.get("Authorization"), null);
     assert.equal(headers.get("apikey"), null);
@@ -58,6 +59,54 @@ test("India place search filters foreign results, sends no credentials and cache
     assert.equal(
       (await app.request("/api/stations/places?q=x", {}, env)).status,
       400,
+    );
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+test("India place search returns relevant towns and facilities beyond the former eight-result cap", async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    assert.equal(new URL(String(input)).searchParams.get("limit"), "20");
+    const features = Array.from({ length: 14 }, (_, index) => ({
+      geometry: { type: "Point", coordinates: [77.22 + index / 100, 28.63] },
+      properties: {
+        name: `Mapped place ${index + 1}`,
+        countrycode: "IN",
+        osm_id: 2000 + index,
+        osm_type: "N",
+        osm_key: "place",
+        osm_value: "village",
+        state: "Delhi",
+      },
+    }));
+    features.push({
+      geometry: { type: "Point", coordinates: [77.4, 28.7] },
+      properties: {
+        name: "Maharaja Agrasen Polytechnic College",
+        countrycode: "IN",
+        osm_id: 3000,
+        osm_type: "N",
+        osm_key: "amenity",
+        osm_value: "college",
+        state: "Delhi",
+      },
+    });
+    return Response.json({ features });
+  };
+  try {
+    const response = await app.request(
+      "/api/stations/places?q=" +
+        encodeURIComponent("Maharaja Agrasen Polytechnic College"),
+      {},
+      env,
+    );
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.data.length, 15);
+    assert.equal(
+      body.data[0].name,
+      "Maharaja Agrasen Polytechnic College",
     );
   } finally {
     globalThis.fetch = original;

@@ -10,11 +10,16 @@ import { tripResult } from "./fixtures/saferoute";
 
 const now = Date.now();
 const fix = { lat: 22, lon: 73.3, accuracy: 10, timestamp: now, heading: null };
-test("Only recent accurate GPS may update tracking or trigger a charger alert", () => {
+test("Fresh GPS within 500 m accuracy can update tracking or trigger a charger alert", () => {
   assert.equal(usableFix(fix, now), true);
+  assert.equal(usableFix({ ...fix, accuracy: 500 }, now), true);
+  assert.equal(
+    nearbyAlert({ ...fix, accuracy: 500 }, { lat: 22, lon: 73.3 }, 1000, now),
+    true,
+  );
   for (const invalid of [
-    { ...fix, accuracy: 500 },
-    { ...fix, timestamp: now - 16000 },
+    { ...fix, accuracy: 501 },
+    { ...fix, timestamp: now - 31000 },
     { ...fix, timestamp: now + 6000 },
     { ...fix, lat: NaN },
     { ...fix, lon: 200 },
@@ -59,7 +64,7 @@ test("Each selected stop alerts once; imprecise fixes do not consume its alert",
   const seen = new Set<string>(),
     point = { lat: 22, lon: 73.3 };
   assert.equal(
-    claimStopAlert(seen, "stop", { ...fix, accuracy: 500 }, point, 1000, now),
+    claimStopAlert(seen, "stop", { ...fix, accuracy: 501 }, point, 1000, now),
     false,
   );
   assert.equal(seen.has("stop"), false);

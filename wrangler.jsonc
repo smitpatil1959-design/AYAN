@@ -21,9 +21,11 @@
       "name": "ayan-api-production",
       "vars": {
         "APP_ENV": "production",
-        "ALLOWED_ORIGINS": "",
+        "ALLOWED_ORIGINS": "https://ayan-khaki.vercel.app",
         "STATION_SYNC_ENABLED": "false",
         "VDYUT_FEED_ENABLED": "true",
+        "ORS_USE_AUTHORIZED": "true",
+        "ORS_BASE_URL": "https://api.heigit.org/openrouteservice",
       },
       "ratelimits": [
         {

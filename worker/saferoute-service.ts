@@ -129,7 +129,7 @@ export async function planJourney(
     fail(
       400,
       "ROAD_ROUTE_NOT_FOUND",
-      "No road route was returned for these endpoints and restrictions. No straight-line substitute is used.",
+      "No road route was returned between these places. For a broad region such as Jammu and Kashmir, choose a specific city such as Jammu or Srinagar. If you already chose a city, review optional route restrictions. No straight-line substitute is used.",
     );
   const shortest = await provider.road(
     0,

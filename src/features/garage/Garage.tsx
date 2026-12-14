@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, CarFront, Check, Plus, X, Compass, Route } from "lucide-react";
+import {
+  ArrowUpRight,
+  CarFront,
+  Check,
+  ChevronDown,
+  Plus,
+  X,
+  Compass,
+  Route,
+} from "lucide-react";
 import { useGarage, useGarageAction, useActiveVehicle } from "./data";
 import { VehicleImage } from "../../components/VehicleImage";
 import type { GarageVehicle } from "../../../shared/ev/contracts";
@@ -57,35 +66,49 @@ export function ActiveVehicleSelector() {
   const action = useGarageAction();
   if (!garage.data?.vehicles.length) return null;
   return (
-    <div className="uf-active-selector">
-      {active.vehicle && (
-        <VehicleImage vehicle={active.vehicle} size="small" decorative />
-      )}
-      <label>
-        Active EV
-        <select
-          aria-label="Active EV"
-          value={garage.data.active_vehicle_id ?? ""}
-          disabled={action.isPending}
-          onChange={(e) =>
-            action.mutate({ id: e.target.value, action: "active" })
-          }
-        >
-          <option value="" disabled>
-            Select your EV
-          </option>
-          {active.vehicle &&
-            !garage.data.vehicles.some((v) => v.id === active.vehicle!.id) && (
-              <option value={active.vehicle.id}>{title(active.vehicle)}</option>
-            )}
-          {garage.data.vehicles.map((v) => (
-            <option key={v.id} value={v.id}>
-              {title(v)}
+    <div className="uf-active-selector" aria-busy={action.isPending}>
+      <span className="uf-active-selector__visual" aria-hidden="true">
+        {active.vehicle ? (
+          <VehicleImage vehicle={active.vehicle} size="small" decorative />
+        ) : (
+          <CarFront size={24} strokeWidth={1.7} />
+        )}
+      </span>
+      <label className="uf-active-selector__label">
+        <span className="uf-active-selector__eyebrow">
+          <span className="uf-active-selector__status" />
+          YOUR ACTIVE EV
+        </span>
+        <span className="uf-active-selector__field">
+          <select
+            aria-label="Active EV"
+            value={garage.data.active_vehicle_id ?? ""}
+            disabled={action.isPending}
+            onChange={(e) =>
+              action.mutate({ id: e.target.value, action: "active" })
+            }
+          >
+            <option value="" disabled>
+              Select your EV
             </option>
-          ))}
-        </select>
+            {active.vehicle &&
+              !garage.data.vehicles.some((v) => v.id === active.vehicle!.id) && (
+                <option value={active.vehicle.id}>{title(active.vehicle)}</option>
+              )}
+            {garage.data.vehicles.map((v) => (
+              <option key={v.id} value={v.id}>
+                {title(v)}
+              </option>
+            ))}
+          </select>
+          <ChevronDown size={16} aria-hidden="true" />
+        </span>
       </label>
-      {action.error && <span role="alert">{action.error.message}</span>}
+      {action.error && (
+        <span className="uf-active-selector__error" role="alert">
+          {action.error.message}
+        </span>
+      )}
     </div>
   );
 }
