@@ -38,20 +38,22 @@ function turnDistance(metres: number) {
 
 function turnRotation(type: number) {
   return (
-    {
-      0: -90,
-      1: 90,
-      2: -135,
-      3: 135,
-      4: -45,
-      5: 45,
-      7: 90,
-      8: 90,
-      9: 180,
-      12: -25,
-      13: 25,
-    } as Record<number, number>
-  )[type] ?? 0;
+    (
+      {
+        0: -90,
+        1: 90,
+        2: -135,
+        3: 135,
+        4: -45,
+        5: 45,
+        7: 90,
+        8: 90,
+        9: 180,
+        12: -25,
+        13: 25,
+      } as Record<number, number>
+    )[type] ?? 0
+  );
 }
 
 export default function ActiveJourney({
@@ -258,7 +260,7 @@ export default function ActiveJourney({
       Math.max(0.15, ((fix?.accuracy ?? 0) / 1000) * 2);
   const hasRouteInstructions = plan.legs.some((leg) => leg.steps?.length);
   const nextInstruction =
-    valid && progress && !offRoute
+    valid && progress
       ? nextJourneyInstruction(plan, progress.distanceAlongRouteM)
       : null;
   const sites = useMemo(() => {
@@ -442,7 +444,8 @@ export default function ActiveJourney({
     );
   }
   function toggleAlert(siteId: string) {
-    const current = alertMode === "all" ? orderedSites.map((site) => site.id) : customAlerts;
+    const current =
+      alertMode === "all" ? orderedSites.map((site) => site.id) : customAlerts;
     const selectedNow = alertIdSet.has(siteId);
     setAlertMode("custom");
     setCustomAlerts(
@@ -482,12 +485,16 @@ export default function ActiveJourney({
             <span className="aj-guidance-icon" aria-hidden="true">
               <Navigation
                 size={25}
-                style={{ transform: `rotate(${turnRotation(nextInstruction.type)}deg)` }}
+                style={{
+                  transform: `rotate(${turnRotation(nextInstruction.type)}deg)`,
+                }}
               />
             </span>
             <span className="aj-guidance-copy">
               <small>
-                {turnDistance(nextInstruction.distance_to_m)} · NEXT DIRECTION
+                {offRoute
+                  ? `AFTER REJOINING · ${turnDistance(nextInstruction.distance_to_m)}`
+                  : `${turnDistance(nextInstruction.distance_to_m)} · NEXT DIRECTION`}
               </small>
               <strong>{nextInstruction.instruction}</strong>
               {nextInstruction.name && nextInstruction.name !== "-" && (
@@ -496,23 +503,23 @@ export default function ActiveJourney({
             </span>
           </div>
         )}
-        {valid &&
-          !offRoute &&
-          !arrived &&
-          hasRouteInstructions &&
-          !nextInstruction && (
-            <div className="aj-guidance" aria-live="off">
-              <span className="aj-guidance-icon" aria-hidden="true">
-                <Navigation size={25} />
-              </span>
-              <span className="aj-guidance-copy">
-                <small>ROUTE GUIDANCE</small>
-                <strong>Continue to your destination</strong>
-                {progress && <span>{km(progress.remainingM)} remaining</span>}
-              </span>
-            </div>
-          )}
-        {valid && !offRoute && !arrived && !hasRouteInstructions && (
+        {valid && !arrived && hasRouteInstructions && !nextInstruction && (
+          <div className="aj-guidance" aria-live="off">
+            <span className="aj-guidance-icon" aria-hidden="true">
+              <Navigation size={25} />
+            </span>
+            <span className="aj-guidance-copy">
+              <small>ROUTE GUIDANCE</small>
+              <strong>
+                {offRoute
+                  ? "Rejoin the planned route for turn guidance"
+                  : "Continue to your destination"}
+              </strong>
+              {progress && <span>{km(progress.remainingM)} remaining</span>}
+            </span>
+          </div>
+        )}
+        {valid && !arrived && !hasRouteInstructions && (
           <p className="aj-guidance-unavailable" role="status">
             Turn instructions are not available in this saved route. Recalculate
             the route to load live guidance.
@@ -534,8 +541,8 @@ export default function ActiveJourney({
         )}
         {offRoute && (
           <p>
-            You appear away from the planned route. Stop safely and replan;
-            automatic rerouting is not active.
+            You appear away from the planned route. Turn guidance is for the
+            planned route after rejoining; automatic rerouting is not active.
           </p>
         )}
         {notice && (
@@ -561,13 +568,13 @@ export default function ActiveJourney({
                   ? "Paused"
                   : charging
                     ? "At charger"
-                      : !progress
-                        ? "Waiting for GPS"
-                        : !progress.snappedPosition
-                          ? "Route unavailable"
-                          : offRoute
-                            ? "Off route"
-                            : km(progress.remainingM)}
+                    : !progress
+                      ? "Waiting for GPS"
+                      : !progress.snappedPosition
+                        ? "Route unavailable"
+                        : offRoute
+                          ? "Off route"
+                          : km(progress.remainingM)}
             </strong>
           </div>
           <div>
@@ -592,10 +599,15 @@ export default function ActiveJourney({
               <small>NEXT CHARGER REMINDER</small>
               <strong>{nextAlert.name}</strong>
               <span>
-                The route passes about {nextAlert.corridor_distance_km.toFixed(1)} km from this listing. Confirm the detour, EV compatibility and live availability before stopping.
+                The route passes about{" "}
+                {nextAlert.corridor_distance_km.toFixed(1)} km from this
+                listing. Confirm the detour, EV compatibility and live
+                availability before stopping.
               </span>
               {planStopIds.has(nextAlert.id) && (
-                <small className="aj-plan-badge">Included in the battery plan</small>
+                <small className="aj-plan-badge">
+                  Included in the battery plan
+                </small>
               )}
             </div>
             <button onClick={() => onStation(nextAlert.id)}>Details</button>
@@ -616,7 +628,8 @@ export default function ActiveJourney({
           <>
             <details className="aj-reminders">
               <summary>
-                Edit charger reminders · {alertSites.length} of {orderedSites.length} selected
+                Edit charger reminders · {alertSites.length} of{" "}
+                {orderedSites.length} selected
               </summary>
               <div className="aj-reminder-actions">
                 <button type="button" onClick={() => setAlertMode("all")}>
@@ -642,11 +655,11 @@ export default function ActiveJourney({
                 </button>
               </div>
               <p className="aj-reminder-help">
-                All includes sourced listings within the route corridor
-                (up to 20 km from the road line). Reminders trigger near a
-                selected site. These choices change reminders only; the
-                battery plan stays separate. Confirm access, EV compatibility
-                and live availability before leaving the route.
+                All includes sourced listings within the route corridor (up to
+                20 km from the road line). Reminders trigger near a selected
+                site. These choices change reminders only; the battery plan
+                stays separate. Confirm access, EV compatibility and live
+                availability before leaving the route.
               </p>
               {locationsLimited && (
                 <p className="aj-reminder-help" role="status">
@@ -724,10 +737,7 @@ export default function ActiveJourney({
                 {paused ? <Play size={15} /> : <Pause size={15} />}
                 {paused ? "Resume" : "Pause"}
               </button>
-              <button
-                disabled={!valid}
-                onClick={onRecenter}
-              >
+              <button disabled={!valid} onClick={onRecenter}>
                 <LocateFixed size={15} />
                 Recenter
               </button>

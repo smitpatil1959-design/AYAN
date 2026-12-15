@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Check, LoaderCircle, MapPin, Search } from "lucide-react";
+import { Check, LocateFixed, LoaderCircle, MapPin, Search } from "lucide-react";
 import type { JourneyPoint } from "../../../shared/saferoute";
 import { api } from "../../lib/api";
 import { schedulePlaceSuggestions } from "./placeSuggestions";
@@ -22,6 +22,8 @@ export function LocationField({
   const [dismissed, setDismissed] = useState(false);
   const [active, setActive] = useState(-1);
   const [attempt, setAttempt] = useState(0);
+  const [locating, setLocating] = useState(false);
+  const [locationMessage, setLocationMessage] = useState("");
   const [state, setState] = useState<SuggestionState>({
     query: "",
     status: "idle",
@@ -58,16 +60,52 @@ export function LocationField({
         : state.status === "error"
           ? state.error
           : state.status === "success" && !places.length
-            ? "No matches yet. Try the full city name or add a state."
+            ? "No matches yet. Try a school, society, neighbourhood, landmark, street address, or nearby town."
             : places.length
               ? `${places.length} suggestions. Press Enter to choose the best match, or select a place below.`
               : "";
 
   function choose(place: JourneyPoint) {
     onChange(place);
+    setLocationMessage("");
     setDismissed(true);
     setActive(-1);
     input.current?.focus();
+  }
+  function useCurrentLocation() {
+    if (!navigator.geolocation) {
+      setLocationMessage("Location is not available in this browser.");
+      return;
+    }
+    setLocating(true);
+    setLocationMessage("Requesting a precise GPS position…");
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        const accuracy = Math.max(0, Math.round(coords.accuracy));
+        choose({
+          label: `Current location · ${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}`,
+          lat: coords.latitude,
+          lon: coords.longitude,
+        });
+        setLocationMessage(
+          accuracy > 500
+            ? `Location set, accuracy about ±${accuracy} m. Try again in an open area for a closer fix.`
+            : `Current location set · estimated accuracy ±${accuracy} m.`,
+        );
+        setLocating(false);
+      },
+      (error) => {
+        setLocationMessage(
+          error.code === error.PERMISSION_DENIED
+            ? "Allow location access for AYAN in your browser, then try again."
+            : error.code === error.TIMEOUT
+              ? "GPS took too long. Move to an open area and try again."
+              : "Your current position is unavailable. Check device location and try again.",
+        );
+        setLocating(false);
+      },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 },
+    );
   }
   useEffect(() => {
     if (active >= 0)
@@ -112,6 +150,7 @@ export function LocationField({
           onChange={(e) => {
             setDismissed(false);
             setActive(-1);
+            setLocationMessage("");
             onChange({ label: e.target.value, lat: NaN, lon: NaN });
           }}
           onKeyDown={(e) => {
@@ -137,8 +176,8 @@ export function LocationField({
           }}
           placeholder={
             title === "Start"
-              ? "Where are you starting?"
-              : "Where are you going?"
+              ? "Society, school, area or address"
+              : "City, landmark, society or address"
           }
           maxLength={180}
         />
@@ -153,6 +192,25 @@ export function LocationField({
           <Check className="sr-place-check" size={17} aria-hidden="true" />
         )}
       </div>
+      {title === "Start" && (
+        <button
+          type="button"
+          className="sr-place-current"
+          onClick={useCurrentLocation}
+          disabled={locating}
+        >
+          {locating ? (
+            <LoaderCircle size={15} aria-hidden="true" />
+          ) : (
+            <LocateFixed size={15} aria-hidden="true" />
+          )}
+          {locating ? "Finding current location…" : "Use current location"}
+        </button>
+      )}
+      <small className="sr-place-help">
+        Search societies, schools, localities and addresses. Place coverage
+        varies by area.
+      </small>
       {places.length > 0 && (
         <ul
           className="sr-location-options"
@@ -203,7 +261,7 @@ export function LocationField({
         role="status"
         aria-live="polite"
       >
-        {status}
+        {locationMessage || status}
         {show &&
           current &&
           state.status === "error" &&

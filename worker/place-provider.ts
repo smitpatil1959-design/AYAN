@@ -24,11 +24,15 @@ const point = z.object({
     state: z.string().optional(),
     county: z.string().optional(),
     district: z.string().optional(),
+    suburb: z.string().max(180).optional(),
+    neighbourhood: z.string().max(180).optional(),
+    quarter: z.string().max(180).optional(),
+    locality: z.string().max(180).optional(),
     osm_key: z.string().optional(),
     osm_value: z.string().optional(),
   }),
 });
-/** India-only city/address search, shared by explicit searches and debounced trip suggestions. */
+/** India-only place search, shared by explicit searches and debounced trip suggestions. */
 export async function indianPlaces(
   env: Env["Bindings"],
   query: string,
@@ -55,7 +59,7 @@ export async function indianPlaces(
     const hash = [...new Uint8Array(digest)]
       .map((b) => b.toString(16).padStart(2, "0"))
       .join("");
-    const request = new Request("https://ayan-city-cache.invalid/v4/" + hash);
+    const request = new Request("https://ayan-city-cache.invalid/v5/" + hash);
     const shared = typeof caches !== "undefined" ? caches.default : undefined;
     try {
       const stored = await shared?.match(request);
@@ -103,7 +107,7 @@ export async function indianPlaces(
     const url = new URL(base.toString().replace(/\/$/, "") + "/api/");
     url.search = new URLSearchParams({
       q: query,
-      limit: "20",
+      limit: "40",
       lang: "en",
       bbox: "68,6,98,38",
       countrycode: "IN",
@@ -144,7 +148,7 @@ export async function indianPlaces(
         offset += chunk.length;
       }
       const parsed = z
-        .object({ features: z.array(z.unknown()).max(20) })
+        .object({ features: z.array(z.unknown()).max(40) })
         .parse(JSON.parse(new TextDecoder().decode(bytes)));
       const places = parsed.features.flatMap((feature) => {
         const result = point.safeParse(feature);
@@ -155,9 +159,8 @@ export async function indianPlaces(
           return [];
         const { geometry, properties: p } = result.data;
         // Administrative polygons resolve to centroids, which are often far
-        // from a drivable road (a state centroid is especially unsuitable for
-        // a trip endpoint). Keep place search focused on selectable cities,
-        // towns, addresses and facilities instead.
+        // from a drivable road. Keep neighbourhoods and named facilities while
+        // excluding state, district and other broad administrative regions.
         if (
           p.osm_key === "boundary" ||
           (p.osm_key === "place" &&
@@ -168,9 +171,7 @@ export async function indianPlaces(
               "county",
               "region",
               "city_district",
-            ].includes(
-              p.osm_value ?? "",
-            ))
+            ].includes(p.osm_value ?? ""))
         )
           return [];
         const street = [p.housenumber, p.street].filter(Boolean).join(" ");
@@ -179,6 +180,10 @@ export async function indianPlaces(
         const parts = [
           name,
           street,
+          p.neighbourhood,
+          p.quarter,
+          p.suburb,
+          p.locality,
           p.city,
           p.district,
           p.county,
@@ -213,13 +218,27 @@ export async function indianPlaces(
             },
             rank:
               (normalizePlaceText(name) === normalizePlaceText(query)
-                ? 0
-                : 10) +
-              (["city", "town", "village", "hamlet", "suburb"].includes(
-                p.osm_value ?? "",
-              )
-                ? 0
-                : 2),
+                ? -3
+                : 0) +
+              (p.osm_key === "place" &&
+              [
+                "neighbourhood",
+                "neighborhood",
+                "quarter",
+                "suburb",
+                "hamlet",
+                "village",
+                "isolated_dwelling",
+              ].includes(p.osm_value ?? "")
+                ? -4
+                : ["amenity", "shop", "tourism", "leisure", "office"].includes(
+                      p.osm_key ?? "",
+                    )
+                  ? -2
+                  : p.osm_key === "place" &&
+                      ["city", "town"].includes(p.osm_value ?? "")
+                    ? 3
+                    : 0),
           },
         ];
       });

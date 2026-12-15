@@ -18,11 +18,7 @@ const corridorPins = [
     longitude: 73.8,
   },
 ];
-async function setup(
-  page: Page,
-  configured = true,
-  withTurnGuidance = false,
-) {
+async function setup(page: Page, configured = true, withTurnGuidance = false) {
   await page.addInitScript(
     ({ uid }) => {
       const exp = Math.floor(Date.now() / 1000) + 3600;
@@ -342,10 +338,7 @@ test("SafeRoute hides stale predictions, reports insufficient battery and does n
     "0",
   );
   await expect(page.getByText(/Inputs or selected EV changed/)).toBeVisible();
-  await expect(page.locator(".tp-feedback")).toHaveCSS(
-    "overflow-y",
-    "visible",
-  );
+  await expect(page.locator(".tp-feedback")).toHaveCSS("overflow-y", "visible");
   expect(
     await page.evaluate(() =>
       Array.from(document.querySelectorAll<HTMLElement>("*"))
@@ -535,6 +528,38 @@ test("SafeRoute handles missing place results and network failures without choos
       .getByRole("group", { name: "Start", exact: true })
       .locator(".sr-location-selected"),
   ).toHaveCount(0);
+});
+
+test("SafeRoute can use a precise device location as the journey start", async ({
+  page,
+}) => {
+  await setup(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: {
+        getCurrentPosition(success: PositionCallback) {
+          success({
+            coords: {
+              latitude: 22.3072,
+              longitude: 73.1812,
+              accuracy: 8,
+            },
+            timestamp: Date.now(),
+          } as GeolocationPosition);
+        },
+      },
+    });
+  });
+  await page.goto("/app/journeys", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Use current location" }).click();
+  const start = page.getByRole("combobox", { name: "Start place name" });
+  await expect(start).toHaveValue("Current location · 22.30720, 73.18120");
+  await expect(
+    page
+      .getByRole("group", { name: "Start", exact: true })
+      .locator(".sr-place-status"),
+  ).toContainText("estimated accuracy ±8 m");
 });
 
 test("SafeRoute tablet layout keeps map and controls within the viewport", async ({
@@ -799,8 +824,12 @@ test("Planning keeps charger results in one scroll area and preserves entered pl
     ),
   ).toEqual(["tp-panel-scroll"]);
   const panelScroll = page.locator(".tp-panel-scroll");
-  await panelScroll.evaluate((element) => element.scrollTo(0, element.scrollHeight));
-  expect(await panelScroll.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  await panelScroll.evaluate((element) =>
+    element.scrollTo(0, element.scrollHeight),
+  );
+  expect(
+    await panelScroll.evaluate((element) => element.scrollTop),
+  ).toBeGreaterThan(0);
   await page.getByRole("tab", { name: "Trip plan", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Trip details", exact: true }),
@@ -961,12 +990,23 @@ test("Active journey follows GPS, alerts once, pauses and clears tracking on exi
   await page.getByRole("button", { name: "Route overview" }).click();
   await page.evaluate(() => (window as any).__ayanGps.emit());
   await expect(page.locator(".aj-guidance")).toContainText("TEST ROAD");
+  await page.getByRole("button", { name: "Maximize live map" }).click();
+  await expect(
+    page.getByRole("button", { name: "Minimize live map" }),
+  ).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("button", { name: "Minimize live map" }).click();
+  await expect(
+    page.getByRole("button", { name: "Maximize live map" }),
+  ).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator(".aj-vehicle-marker")).toBeVisible();
   await expect(page.locator(".sr-map[data-route-ready=true]")).toBeVisible();
   expect(
     Number(await page.locator(".sr-map").getAttribute("data-road-segments")),
   ).toBeGreaterThan(0);
-  const remainingRoad = page.locator(".aj-metrics > div").first().locator("strong");
+  const remainingRoad = page
+    .locator(".aj-metrics > div")
+    .first()
+    .locator("strong");
   const initialRemainingRoad = await remainingRoad.textContent();
   await page.evaluate(() => (window as any).__ayanGps.emit(22, 73.1));
   await expect(remainingRoad).not.toHaveText(initialRemainingRoad ?? "");
@@ -981,7 +1021,9 @@ test("Active journey follows GPS, alerts once, pauses and clears tracking on exi
   await expect(page.locator(".aj-status")).toContainText(
     "You appear away from the planned route",
   );
-  await expect(page.locator(".aj-guidance")).toHaveCount(0);
+  await expect(page.locator(".aj-guidance")).toContainText(
+    "Rejoin the planned route",
+  );
   await page.evaluate(() => (window as any).__ayanGps.emit(22, 73.3));
   await expect(page.locator(".aj-guidance")).toContainText("TEST ROAD");
   await page.getByRole("button", { name: "Dismiss journey alert" }).click();

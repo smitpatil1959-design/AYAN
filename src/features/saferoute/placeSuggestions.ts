@@ -1,7 +1,7 @@
 import { pointSchema } from "../../../shared/saferoute";
 import type { JourneyPoint } from "../../../shared/saferoute";
 
-const suggestionsSchema = pointSchema.array().max(20);
+const suggestionsSchema = pointSchema.array().max(40);
 
 export type SuggestionState = {
   query: string;

@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
-import { Map as MapIcon, Navigation, PlugZap } from "lucide-react";
+import {
+  Map as MapIcon,
+  Maximize2,
+  Minimize2,
+  Navigation,
+  PlugZap,
+} from "lucide-react";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type {
@@ -26,7 +32,7 @@ function gpsBearing(from: JourneyFix, to: JourneyFix) {
   const x =
     Math.cos(lat1) * Math.sin(lat2) -
     Math.sin(lat1) * Math.cos(lat2) * Math.cos(deltaLon);
-  return (((Math.atan2(y, x) * 180) / Math.PI) + 360) % 360;
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
 }
 
 export default function RouteMap({
@@ -141,9 +147,10 @@ export default function RouteMap({
   const [error, setError] = useState(""),
     [ready, setReady] = useState(false),
     [attempt, setAttempt] = useState(0);
-  const [cameraMode, setCameraMode] = useState<"overview" | "follow" | "manual">(
-    "overview",
-  );
+  const [cameraMode, setCameraMode] = useState<
+    "overview" | "follow" | "manual"
+  >("overview");
+  const [mapExpanded, setMapExpanded] = useState(false);
   const cameraModeRef = useRef(cameraMode);
   cameraModeRef.current = cameraMode;
   const lastPosition = useRef<JourneyFix | null>(null);
@@ -177,7 +184,12 @@ export default function RouteMap({
         (feature) => feature.geometry.coordinates as [number, number],
       ),
       ...(latestPosition.current
-        ? [[latestPosition.current.lon, latestPosition.current.lat] as [number, number]]
+        ? [
+            [latestPosition.current.lon, latestPosition.current.lat] as [
+              number,
+              number,
+            ],
+          ]
         : []),
     ];
     if (!points.length)
@@ -260,6 +272,34 @@ export default function RouteMap({
     map.setBearing(0);
     map.setPitch(0);
     fit();
+  }
+  async function toggleMapSize() {
+    const workspace =
+      container.current?.closest<HTMLElement>(".sr-trip-explorer");
+    if (!workspace) return;
+    if (workspace.dataset.mapExpanded === "true") {
+      delete workspace.dataset.mapExpanded;
+      setMapExpanded(false);
+      requestAnimationFrame(() => instance.current?.resize());
+      return;
+    }
+    if (document.fullscreenElement === workspace) {
+      await document.exitFullscreen();
+      return;
+    }
+    const useNativeFullscreen =
+      !window.matchMedia("(max-width: 600px)").matches;
+    if (useNativeFullscreen && workspace.requestFullscreen) {
+      try {
+        await workspace.requestFullscreen();
+        return;
+      } catch {
+        // Embedded previews can block the Fullscreen API.
+      }
+    }
+    workspace.dataset.mapExpanded = "true";
+    setMapExpanded(true);
+    requestAnimationFrame(() => instance.current?.resize());
   }
   useEffect(() => {
     if (!container.current) return;
@@ -544,6 +584,20 @@ export default function RouteMap({
     update();
   }, [data.key]);
   useEffect(() => {
+    const syncMapSize = () => {
+      const workspace =
+        container.current?.closest<HTMLElement>(".sr-trip-explorer");
+      setMapExpanded(
+        !!workspace &&
+          (document.fullscreenElement === workspace ||
+            workspace.dataset.mapExpanded === "true"),
+      );
+      requestAnimationFrame(() => instance.current?.resize());
+    };
+    document.addEventListener("fullscreenchange", syncMapSize);
+    return () => document.removeEventListener("fullscreenchange", syncMapSize);
+  }, []);
+  useEffect(() => {
     instance.current?.resize();
     fit();
   }, [fitVersion, layout]);
@@ -603,7 +657,8 @@ export default function RouteMap({
       course.current = null;
       return;
     }
-    const hasNewFix = lastPosition.current?.timestamp !== userPosition.timestamp;
+    const hasNewFix =
+      lastPosition.current?.timestamp !== userPosition.timestamp;
     if (hasNewFix) {
       if (
         typeof userPosition.heading === "number" &&
@@ -621,8 +676,7 @@ export default function RouteMap({
     const matched = plan ? journeyProgress(plan, userPosition) : null;
     const snapLimitKm = Math.max(0.15, (userPosition.accuracy / 1000) * 2);
     const mapPosition =
-      matched?.snappedPosition &&
-      matched.distanceFromRoadKm <= snapLimitKm
+      matched?.snappedPosition && matched.distanceFromRoadKm <= snapLimitKm
         ? matched.snappedPosition
         : { lat: userPosition.lat, lon: userPosition.lon };
     latestMapPosition.current = mapPosition;
@@ -636,7 +690,10 @@ export default function RouteMap({
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.setAttribute("viewBox", "0 0 32 32");
       svg.setAttribute("aria-hidden", "true");
-      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      const path = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "path",
+      );
       path.setAttribute("d", "M16 2 29 29 16 22 3 29 16 2Z");
       path.setAttribute("fill", "currentColor");
       path.setAttribute("stroke", "#fffdf7");
@@ -656,9 +713,9 @@ export default function RouteMap({
       const previousTarget = lastMarkerTarget.current;
       const changed =
         !previousTarget ||
-        map.project([previousTarget.lon, previousTarget.lat]).dist(
-          map.project(target),
-        ) > 1;
+        map
+          .project([previousTarget.lon, previousTarget.lat])
+          .dist(map.project(target)) > 1;
       if (changed && (hasNewFix || previousTarget)) {
         if (movementFrame.current !== null)
           cancelAnimationFrame(movementFrame.current);
@@ -693,8 +750,7 @@ export default function RouteMap({
         cameraMode === "follow" ? 0 : (course.current ?? 0) - map.getBearing();
       arrow.style.transform = `rotate(${bearing}deg)`;
     }
-    if (activeJourney && cameraMode === "follow")
-      focusVehicle(ready ? 600 : 0);
+    if (activeJourney && cameraMode === "follow") focusVehicle(ready ? 600 : 0);
   }, [userPosition, ready, activeJourney, cameraMode, plan]);
   useEffect(() => {
     if (recenterVersion > 0 && activeJourney) {
@@ -732,7 +788,11 @@ export default function RouteMap({
         </div>
       )}
       {activeJourney && (
-        <div className="aj-map-tools" role="group" aria-label="Journey map view">
+        <div
+          className="aj-map-tools"
+          role="group"
+          aria-label="Journey map view"
+        >
           <span className="aj-map-count" aria-live="polite">
             <PlugZap size={15} aria-hidden="true" />
             <strong>{chargers.length}</strong>
@@ -745,6 +805,7 @@ export default function RouteMap({
           <button
             type="button"
             aria-pressed={cameraMode === "overview"}
+            aria-label="Route overview"
             onClick={showRouteOverview}
             title="Show the full route and its charger locations"
           >
@@ -754,6 +815,7 @@ export default function RouteMap({
           <button
             type="button"
             aria-pressed={cameraMode === "follow"}
+            aria-label="Follow vehicle"
             onClick={() => {
               setCameraMode("follow");
               focusVehicle();
@@ -762,6 +824,20 @@ export default function RouteMap({
           >
             <Navigation size={15} aria-hidden="true" />
             <span>Follow vehicle</span>
+          </button>
+          <button
+            type="button"
+            aria-label={mapExpanded ? "Minimize live map" : "Maximize live map"}
+            aria-expanded={mapExpanded}
+            onClick={toggleMapSize}
+            title={mapExpanded ? "Minimize live map" : "Maximize live map"}
+          >
+            {mapExpanded ? (
+              <Minimize2 size={15} aria-hidden="true" />
+            ) : (
+              <Maximize2 size={15} aria-hidden="true" />
+            )}
+            <span>{mapExpanded ? "Minimize map" : "Maximize map"}</span>
           </button>
         </div>
       )}
