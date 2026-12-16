@@ -1,4 +1,10 @@
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  BusFront,
+  Compass,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import "./LandingFooter.css";
 
@@ -19,23 +25,60 @@ export function LandingFooter() {
         aria-labelledby="ayan-footer-title"
       >
         <div className="ayan-footer__inner">
-          <div className="ayan-footer__grid">
-            <div className="ayan-footer__intro">
+          <div className="ayan-footer__editorial">
+            <aside className="ayan-footer__aside" aria-label="The AYAN way">
               <span className="ayan-footer__eyebrow">
-                <span aria-hidden="true" />A little charge. A lot of
-                possibility.
+                <span aria-hidden="true" /> THE AYAN WAY
               </span>
+              <Compass
+                className="ayan-footer__compass"
+                size={58}
+                strokeWidth={1.2}
+                aria-hidden="true"
+              />
+              <span className="ayan-footer__aside-note">
+                LESS FRICTION.
+                <br />
+                MORE FREEDOM.
+              </span>
+            </aside>
+
+            <div className="ayan-footer__story">
               <h2 id="ayan-footer-title">
                 Every journey,
                 <br />
                 <span>simplified.</span>
               </h2>
-              <p>
-                Independent EV charging and trip planning for India. A clearer
-                way to charge. A better way to get there.
-              </p>
+              <div className="ayan-footer__message">
+                <p>
+                  Independent EV charging and trip planning for India. A clearer
+                  way to charge. A better way to get there.
+                </p>
+                <Link
+                  className="ayan-footer__primary-action"
+                  to="/discover"
+                  aria-label="Find a charger"
+                >
+                  <ArrowUpRight size={24} aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="ayan-footer__principles" aria-label="AYAN principles">
+                <span>
+                  <MapPin size={15} aria-hidden="true" /> India first.
+                </span>
+                <span>
+                  <BusFront size={16} aria-hidden="true" /> Every EV in the
+                  vision.
+                </span>
+                <span>
+                  <ShieldCheck size={15} aria-hidden="true" /> Clarity at the
+                  core.
+                </span>
+              </div>
             </div>
+          </div>
 
+          <div className="ayan-footer__resources">
             <nav className="ayan-footer__product" aria-label="AYAN product">
               <h3>Product</h3>
               <ul>
@@ -43,7 +86,7 @@ export function LandingFooter() {
                   <li key={to}>
                     <Link to={to}>
                       {label}
-                      <ArrowUpRight size={13} aria-hidden="true" />
+                      <ArrowUpRight size={14} aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -54,7 +97,7 @@ export function LandingFooter() {
               className="ayan-footer__data"
               aria-labelledby="ayan-footer-data-title"
             >
-              <h3 id="ayan-footer-data-title">Data</h3>
+              <h3 id="ayan-footer-data-title">Data &amp; maps</h3>
               <p>
                 Station information from{" "}
                 <a
@@ -92,38 +135,12 @@ export function LandingFooter() {
             </section>
           </div>
 
-          <div className="ayan-footer__signature">
-            <div className="ayan-footer__wordmark" aria-hidden="true">
-              AYAN<span>↗</span>
-            </div>
-            <div className="ayan-footer__journey-line" aria-hidden="true">
-              <span />
-              <i />
-              <span />
-            </div>
-            <Link
-              className="ayan-footer__charge-link"
-              to="/discover"
-              aria-label="Find a charger"
-            >
-              <span>Find a charger</span>
-              <span className="ayan-footer__charge-arrow" aria-hidden="true">
-                <ArrowUpRight size={18} />
-              </span>
-            </Link>
-          </div>
-
           <div className="ayan-footer__bottom">
-            <div className="ayan-footer__legal">
-              <span>
-                © {new Date().getFullYear()} AYAN. Built for the journey.
-              </span>
-              <span className="ayan-footer__status">
-                <i aria-hidden="true" />
-                Independent EV platform for India
-              </span>
-            </div>
-            <a href="#home">
+            <a className="ayan-footer__wordmark" href="#home" aria-label="AYAN home">
+              AYAN<span aria-hidden="true">↗</span>
+            </a>
+            <span>© {new Date().getFullYear()} AYAN. Built for the journey.</span>
+            <a className="ayan-footer__back-top" href="#home">
               Back to the top <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
