@@ -1224,6 +1224,162 @@
   font-size: 11px;
   font-weight: 650;
 }
+.workspace.ws-redesign .tc-studio .tcs-station-information {
+  margin-top: 17px;
+  border: 1px solid #e3ddcd;
+  border-radius: 13px;
+  background: #faf7ed;
+  overflow: hidden;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-information > summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px 10px;
+  padding: 13px 14px;
+  cursor: pointer;
+  list-style: none;
+  color: #41483a;
+  font-size: 12px;
+  font-weight: 650;
+}
+.workspace.ws-redesign
+  .tc-studio
+  .tcs-station-information
+  > summary::-webkit-details-marker {
+  display: none;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-information > summary small {
+  grid-column: 1;
+  color: #898d7b;
+  font-size: 10px;
+  font-weight: 450;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-information > summary svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: #788263;
+  transition: transform 160ms ease;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-information[open] > summary svg {
+  transform: rotate(45deg);
+}
+.workspace.ws-redesign .tc-studio .tcs-station-information-body {
+  padding: 0 14px 15px;
+  color: #656b5d;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 11px 0;
+  border-top: 1px solid #e6e0d1;
+  color: #555d4b;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-address svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #899176;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-address a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  color: #667353;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 16px;
+  margin: 0;
+  padding: 13px 0;
+  border-block: 1px solid #e6e0d1;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-facts > div {
+  min-width: 0;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-facts dt {
+  color: #919581;
+  font-size: 9px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-facts dd {
+  margin: 2px 0 0;
+  color: #454b3f;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-info-section {
+  padding-top: 13px;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-info-section h4 {
+  margin: 0 0 7px;
+  color: #454b3f;
+  font-size: 11px;
+  font-weight: 650;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-info-section p {
+  margin: 5px 0;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-info-section ul {
+  display: grid;
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-info-section li {
+  display: grid;
+  gap: 2px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #fffdf7;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-info-section li strong {
+  color: #4c5541;
+  font-size: 10px;
+  font-weight: 600;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-info-section li span,
+.workspace.ws-redesign .tc-studio .tcs-station-info-section > small {
+  color: #898d7b;
+  font-size: 10px;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid #e6e0d1;
+  color: #898d7b;
+  font-size: 9px;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-sources p {
+  width: 100%;
+  margin: 0;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #667353;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.workspace.ws-redesign .tc-studio .tcs-station-info-caveat {
+  margin: 10px 0 0;
+  color: #929683;
+  font-size: 9px;
+  line-height: 1.65;
+}
 .workspace.ws-redesign .tc-studio .tcs-charts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
@@ -1566,6 +1722,9 @@
   }
 }
 @media (max-width: 480px) {
+  .workspace.ws-redesign .tc-studio .tcs-station-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .workspace.ws-redesign .tc-studio .tcs-saved-link {
     font-size: 10px;
     gap: 5px;

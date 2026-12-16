@@ -24,11 +24,14 @@ import {
 } from "lucide-react";
 import { VehicleImage } from "../../components/VehicleImage";
 import { PageIntro } from "../../components/workspace/PageIntro";
+import { operatorEnergyPrice } from "../../../shared/operator-feed";
+import { equipmentLabel } from "../../../shared/station-facts";
 import type { GarageVehicle } from "../../../shared/ev/contracts";
 import type { Station } from "../../../shared/stations";
 import type {
   ComparisonInput,
   ComparisonResult,
+  ComparedStationInfo,
 } from "../../../shared/truecost";
 import "./comparisonStudio.css";
 
@@ -101,6 +104,352 @@ export type ComparisonStudioProps = {
 
 const date = (value: string) => new Date(value).toLocaleString();
 const ordinal = (value: number) => String(value).padStart(2, "0");
+const notProvided = "Not provided by this source";
+
+function StationInformation({
+  info,
+  selectedConnectorId,
+}: {
+  info: ComparedStationInfo;
+  selectedConnectorId: string;
+}) {
+  if (!info) {
+    return (
+      <details className="tcs-station-information">
+        <summary>
+          <span>Station and charger information</span>
+          <small>
+            Refresh this saved comparison to capture current details
+          </small>
+          <Plus size={14} />
+        </summary>
+        <div className="tcs-station-information-body">
+          <p>Station details were not included in this older saved snapshot.</p>
+        </div>
+      </details>
+    );
+  }
+  const address = [info.address, info.city, info.region, info.postal_code]
+    .filter(Boolean)
+    .join(", ");
+  const weekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const hours = info.opening_schedule?.weekly.length
+    ? info.opening_schedule.weekly
+        .map((slot) => `${weekday[slot.day]} ${slot.start}–${slot.end}`)
+        .join(" · ")
+    : info.opening_hours || notProvided;
+  const now = Date.now();
+  const feed = info.operator_feed;
+  const feedFresh =
+    !!feed &&
+    now >= Date.parse(feed.snapshot_at) &&
+    now - Date.parse(feed.snapshot_at) < 120_000;
+  const facts: [string, string][] = [
+    ["Operator", info.operator_name || notProvided],
+    [
+      "Access",
+      info.access === "unknown"
+        ? "Unknown"
+        : `${info.access[0].toUpperCase()}${info.access.slice(1)}`,
+    ],
+    [
+      "Open now",
+      info.access_open_now === true
+        ? "Reported open"
+        : info.access_open_now === false
+          ? "Reported closed"
+          : "Unknown",
+    ],
+    ["Hours", hours],
+    [
+      "Listed charge points",
+      info.source_number_of_points == null
+        ? "Unknown"
+        : String(info.source_number_of_points),
+    ],
+    [
+      "Payment",
+      info.payment_methods?.length
+        ? info.payment_methods.join(", ")
+        : notProvided,
+    ],
+    ["Required app", info.required_app || notProvided],
+    [
+      "Account needed",
+      info.required_account == null
+        ? "Unknown"
+        : info.required_account
+          ? "Yes"
+          : "No",
+    ],
+    [
+      "Membership",
+      info.source_membership_required == null
+        ? "Unknown"
+        : info.source_membership_required
+          ? "Required"
+          : "Not required",
+    ],
+    ["Location type", info.location_type || notProvided],
+    [
+      "Facilities",
+      info.facilities?.length ? info.facilities.join(", ") : notProvided,
+    ],
+    ["Contact", info.source_contact_phone || notProvided],
+    [
+      "Coordinates",
+      `${info.latitude.toFixed(5)}, ${info.longitude.toFixed(5)}`,
+    ],
+  ];
+
+  return (
+    <details className="tcs-station-information">
+      <summary>
+        <span>Station and charger information</span>
+        <small>All details supplied for this listing</small>
+        <Plus size={14} />
+      </summary>
+      <div className="tcs-station-information-body">
+        <p className="tcs-station-address">
+          <MapPin size={14} />{" "}
+          {address || "Address not provided by this source"}
+          <a
+            href={`https://www.google.com/maps/dir/?api=1&destination=${info.latitude},${info.longitude}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Directions <ArrowUpRight size={12} />
+          </a>
+        </p>
+        <dl className="tcs-station-facts">
+          {facts.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section className="tcs-station-info-section">
+          <h4>Equipment listed</h4>
+          {info.source_equipment?.length ? (
+            <ul>
+              {info.source_equipment.map((item) => (
+                <li key={item.id}>
+                  <strong>{equipmentLabel(item)}</strong>
+                  <span>
+                    {[
+                      item.quantity ? `Quantity ${item.quantity}` : null,
+                      item.reported_status,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || "No additional equipment detail provided"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>{notProvided}</p>
+          )}
+        </section>
+
+        <section className="tcs-station-info-section">
+          <h4>Connector records</h4>
+          {info.connector_inventory.length ? (
+            <ul>
+              {info.connector_inventory.map((item) => {
+                const observedAt = item.observed_at
+                  ? Date.parse(item.observed_at)
+                  : NaN;
+                const live =
+                  item.live_authorized &&
+                  Number.isFinite(observedAt) &&
+                  now >= observedAt &&
+                  now - observedAt <= (item.status_ttl_seconds ?? 0) * 1000;
+                const connectorName = item.interface_id
+                  ?.replaceAll("_", " ")
+                  .toUpperCase();
+                return (
+                  <li key={item.id}>
+                    <strong>
+                      {connectorName || "Connector type unknown"}
+                      {item.id === selectedConnectorId ? " · selected" : ""}
+                    </strong>
+                    <span>
+                      {[
+                        item.mode,
+                        item.power_kw != null ? `${item.power_kw} kW` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ") || "Mode and power not provided"}
+                      {" · "}
+                      {live
+                        ? `Live status: ${item.status.toLowerCase()}`
+                        : item.status !== "UNKNOWN"
+                          ? `Recorded status: ${item.status.toLowerCase()} (not live)`
+                          : "Live status unknown"}
+                      {item.observed_at
+                        ? ` · checked ${date(item.observed_at)}`
+                        : ""}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p>{notProvided}</p>
+          )}
+          {(info.source_equipment?.some((item) => item.power_kw == null) ||
+            info.connector_inventory.some((item) => item.power_kw == null)) && (
+            <small>
+              Some charger power ratings are missing from the source record.
+            </small>
+          )}
+        </section>
+
+        <section className="tcs-station-info-section">
+          <h4>Price and payment information</h4>
+          {info.source_price_note && <p>{info.source_price_note}</p>}
+          {feed ? (
+            <>
+              <p>
+                VDYUT operator feed · checked {date(feed.snapshot_at)} ·{" "}
+                {feedFresh
+                  ? "current snapshot"
+                  : "snapshot expired; confirm with operator"}
+              </p>
+              {feed.prices.length ? (
+                <ul>
+                  {feed.prices.map((price, index) => {
+                    const amount = operatorEnergyPrice(price, now);
+                    return (
+                      <li key={price.connector_id}>
+                        <strong>
+                          Connector {index + 1}
+                          {price.connector_id === selectedConnectorId
+                            ? " · selected"
+                            : ""}
+                          :{" "}
+                          {amount
+                            ? `₹${amount}/kWh including GST`
+                            : "Current price unavailable"}
+                        </strong>
+                        <span>
+                          Price is a source quote only; other session, parking
+                          or access fees may apply.
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p>
+                  No supported current tariff was supplied for these connectors.
+                </p>
+              )}
+              {!!feed.statuses.length && (
+                <ul>
+                  {feed.statuses.map((status, index) => (
+                    <li key={status.connector_id}>
+                      <strong>
+                        Connector {index + 1}
+                        {status.connector_id === selectedConnectorId
+                          ? " · selected"
+                          : ""}
+                        :{" "}
+                        {feedFresh
+                          ? status.status.toLowerCase()
+                          : "status update expired"}
+                      </strong>
+                      <span>
+                        {feedFresh
+                          ? `Operator status checked ${date(feed.snapshot_at)}`
+                          : "Do not rely on this saved status; confirm in the operator app."}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ) : (
+            <p>
+              {info.source_price_note ||
+                "Current tariff not provided. Contact the operator before charging."}
+            </p>
+          )}
+        </section>
+
+        {(info.source_access_note ||
+          info.instructions ||
+          info.source_reported_status) && (
+          <section className="tcs-station-info-section">
+            <h4>Access notes</h4>
+            {info.source_access_note && <p>{info.source_access_note}</p>}
+            {info.instructions && <p>{info.instructions}</p>}
+            {info.source_reported_status && (
+              <p>Directory-listed status: {info.source_reported_status}</p>
+            )}
+          </section>
+        )}
+
+        <div className="tcs-station-sources">
+          <p>
+            Source checked:{" "}
+            {info.source_checked_at
+              ? date(info.source_checked_at)
+              : "Not recorded"}
+            {info.source_updated_at
+              ? ` · listing updated ${date(info.source_updated_at)}`
+              : ""}
+            {info.source_refresh_state === "unavailable"
+              ? " · latest refresh unavailable; saved record shown"
+              : ""}
+          </p>
+          {info.access_observed_at && (
+            <p>Access checked: {date(info.access_observed_at)}</p>
+          )}
+          <p>{info.attribution}</p>
+          {info.source_url?.startsWith("https://") && (
+            <a href={info.source_url} target="_blank" rel="noreferrer">
+              Open listing source <ArrowUpRight size={13} />
+            </a>
+          )}
+          {info.operator_website?.startsWith("https://") && (
+            <a href={info.operator_website} target="_blank" rel="noreferrer">
+              Operator website <ArrowUpRight size={13} />
+            </a>
+          )}
+          {!info.operator_website &&
+            info.source_related_url?.startsWith("https://") && (
+              <a
+                href={info.source_related_url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Station website <ArrowUpRight size={13} />
+              </a>
+            )}
+          {info.access_source_url?.startsWith("https://") && (
+            <a href={info.access_source_url} target="_blank" rel="noreferrer">
+              Access information source <ArrowUpRight size={13} />
+            </a>
+          )}
+          {info.source_contact_phone && (
+            <a href={`tel:${info.source_contact_phone}`}>
+              Call station <ArrowUpRight size={13} />
+            </a>
+          )}
+        </div>
+        <p className="tcs-station-info-caveat">
+          AYAN shows information received from the listing and operator feeds. A
+          missing value means the source did not supply it; prices, opening,
+          access and availability can change. Confirm critical details with the
+          operator.
+        </p>
+      </div>
+    </details>
+  );
+}
 
 function PanelTitle({
   eyebrow,
@@ -882,6 +1231,10 @@ export function ComparisonDisplay({ value }: { value: ComparisonResult }) {
                   ))}
                 </ul>
               )}
+              <StationInformation
+                info={row.station_info}
+                selectedConnectorId={row.connector_id}
+              />
               {row.tariff && (
                 <details className="tcs-source">
                   <summary>

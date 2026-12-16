@@ -2,6 +2,7 @@ import { z } from "zod";
 import { evaluateCompatibility } from "./ev/compatibility";
 import type { Capability } from "./ev/contracts";
 import type { Station, Connector } from "./stations";
+import { equipmentFor } from "./station-facts";
 
 export const currencyDigits = {
   INR: 2,
@@ -105,10 +106,63 @@ export function money(v: bigint, currency: keyof typeof currencyDigits) {
   return fractionMoney({ n: v, d: 1n }, currency);
 }
 export type CostLine = { label: string; amount: string | null };
+export type ComparedStationInfo = Pick<
+  Station,
+  | "address"
+  | "latitude"
+  | "longitude"
+  | "city"
+  | "region"
+  | "postal_code"
+  | "country_code"
+  | "operator_name"
+  | "operator_website"
+  | "source_related_url"
+  | "source_contact_phone"
+  | "access"
+  | "opening_hours"
+  | "opening_schedule"
+  | "access_open_now"
+  | "instructions"
+  | "required_app"
+  | "required_account"
+  | "payment_methods"
+  | "facilities"
+  | "location_type"
+  | "source_number_of_points"
+  | "source_membership_required"
+  | "source_equipment"
+  | "source_price_note"
+  | "source_access_note"
+  | "source_reported_status"
+  | "source_updated_at"
+  | "source_checked_at"
+  | "access_observed_at"
+  | "access_source_url"
+  | "source_refresh_state"
+  | "source_url"
+  | "attribution"
+  | "operator_feed"
+> & {
+  connector_inventory: Pick<
+    Connector,
+    | "interface_id"
+    | "id"
+    | "mode"
+    | "power_kw"
+    | "status"
+    | "observed_at"
+    | "live_authorized"
+    | "status_ttl_seconds"
+    | "source_voltage_v"
+    | "source_current_a"
+  >[];
+};
 export type CostRow = {
   station_id: string;
   connector_id: string;
   name: string;
+  station_info: ComparedStationInfo;
   compatibility: ReturnType<typeof evaluateCompatibility>;
   tariff: Tariff | null;
   currency: Tariff["currency"] | null;
@@ -152,6 +206,7 @@ export function calculateRow(
   input: ComparisonInput,
   now: number,
 ): CostRow {
+  const connectorIds = new Set(station.connectors.map((item) => item.id));
   const compatibility = evaluateCompatibility(
     vehicle.paths,
     connector.capability,
@@ -346,6 +401,65 @@ export function calculateRow(
     station_id: station.id,
     connector_id: connector.id,
     name: station.name,
+    station_info: {
+      address: station.address,
+      latitude: station.latitude,
+      longitude: station.longitude,
+      city: station.city,
+      region: station.region,
+      postal_code: station.postal_code,
+      country_code: station.country_code,
+      operator_name: station.operator_name,
+      operator_website: station.operator_website,
+      source_related_url: station.source_related_url,
+      source_contact_phone: station.source_contact_phone,
+      access: station.access,
+      opening_hours: station.opening_hours,
+      opening_schedule: station.opening_schedule,
+      access_open_now: station.access_open_now,
+      instructions: station.instructions,
+      required_app: station.required_app,
+      required_account: station.required_account,
+      payment_methods: station.payment_methods,
+      facilities: station.facilities,
+      location_type: station.location_type,
+      source_number_of_points: station.source_number_of_points,
+      source_membership_required: station.source_membership_required,
+      source_price_note: station.source_price_note,
+      source_access_note: station.source_access_note,
+      source_reported_status: station.source_reported_status,
+      source_updated_at: station.source_updated_at,
+      source_checked_at: station.source_checked_at,
+      access_observed_at: station.access_observed_at,
+      access_source_url: station.access_source_url,
+      source_refresh_state: station.source_refresh_state,
+      source_url: station.source_url,
+      attribution: station.attribution,
+      operator_feed: station.operator_feed
+        ? {
+            ...station.operator_feed,
+            prices: station.operator_feed.prices
+              .filter((item) => connectorIds.has(item.connector_id))
+              .slice(0, 100),
+            statuses: station.operator_feed.statuses
+              .filter((item) => connectorIds.has(item.connector_id))
+              .slice(0, 100),
+          }
+        : undefined,
+      connector_inventory: station.connectors.map((item) => ({
+        id: item.id,
+        interface_id: item.interface_id,
+        mode: item.mode,
+        power_kw: item.power_kw,
+        status: item.status,
+        observed_at: item.observed_at,
+        live_authorized: item.live_authorized,
+        status_ttl_seconds: item.status_ttl_seconds,
+        source_voltage_v: item.source_voltage_v,
+        source_current_a: item.source_current_a,
+      })),
+      source_equipment: equipmentFor(station),
+    },
     compatibility,
     tariff,
     currency: tariff?.currency ?? null,
